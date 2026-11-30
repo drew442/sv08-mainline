@@ -55,7 +55,80 @@
       ],
       "depends_on": [],
       "environment": "offline",
-      "evidence": [],
+      "evidence": [
+        {
+          "board_revision": null,
+          "check": "parser",
+          "document": "docs/features/release-inventory-control-fields/evidence.json",
+          "document_sha256": "a1146108c1929a06afc409d2cdf59ed9abd8a02a2a17052891d02a18c8f51f20",
+          "environment": "offline",
+          "limitations": "Offline tool/metadata qualification only. Tool source8cce4ac differs from preserved artifact producer9eba1cd; no image rebuild, printer access, public binary release or overall first-release qualification. Optional supplier-archive unit case skipped locally; actual selected-software acceptance uses retained inputs.",
+          "method": "New conffile regression fails original parser; fixed15 image-inventory tests pass.",
+          "profile": "Actual R seven-billion-byte A/B candidate; normal A/B513 packages each, recovery287; fixed inspector d83fd748.",
+          "source_commit": "37e348855f1e844314b794d1652597091dcf5407",
+          "source_sha256": {
+            "docs/development/release-packaging.md": "1180550e18eae0af4ec83b1b00a95fe78f7710ad8c1081f63eb7ccd56a0fce68",
+            "docs/features/release-inventory-control-fields/evidence.json": "a1146108c1929a06afc409d2cdf59ed9abd8a02a2a17052891d02a18c8f51f20",
+            "docs/features/release-inventory-control-fields/evidence.md": "986baa0f07b680c80845cd07aa743dd94d93dc334c02435eee1f7f4bec50d0fd",
+            "docs/features/release-inventory-control-fields/native-evidence.json": "28043fa371b1c85008b95c55cd26b55a754fdfbb9a3bcf52d13967c4fe2cab56",
+            "docs/features/release-inventory-control-fields/proposal.md": "6c0c6cb39cf68f73f15181f22205c939376b3a93de5c3fa24c2a0b28d1342677",
+            "docs/remaining-work-plan.md": "c86c29e67af62eb3853aa0f8a79ec39c1fbba8b71860d2175ffe1cc5540a0f31",
+            "runtime/sv08_gpt.py": "1ded9f0d287709000df06a404ee5ba9757ee561bbd41ad6d4f64a3df6641efe3",
+            "scripts/image_license_inventory.py": "d83fd748a253e918a98423c33691d8c611b3676da97a51b28a2dc9ed2c6cfc11",
+            "scripts/prepare_release.py": "4ac3fb2f1c7658b190e51d30767b344affddcaf638da985006fdc4c5647e2197",
+            "tests/test_image_license_inventory.py": "ca94c92ca21858545ab0b5d1267a9c301a155e4ee6a390edd24727d41d263192",
+            "tests/test_prepare_release.py": "75a6f236f871b28ff6d40a37d3ff836cdf179238b19e2b10767197afdeb9a9a1"
+          }
+        },
+        {
+          "board_revision": null,
+          "check": "artifact",
+          "document": "docs/features/release-inventory-control-fields/native-evidence.json",
+          "document_sha256": "28043fa371b1c85008b95c55cd26b55a754fdfbb9a3bcf52d13967c4fe2cab56",
+          "environment": "offline",
+          "limitations": "Offline tool/metadata qualification only. Tool source8cce4ac differs from preserved artifact producer9eba1cd; no image rebuild, printer access, public binary release or overall first-release qualification. Optional supplier-archive unit case skipped locally; actual selected-software acceptance uses retained inputs.",
+          "method": "Corrected actual-image selected-software preparation, immutable artifact hash, unchanged non-package fields and independent read-only dpkg-query comparisons for all three software partitions.",
+          "profile": "Actual R seven-billion-byte A/B candidate; normal A/B513 packages each, recovery287; fixed inspector d83fd748.",
+          "source_commit": "37e348855f1e844314b794d1652597091dcf5407",
+          "source_sha256": {
+            "docs/development/release-packaging.md": "1180550e18eae0af4ec83b1b00a95fe78f7710ad8c1081f63eb7ccd56a0fce68",
+            "docs/features/release-inventory-control-fields/evidence.json": "a1146108c1929a06afc409d2cdf59ed9abd8a02a2a17052891d02a18c8f51f20",
+            "docs/features/release-inventory-control-fields/evidence.md": "986baa0f07b680c80845cd07aa743dd94d93dc334c02435eee1f7f4bec50d0fd",
+            "docs/features/release-inventory-control-fields/native-evidence.json": "28043fa371b1c85008b95c55cd26b55a754fdfbb9a3bcf52d13967c4fe2cab56",
+            "docs/features/release-inventory-control-fields/proposal.md": "6c0c6cb39cf68f73f15181f22205c939376b3a93de5c3fa24c2a0b28d1342677",
+            "docs/remaining-work-plan.md": "c86c29e67af62eb3853aa0f8a79ec39c1fbba8b71860d2175ffe1cc5540a0f31",
+            "runtime/sv08_gpt.py": "1ded9f0d287709000df06a404ee5ba9757ee561bbd41ad6d4f64a3df6641efe3",
+            "scripts/image_license_inventory.py": "d83fd748a253e918a98423c33691d8c611b3676da97a51b28a2dc9ed2c6cfc11",
+            "scripts/prepare_release.py": "4ac3fb2f1c7658b190e51d30767b344affddcaf638da985006fdc4c5647e2197",
+            "tests/test_image_license_inventory.py": "ca94c92ca21858545ab0b5d1267a9c301a155e4ee6a390edd24727d41d263192",
+            "tests/test_prepare_release.py": "75a6f236f871b28ff6d40a37d3ff836cdf179238b19e2b10767197afdeb9a9a1"
+          }
+        },
+        {
+          "board_revision": null,
+          "check": "regression",
+          "document": "docs/features/release-inventory-control-fields/evidence.json",
+          "document_sha256": "a1146108c1929a06afc409d2cdf59ed9abd8a02a2a17052891d02a18c8f51f20",
+          "environment": "offline",
+          "limitations": "Offline tool/metadata qualification only. Tool source8cce4ac differs from preserved artifact producer9eba1cd; no image rebuild, printer access, public binary release or overall first-release qualification. Optional supplier-archive unit case skipped locally; actual selected-software acceptance uses retained inputs.",
+          "method": "Existing image-inventory15 pass and release-preparation12 pass/1 optional-archive skip; actual native selected-software source/notice checks pass. Full stable diff inspected.",
+          "profile": "Actual R seven-billion-byte A/B candidate; normal A/B513 packages each, recovery287; fixed inspector d83fd748.",
+          "source_commit": "37e348855f1e844314b794d1652597091dcf5407",
+          "source_sha256": {
+            "docs/development/release-packaging.md": "1180550e18eae0af4ec83b1b00a95fe78f7710ad8c1081f63eb7ccd56a0fce68",
+            "docs/features/release-inventory-control-fields/evidence.json": "a1146108c1929a06afc409d2cdf59ed9abd8a02a2a17052891d02a18c8f51f20",
+            "docs/features/release-inventory-control-fields/evidence.md": "986baa0f07b680c80845cd07aa743dd94d93dc334c02435eee1f7f4bec50d0fd",
+            "docs/features/release-inventory-control-fields/native-evidence.json": "28043fa371b1c85008b95c55cd26b55a754fdfbb9a3bcf52d13967c4fe2cab56",
+            "docs/features/release-inventory-control-fields/proposal.md": "6c0c6cb39cf68f73f15181f22205c939376b3a93de5c3fa24c2a0b28d1342677",
+            "docs/remaining-work-plan.md": "c86c29e67af62eb3853aa0f8a79ec39c1fbba8b71860d2175ffe1cc5540a0f31",
+            "runtime/sv08_gpt.py": "1ded9f0d287709000df06a404ee5ba9757ee561bbd41ad6d4f64a3df6641efe3",
+            "scripts/image_license_inventory.py": "d83fd748a253e918a98423c33691d8c611b3676da97a51b28a2dc9ed2c6cfc11",
+            "scripts/prepare_release.py": "4ac3fb2f1c7658b190e51d30767b344affddcaf638da985006fdc4c5647e2197",
+            "tests/test_image_license_inventory.py": "ca94c92ca21858545ab0b5d1267a9c301a155e4ee6a390edd24727d41d263192",
+            "tests/test_prepare_release.py": "75a6f236f871b28ff6d40a37d3ff836cdf179238b19e2b10767197afdeb9a9a1"
+          }
+        }
+      ],
       "hazards": [],
       "human_task": null,
       "id": "implement",
@@ -78,9 +151,17 @@
       "resumption": null,
       "review_policy": "self",
       "review_reason": "Reversible offline inspector/test correction only; no image/runtime/device mutation or release publication.",
-      "status": "running",
+      "status": "validated",
       "title": "Correct and qualify release-inventory control parsing",
-      "validation": null,
+      "validation": {
+        "actor": "root/coordinator",
+        "basis_sha256": "d12d03376a8c191f4a22ac98637a8002e16d2fb9f244b52ed2784ede3d9d002b",
+        "evidence_sha256": "e954d197a1ac9ae2e3aa4dd6d83804e607aaf3a457147002f1e90e42b1e3c5eb",
+        "outcome": "passed",
+        "rationale": "Demonstrated parser defect corrected; original regression failure retained; 27 local checks pass with one optional archive skip; corrected actual-image selected-software and all independent dpkg-query comparisons pass, with unchanged image and all other report fields. No physical/release completion.",
+        "session": "release-inventory-20261130",
+        "source_commit": "37e348855f1e844314b794d1652597091dcf5407"
+      },
       "verification": null
     }
   ],
