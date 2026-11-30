@@ -798,3 +798,44 @@ This reconciliation/source-closure suballowance is 300 process-seconds/16 MiB in
 the existing source 7,200 seconds/1.75 GiB ceiling. Native ceiling remains 23,400 seconds/
 190 GiB; all previous outputs/attempts remain charged with no deletion credit.
 No image rebuild, tool install, unrelated work interruption or new spending.
+
+
+## Affected internal recovery preparation — 2026-11-30
+
+The owner card transfer remains pending. The internal recovery artifact also
+contains the pre-fix API/login code, so preparing that affected component is a
+useful remaining autonomous release step. Native inspection found the existing
+clean 9eba1cd checkout, matching verified base/SD receipts and source manifests,
+with 5,250,342,912 bytes free in the assigned workspace. No replacement internal
+root/build exists. No full normal image or unchanged base/package bootstrap is
+needed for this step.
+
+A 600 process-second/3 GiB primary suballowance within the existing 23,400 seconds/
+190 GiB ceiling covers internal-board derivation/build and read-only source/byte
+checks. Conservative current charge estimate is 21,600 seconds/184 GiB; all prior
+outputs/attempts remain carried, with no deletion credit. Reuse compressed usr
+only if the builder's exact source-inventory check passes; otherwise a fresh
+compression is charged. Original c696 artifacts remain preserved and no new
+artifact is qualified or installed by this preparation. Printer state is unchanged.
+
+
+Internal derivation and build completed with exit 0 in 34.919 and 14.531 seconds
+respectively (65.643 seconds including source and byte checks). The exact source
+inventory permitted compressed `/usr` reuse. Parent and source inventories were
+preserved; the 512 MiB image passed full hash readback:
+`799d39a5106e42fff9b084d35144938d20c1a752e523db86b9e54b147d14570c`.
+All five filesystem-check passes were inspected in the private staging mount;
+an initial read outside that mount could not see the workspace and made no changes.
+Anonymous immutable project-source qualification passed for 9eba1cd. Receipt:
+`internal-recovery-result-20261130.json` in the private phase directory, mirrored
+from the native runner's `logs/internal-9eba1cd-20261130.json`. This is an offline
+component result, with no physical write, boot or release qualification. It does
+not replace the c696 provenance of the existing composed normal image or OTA.
+
+All four refreshed PR39 workflows now pass at 5a77f51; installed Cockpit run
+46373877124 finished successfully. The owner subsequently reported “card fitted;
+hands clear”. Fresh Beelink observation still finds the expected reader device
+absent, PSU OFF, printer bridge absent and relay present. Both corrected-card
+write/postwrite receipts remain absent. Card location is therefore being clarified;
+no printer boot is attempted with an unverified image. The corrected image still
+needs its reviewed write/readback in the reader before the next fitted-card boot.
