@@ -1,70 +1,84 @@
 {
+  "author": "root/coordinator",
+  "authorization": {
+    "actor": "root/coordinator",
+    "basis": "standing",
+    "proposal_sha256": "6c0c6cb39cf68f73f15181f22205c939376b3a93de5c3fa24c2a0b28d1342677",
+    "rationale": "The active owner first-release goal requires truthful exact-artifact source accounting; this fixes a demonstrated offline inventory defect without runtime or physical changes.",
+    "reference": "docs/remaining-work-plan.md",
+    "reference_sha256": "c86c29e67af62eb3853aa0f8a79ec39c1fbba8b71860d2175ffe1cc5540a0f31",
+    "requirements_sha256": {
+      "docs/development/release-packaging.md": "1180550e18eae0af4ec83b1b00a95fe78f7710ad8c1081f63eb7ccd56a0fce68",
+      "docs/remaining-work-plan.md": "c86c29e67af62eb3853aa0f8a79ec39c1fbba8b71860d2175ffe1cc5540a0f31"
+    },
+    "scope_sha256": "7b1e1993f0da28fa50a0af5933ba3ed1899795d57468ddb7e2ede37fb077a114",
+    "session": "release-inventory-20261130",
+    "source_commit": "0aa08ba60985fcbb703cfedd8d2db4bb42bc69e1"
+  },
+  "checks": [
+    {
+      "description": "Regression reproduces Conffiles continuation and exact package identity.",
+      "environment": "offline",
+      "id": "parser"
+    },
+    {
+      "description": "Corrected actual retained-image inventory agrees with read-only dpkg-query; hashes/source identities preserved.",
+      "environment": "offline",
+      "id": "artifact"
+    },
+    {
+      "description": "Existing image-inventory/release-preparation checks pass with explained report differences.",
+      "environment": "offline",
+      "id": "regression"
+    }
+  ],
+  "created": "2026-11-30",
+  "decision": null,
   "format_version": 2,
   "id": "release-inventory-control-fields",
   "kind": "fix",
-  "title": "Preserve empty Debian control-field boundaries in release inventory",
-  "author": "root/coordinator",
-  "created": "2026-11-30",
+  "owner_decision_required": false,
   "priority": 1,
   "proposal": "docs/features/release-inventory-control-fields/proposal.md",
+  "requirement_rechecks": [],
   "requirements": [
     "docs/remaining-work-plan.md",
     "docs/development/release-packaging.md"
   ],
-  "owner_decision_required": false,
-  "decision": null,
-  "authorization": null,
-  "requirement_rechecks": [],
-  "checks": [
-    {
-      "id": "parser",
-      "description": "Regression reproduces Conffiles continuation and exact package identity.",
-      "environment": "offline"
-    },
-    {
-      "id": "artifact",
-      "description": "Corrected actual retained-image inventory agrees with read-only dpkg-query; hashes/source identities preserved.",
-      "environment": "offline"
-    },
-    {
-      "id": "regression",
-      "description": "Existing image-inventory/release-preparation checks pass with explained report differences.",
-      "environment": "offline"
-    }
-  ],
   "tasks": [
     {
-      "id": "implement",
-      "title": "Correct and qualify release-inventory control parsing",
-      "status": "pending",
-      "environment": "offline",
-      "depends_on": [],
+      "blocker": null,
       "checks": [
         "parser",
         "artifact",
         "regression"
       ],
-      "human_task": null,
-      "blocker": null,
-      "implementation": null,
+      "depends_on": [],
+      "environment": "offline",
       "evidence": [],
-      "verification": null,
-      "validation": null,
-      "repeats": 0,
-      "resumption": null,
-      "review_policy": "self",
-      "review_reason": "Reversible offline inspector/test correction only; no image/runtime/device mutation or release publication.",
       "hazards": [],
+      "human_task": null,
+      "id": "implement",
+      "implementation": null,
+      "input_paths": [
+        "runtime/sv08_gpt.py",
+        "scripts/prepare_release.py",
+        "tests/test_release_preparation.py"
+      ],
       "owned_paths": [
         "scripts/image_license_inventory.py",
         "tests/test_image_license_inventory.py",
         "docs/features/release-inventory-control-fields/"
       ],
-      "input_paths": [
-        "runtime/sv08_gpt.py",
-        "scripts/prepare_release.py",
-        "tests/test_release_preparation.py"
-      ]
+      "repeats": 0,
+      "resumption": null,
+      "review_policy": "self",
+      "review_reason": "Reversible offline inspector/test correction only; no image/runtime/device mutation or release publication.",
+      "status": "pending",
+      "title": "Correct and qualify release-inventory control parsing",
+      "validation": null,
+      "verification": null
     }
-  ]
+  ],
+  "title": "Preserve empty Debian control-field boundaries in release inventory"
 }
