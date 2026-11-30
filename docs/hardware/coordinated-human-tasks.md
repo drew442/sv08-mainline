@@ -9,7 +9,7 @@ is authorised by this queue or the delivery-overhaul PR.
 
 This execution continuation supersedes artifact/budget statuses in the earlier
 source-task handoff; its original validation bindings remain frozen. Current
-ceilings are native 29,100 process-seconds/228 GiB and source 7,200 seconds/1.75 GiB,
+ceilings are native 29,400 process-seconds/229 GiB and source 7,200 seconds/1.75 GiB,
 carrying every prior attempt/output without deletion credit. See the linked
 commissioning session and private phase allocations for source-bound results.
 
@@ -23,17 +23,18 @@ full readbacks and relevant software/source checks pass; none is physically
 qualified or publicly released. Old c696 artifacts, the quarantined intermediate
 and tested rescue remain preserved.
 
-Current read-only observations: PSU OFF, printer USB bridge absent, HW-667 relay
-present; the expected new SD is **not detected in Beelink's reader**. The corrected
-image hash matches locally and in root-owned Beelink staging. There is no write
-receipt for that image. The coordinator controls PSU/USB power and GLKVM; do not
+Current observations: PSU OFF, printer USB bridge absent, HW-667 relay
+present. The owner returned the expected new SD to Beelink's reader. The reviewed
+corrected-image prefix write, full direct readback and partition/inactivity
+postcheck passed at 22:45 UTC. The card is unmounted and ready to remove; the
+write receipt is preserved remotely and a sanitized execution record locally.
+The coordinator controls PSU/USB power and GLKVM; do not
 ask the owner to switch power or report the screen.
 
-Current owner action: move **only the same new SD** from the printer host slot to
-Beelink's reader, keeping the old tested rescue aside, backup USB in the printer
-and Beelink powered. Fresh exact-card/layout/inactivity/hash checks, reviewed
-prefix write/directreadback/postcheck and explicit returned-card/hands-clear
-confirmation remain required before receive-only-capture-ready USB restoration.
+Current owner action: move **only the newly written SD** from Beelink's reader to
+the printer host slot, keeping the old tested rescue aside, backup USB in the
+printer and Beelink powered. Explicit returned-card/hands-clear confirmation
+remains required before receive-only-capture-ready USB restoration.
 No corrected-image boot, login, export or installation is claimed.
 
 Offline release-source preparation has verified 1,090 Debian source files for

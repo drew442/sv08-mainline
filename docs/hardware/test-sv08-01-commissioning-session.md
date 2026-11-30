@@ -755,6 +755,43 @@ export has occurred since the diagnostic. Cumulative ceilings remain 23,400 seco
 and attempts carry forward without deletion credit.
 
 
+## Corrected SD written and verified — 2026-11-30 22:45 UTC
+
+The owner confirmed the new card was in Beelink's reader. Fresh checks found
+PSU OFF, relay present and printer USB bridge absent. Exact reader CID hash
+`599fd94c2cf7c3604aad8f72f28cbc9b48edf0e88016be0658a8b61f603a1ce3`,
+15,931,539,456-byte capacity, both partition geometries/UUIDs, no mounts, swap,
+holders or open users, and the local/staged image hashes matched the existing
+reviewed operation. The unchanged writer hash remains `e78131a7…6ac2fdb`.
+
+One corrected-image prefix write succeeded in 72.869 seconds. All **738,197,504
+bytes** passed direct readback against
+`acc875e91bddd7e1f4dcf7a112adfba45db18b903a572f02f0fef7cca82aa212`.
+The tail was untouched; no repair or resize occurred. Postcheck passed exact
+partition geometry/UUIDs, card identity and absence of mounts, holders, slaves
+and open users. The card can be removed. PSU remains OFF; no boot, login, export,
+eMMC installation, MCU operation, motion or heat occurred.
+
+The prior exact changed-image assessment is reused with its conditions intact;
+image, writer, target and operation boundaries are unchanged. Owner write authority
+was already recorded. The additional bounded write continuation is 300 process-
+seconds/1 GiB, taking cumulative native ceilings to **29,400 seconds/229 GiB**;
+source remains 7,200 seconds/1.75 GiB. Every prior attempt/output remains charged
+without deletion credit. Two preliminary status invocations failed on private-path
+permissions and inherited HOME respectively, before the write; ordinary-user
+power status and root-only card checks corrected the invocation, with no credential
+inspection or host configuration change.
+
+Private allocation/result are `fixed-card-write-allocation-20261130.json` and
+`fixed-card-write-result-20261130.json` in the existing phase directory. Original
+precheck, execution, write and postcheck receipts remain under Beelink's reviewed
+staging directory; writer exit status is zero and no process remains active.
+The owner has been asked to fit only this newly written card in the printer host
+slot, retain the old tested rescue aside and leave the backup USB in the printer.
+Fresh fitted/hands-clear confirmation and receive-only capture are required before
+the single reviewed USB host-power restoration. Actual preparation/login/export
+and all subsequent physical release criteria remain unproven.
+
 ## Resumption and backup-copy preparation, 2026-11-30
 
 The native goal was explicitly resumed with its full release objective intact.
