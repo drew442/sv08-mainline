@@ -892,3 +892,82 @@ charged under the 24 GiB allocation. The private phase now holds
 `normal-convergence-result-20261130.json`, mirroring the native log receipt.
 All phase logs and their hashes remain preserved, as does the completed process
 handle (unified exec 9595, exit 0). No printer operation was attempted.
+
+
+## Matching LAN-update preparation — 2026-11-30
+
+The composed normal/internal recovery candidate now binds 9eba1cd, while the old
+signed revision5 update still binds c696. Prepare one matching revision6 update
+(`0.1.0-supported-candidate.3`) using the existing signing identity and established
+copied-root/payload/sign/stream-readback path. Prior normal and update artifacts
+remain preserved. No private signing material is read into evidence.
+
+An additional bounded 1,200 process-seconds/8 GiB carries native ceilings from
+25,200 seconds/214 GiB to 26,400 seconds/222 GiB. Conservative preceding charge is
+24,000 seconds/211 GiB, fully reserving the earlier normal-convergence allowance;
+no deletion credit or reset of attempts. The existing executable workspace has
+2,110,582,784 bytes free, with 159,789,047,808 bytes on assigned outer data storage.
+The approximately 1.5 GB copied update root fits the executable workspace; raw
+payloads, signing scratch and bundle use a private data-only mount under `build/`
+backed by outer storage. Stop on failed capacity/source/owner/signature checks.
+
+This allocation covers offline construction, signing and trusted/full-stream
+payload inspection only. It does not cover serving or installing the update,
+printer operations, physical verity installation or release publication.
+Private allocation: `update6-allocation-20261130.json` in the existing phase.
+
+
+Matching revision6 update preparation completed with exit 0 in all four phases:
+root 48.733 s, filesystems 19.213 s, signing 165.303 s and stream readback 7.167 s
+(241.235 s orchestration). The private bundle is 545,130,926 bytes, SHA256
+`dfb1817edf36f9e212363581122469ded7c11207c4ae435fb4b70fca515f7df8`. The existing signer is trusted; full rootfs and boot
+streams match their authenticated manifest hashes. The inner release is source
+9eba1cd/revision6 with matching Klipper/MCU recommendation metadata. Parent and
+update source roots and prior bundles are preserved. No LAN serving, installation,
+verity installation, printer operation or release qualification is claimed.
+Private receipt is `update6-result-20261130.json`; native outputs are
+`outputs/update6-9eba1cd/` in the existing task root. Observed persistent logical
+output is 2,942,674,271 bytes plus 1,439,112,647 bytes of copied update root;
+transient generation remains charged under the 8 GiB allowance.
+
+A separate source-only publication inspection confirmed the selected-software
+pass is not a complete third-party source offer. Exact-artifact reconciliation
+is proceeding using the retained installed-package inventory and authenticated
+Debian indexes, with a 300 process-second/32 MiB metadata suballowance and a
+600 second/256 MiB index-fetch/stream-decode continuation inside the existing
+26,400 seconds/222 GiB ceilings. All three retained binary indexes match recorded
+hashes. The two prior source-index pins and a non-free-firmware index pinned by
+the exact previously signature-verified InRelease bytes passed full hash checks.
+No source archives have been downloaded by this step.
+
+The first index pass stopped on Debian main/security duplicate records whose
+SHA256, size and source identity agree but path/descriptive metadata differ. One
+diagnosed repair preserves both origins and compares exact content/source pins;
+its failed log remains. The repaired index pass mapped 338 source versions for
+507 reported binary identities, identifying 1,088 unique source files totalling
+1,634,154,137 bytes. These are references, not retrieved-source or distribution
+permission claims. Version strings for three reported packages include later
+Conffiles continuations, so these provisional counts need corrected inspection.
+
+The demonstrated empty-control-field parsing defect is now scoped in
+`release-inventory-control-fields`, with a separate owned source worktree. Its
+corrected offline tool must reissue truthful metadata and preserve all original
+reports and the image's producer identity; it does not require rebuilding images.
+The new regression fails on the original parser; 15 image-inventory checks and
+12 release-preparation checks pass, with the retained-supplier-archive test skipped
+because its optional local input is absent. Actual selected-software acceptance
+is being rerun against the retained final image on native ARM, including independent
+read-only dpkg-query comparison. This 300 second/128 MiB native suballowance stays
+inside 26,400 seconds/222 GiB. Tool source is 8cce4ac, artifact producer is 9eba1cd.
+Neither an inventory pass nor a software-source pass substitutes for physical
+installation, backup, commissioning, print/update/recovery or publication acceptance.
+
+
+Corrected-tool native acceptance completed in 206.288 seconds. All installed
+identities match independent dpkg-query on read-only actual software partitions:
+513/513 normal A, 513/513 normal B and 287/287 recovery. Exactly seven version rows
+changed for three package names; all other report fields and the image SHA256
+are unchanged. Full actual selected-software/public-source/notice preparation
+passes with the corrected inspector. Original reports are preserved. Private
+receipt: `inventory-parser-native-result-20261130.json`; public source-fix evidence
+is in `docs/features/release-inventory-control-fields/` on its owned branch.

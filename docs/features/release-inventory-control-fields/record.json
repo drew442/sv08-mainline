@@ -59,7 +59,11 @@
       "hazards": [],
       "human_task": null,
       "id": "implement",
-      "implementation": null,
+      "implementation": {
+        "actor": "root/coordinator",
+        "run": "dec6cb92d107462da88ffcd77b6849ad",
+        "session": "release-inventory-20261130"
+      },
       "input_paths": [
         "runtime/sv08_gpt.py",
         "scripts/prepare_release.py",
@@ -74,7 +78,7 @@
       "resumption": null,
       "review_policy": "self",
       "review_reason": "Reversible offline inspector/test correction only; no image/runtime/device mutation or release publication.",
-      "status": "pending",
+      "status": "running",
       "title": "Correct and qualify release-inventory control parsing",
       "validation": null,
       "verification": null
