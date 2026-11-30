@@ -839,3 +839,56 @@ absent, PSU OFF, printer bridge absent and relay present. Both corrected-card
 write/postwrite receipts remain absent. Card location is therefore being clarified;
 no printer boot is attempted with an unverified image. The corrected image still
 needs its reviewed write/readback in the reader before the next fitted-card boot.
+
+
+## Final candidate source convergence — 2026-11-30
+
+The remaining image has an affected normal-runtime input and must bind the same
+corrected source as internal recovery. Source-only research by the named
+`project_researcher` (effort omitted/default low; effective settings not measured
+in this phase) confirmed the existing metadata-preserving copied-root refresh,
+public-source/UI stage, finalization and six-partition composition route. The
+old normal root/artifacts remain unchanged. No package/bootstrap/kernel rebuild
+is needed. Exact-source, clean-owner, commissioning and storage guards remain.
+
+A bounded continuation adds 1,800 process-seconds and 24 GiB generated output,
+carrying the native ceilings from 23,400 seconds/190 GiB to 25,200 seconds/214 GiB.
+Conservative charge before this continuation is 22,200 seconds/187 GiB, including
+all of the prior internal-component suballowance. All attempts and generated
+outputs carry forward without deletion credit. Source allowance stays unchanged.
+The native executable workspace has 3,613,208,576 bytes free and the assigned
+outer data filesystem 171,555,098,624. A new approximately 1.5 GB normal derivative
+fits the former; final image/inspection outputs use a data-only private bind
+beneath repository `build/` backed by the latter. No work-path guard, symlink
+restriction or global mount is changed. Prior artifacts remain available.
+
+This allocation covers refresh, composition, full byte/capacity/source and
+selected-software checks only. No OTA signing, media write, printer boot,
+installation, MCU operation or physical release qualification is included.
+Private allocation: `normal-convergence-allocation-20261130.json` in the phase.
+
+
+The final-candidate source convergence completed successfully. All four phases
+passed: normal refresh 41.891 s, composition 93.425 s, byte/capacity readback
+17.394 s and selected-software qualification 174.658 s; full orchestration
+337.199 s. The actual 7,818,182,656-byte A/B image SHA256 is
+`ab23df488d56d691780480430eac7c88a9671cdf1d9355c3926cacc7270c7d18`.
+All six partition extents, SPL and both environment copies matched; source roots and prior artifacts were preserved. The normal root's
+clean-owner/identity and inactive physical-service guards passed.
+
+Actual-image, anonymous immutable public project-source and selected installed
+software notice checks passed against source 9eba1cd. Full third-party
+corresponding-source/boot-data obligations, physical recovery/install/printing
+and full-image reproducibility are not established by those checks. No release
+or physical success is inferred. Existing OTA remains the earlier c696 artifact.
+
+The final output is retained on the native runner at
+`outputs/normal-convergence-9eba1cd/` under the assigned task root. It is exposed
+under repository `build/release-9eba1cd/` only during the private bind mount; the
+mount was removed after completion. The workspace size and host tools were unchanged.
+Observed persistent logical generation is 16,037,804,013 bytes of composition and
+evidence plus 1,438,890,620 bytes of normal derivative; transient output remains
+charged under the 24 GiB allocation. The private phase now holds
+`normal-convergence-result-20261130.json`, mirroring the native log receipt.
+All phase logs and their hashes remain preserved, as does the completed process
+handle (unified exec 9595, exit 0). No printer operation was attempted.
