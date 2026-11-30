@@ -702,3 +702,99 @@ checks and source-bound records. Native measured old assembly sizes are 801,287,
 and 923,001,001 bytes; the private workspace has sufficient space for fresh roots.
 Do not use the quarantined image or request media movement until fresh code,
 component-source qualification, byte checks and action assessment pass.
+
+
+## Corrected recovery component ready, 2026-11-20
+
+Source `9eba1cdbf955a316940a2f98fccf1904d37d6319` fixes the exact measured SELinux API
+admission and missing console login, with a separate volatile UID/GID1000 home.
+The four source paths passed 74 focused and 61 related unique checks (135 total).
+The related activation fixture initially used forbidden `/tmp` ancestry; its
+16 failed cases passed with the assigned private TMPDIR, retaining the guard and
+failed log. No unchanged successful checks were repeated. Root GUI HOME and init
+are unchanged. Actual login remains a next-boot check.
+
+Native fresh assembly of 285 pinned cached packages passed in 210.593 seconds,
+SD derivation in 35.414 seconds, filesystem build in 222.982 seconds, and standard
+payload preparation passed (475.169 seconds total). No old assembly/cache was
+relabeled. Corresponding project source verified through anonymous immutable
+HTTPS archive bytes for 9eba1cd; no overall release/redistribution claim follows.
+Normal/internal-recovery/OTA artifacts retain their truthful c696 provenance.
+
+The 704 MiB image SHA256 is
+`acc875e91bddd7e1f4dcf7a112adfba45db18b903a572f02f0fef7cca82aa212`.
+Actual GPT, SPL/root extents, every FAT payload, zero eMMC environment regions
+and both boot-manifest bindings passed readback. Kernel/initrd/DTB, SD-only
+configuration, BL31/DRAM/rail settings are unchanged. No debug argument remains.
+The corrected profile matches all observed media and updates all three SD roles;
+reader-side writer CID remains its actual reader value, not the printer trailer.
+Beelink staging is root-owned 0600 and its complete readback matches the image.
+
+The independent changed-image assessment returned PASS WITH CONDITIONS for exact
+prefix write, one host-only boot, actual login and conditional GUI export. Fresh
+power/card/layout/inactivity/hash checks, direct write readback, preparation and
+live archive plan/size/free-space/FAT limits remain mandatory. Backup-copy private
+destinations and capacity must be bound before copying; no unspecified destination
+is covered. No eMMC installation, MCU, motion or heat operation is included.
+
+Source fixes are integrated/pushed in draft PR39 at 7f4e77a; all four hosted workflows
+pass there: package/release 44700471421, agent 44700471431, deterministic Cockpit
+44700471396 and installed Cockpit 44700471417. Runtime/scripts/config/tests match
+source 9eba1cd byte for byte. The source task remains running for the current
+acceptance/evidence continuation; old validated records remain historical.
+
+Private evidence is under the phase's `kernel-api-fix/`: `binding-check.json`,
+`native-build.log`, `native-qualified.log`, `card-build/readback.json`,
+`action-packet.json` and coordinator-transcribed `action-review.json`; staging is
+`fixed-export-staging.json` in the phase root. The exact staged writer hash is
+`e78131a73fd8caf7ebcc45948c6719272e4d51817f7e78575fecec8196ac2fdb`.
+Current handoff requests the new card back in Beelink's reader, with the old
+rescue aside and backup USB unchanged in the printer. No new physical write or
+export has occurred since the diagnostic. Cumulative ceilings remain 23,400 seconds/
+190 GiB native output and 7,200 seconds/1.75 GiB source; all prior/quarantined outputs
+and attempts carry forward without deletion credit.
+
+
+## Resumption and backup-copy preparation, 2026-11-30
+
+The native goal was explicitly resumed with its full release objective intact.
+Read-only reconciliation found the expected new SD absent from Beelink, PSU OFF,
+printer bridge absent and relay present. The corrected-image write and postcheck
+receipts are absent. Fresh complete local and staged-image hashes still equal
+`acc875e91bddd7e1f4dcf7a112adfba45db18b903a572f02f0fef7cca82aa212`.
+No write, power restoration or printer operation was attempted on this resumption.
+The previous turn made source/build/evidence progress; this is not a presumed live
+process wait. Earlier capture jobs remain historical, not proof of a running job.
+
+Concrete private copy destinations are now prepared: Beelink
+`/var/tmp/sv08-release-20261119/original-backup-copies` (root 0700, local ext4,
+5,662,425,088 bytes free) and Codex
+`~/.sv08-release-20261117/first-export-20261120/original-backup-copies` (drew 0700,
+local ext4, 3,511,545,856 bytes free). Both are empty. The complete original archive
+must first finish and verify on the actual USB; after ordinary shutdown/unmount
+and USB hold-off the owner can transfer that USB for read-only copying. Bind its
+actual archive name/hash, exact USB identity and live size before copy. Unique
+private 0600 destination files require full hash/size readback after durable flush;
+no private archive contents or keys enter public evidence.
+
+Initial copy allocation is up to 1 GiB per copy, reserving 1 GiB free on each host;
+recheck both capacities, FAT/file limits and the existing cumulative allowance
+before export. This is an execution allocation, not a data-exclusion policy. If
+complete required data exceeds it, provision suitable capacity/allowance first;
+never omit data to make a backup fit. No backup or preservation result is claimed.
+Private plan is `original-backup-copy-plan.json` in the existing phase directory.
+
+The offline source/evidence continuation also reconciles the owned current-goals
+handoff with actual state. Runtime code remains 9eba1cd; documentation checkpoints
+are separate from the built image identity. The 77 previously bound input hashes were
+checked: exactly 4 source/test files changed before the new evidence update, and
+all 4 are covered by 135 passed affected/related checks plus native construction,
+public project-source qualification and full SD readbacks. Old rendered/PAM/
+activation evidence is reused only for matching inputs; old receipts/hashes and
+failed attempts remain preserved. The existing task/run and C1–C5 scope are
+unchanged. The full goal still needs the physical and publication phases above.
+
+This reconciliation/source-closure suballowance is 300 process-seconds/16 MiB inside
+the existing source 7,200 seconds/1.75 GiB ceiling. Native ceiling remains 23,400 seconds/
+190 GiB; all previous outputs/attempts remain charged with no deletion credit.
+No image rebuild, tool install, unrelated work interruption or new spending.
