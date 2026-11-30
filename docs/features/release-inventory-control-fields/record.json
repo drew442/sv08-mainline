@@ -1,0 +1,70 @@
+{
+  "format_version": 2,
+  "id": "release-inventory-control-fields",
+  "kind": "fix",
+  "title": "Preserve empty Debian control-field boundaries in release inventory",
+  "author": "root/coordinator",
+  "created": "2026-11-30",
+  "priority": 1,
+  "proposal": "docs/features/release-inventory-control-fields/proposal.md",
+  "requirements": [
+    "docs/remaining-work-plan.md",
+    "docs/development/release-packaging.md"
+  ],
+  "owner_decision_required": false,
+  "decision": null,
+  "authorization": null,
+  "requirement_rechecks": [],
+  "checks": [
+    {
+      "id": "parser",
+      "description": "Regression reproduces Conffiles continuation and exact package identity.",
+      "environment": "offline"
+    },
+    {
+      "id": "artifact",
+      "description": "Corrected actual retained-image inventory agrees with read-only dpkg-query; hashes/source identities preserved.",
+      "environment": "offline"
+    },
+    {
+      "id": "regression",
+      "description": "Existing image-inventory/release-preparation checks pass with explained report differences.",
+      "environment": "offline"
+    }
+  ],
+  "tasks": [
+    {
+      "id": "implement",
+      "title": "Correct and qualify release-inventory control parsing",
+      "status": "pending",
+      "environment": "offline",
+      "depends_on": [],
+      "checks": [
+        "parser",
+        "artifact",
+        "regression"
+      ],
+      "human_task": null,
+      "blocker": null,
+      "implementation": null,
+      "evidence": [],
+      "verification": null,
+      "validation": null,
+      "repeats": 0,
+      "resumption": null,
+      "review_policy": "self",
+      "review_reason": "Reversible offline inspector/test correction only; no image/runtime/device mutation or release publication.",
+      "hazards": [],
+      "owned_paths": [
+        "scripts/image_license_inventory.py",
+        "tests/test_image_license_inventory.py",
+        "docs/features/release-inventory-control-fields/"
+      ],
+      "input_paths": [
+        "runtime/sv08_gpt.py",
+        "scripts/prepare_release.py",
+        "tests/test_release_preparation.py"
+      ]
+    }
+  ]
+}
