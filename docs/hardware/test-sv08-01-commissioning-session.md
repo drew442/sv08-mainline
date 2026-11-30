@@ -971,3 +971,128 @@ are unchanged. Full actual selected-software/public-source/notice preparation
 passes with the corrected inspector. Original reports are preserved. Private
 receipt: `inventory-parser-native-result-20261130.json`; public source-fix evidence
 is in `docs/features/release-inventory-control-fields/` on its owned branch.
+
+
+The corrected inventory reconciliation reuses the same verified source indexes
+without new downloads. It maps 510 of 518 actual binary identities to 339 Debian
+source versions, with no unresolved indexed source version. Eight custom builds
+require their existing project/upstream build pins. The Debian references identify
+1,090 unique source files totalling 1,634,293,652 bytes. Source references are not
+yet source-byte retrieval or distribution-permission evidence. The original
+provisional report is retained; corrected private copy is
+`source-accounting-corrected-20261130.json`.
+
+The parser source fix is published in PR40 at 37e3488, with all native/fixture
+acceptance recorded. Its source task is validated, not owner-merged. The wrong
+initial test filename remains in the original task declaration; the actual
+`tests/test_prepare_release.py` file is hash-bound in the submitted evidence.
+No authorization/evidence hashes were silently refreshed.
+
+A necessary source-byte intake now adds a bounded 1,800 process-seconds/2 GiB,
+carrying native ceilings from 26,400 seconds/222 GiB to 28,200 seconds/224 GiB.
+All preceding attempts and outputs carry forward without deletion credit. Assigned
+native data storage has 157,286,379,520 bytes free; nothing large is copied to Codex.
+Fetch at most four files concurrently from the exact authenticated HTTPS pins,
+validate length/SHA256, fsync and full disk readback, then retain a source-indexed
+receipt. First failure stops new requests and preserves partials. This covers
+source files only: no extraction, source execution, host install, printer change,
+LAN serving or public release. Private allocation is
+`debian-source-intake-allocation-20261130.json` in the existing phase directory.
+
+
+The source-only custom-component trace found existing exact source/build pins for
+all eight custom binaries and the selected SPL/FIT/slot/recovery payloads. It did
+not claim archives were present or permissions fully audited. Prepare canonical
+kernel/radio/RAUC/U-Boot/TF-A/project archives and depth-one upstream Git sources
+for the four apps and Armbian. Verify the accepted commits and Armbian's 774 exact
+input files, two board patches, notices and source/build records; no source build
+or execution is needed. This adds a bounded 900 process-seconds/1 GiB, taking
+native ceilings to 29,100 seconds/225 GiB, carrying all old attempts/output with
+no deletion credit. Archive intake is capped at512MiB and Git fetch output at80MiB
+per file with five small depth-one repositories; stop on real overrun/failure.
+Private allocation: `custom-source-intake-allocation-20261130.json`. No host-global
+configuration, credential inspection, printer operation or public release.
+
+
+## Source material packet and current physical dependency — 2026-11-30
+
+All 1,090 Debian source files (339 source versions, 1,634,293,652 bytes) completed
+HTTPS intake with exact length/SHA256 and full disk readback in 513.714 seconds,
+without retries or failed files. Nothing was extracted or executed. The custom
+source stage retained exact kernel/U-Boot/TF-A/RAUC/project archives and five
+pinned shallow upstream repositories. Its final radio fetch initially used a
+GitHub API serialization that differed from the accepted canonical archive. A
+single codeload-URL repair matched the original 2,469,740-byte/c56e850 source pin;
+original bad bytes, receipt and attempt remain. All 774 Armbian input files and
+two boot board patches match. Do not reset these attempts or generation counts.
+
+All 49 exact PyPI source releases (58,971,635 bytes) were hash/readback verified;
+PKG-INFO names/versions match the selected wheels. This exposed an old input
+association claiming MarkupSafe 3.0.3 while pointing to an actual 1.1.1 source archive.
+The new corresponding-source input fixes that row and supplies exact source
+archives for all 49 wheels. Original inputs remain unchanged; actual already-built
+wheel bytes, dependency locks, app payloads and source-build evidence are unchanged.
+The corrected input SHA256 is
+`d94535d4944da615d9bba67576515001e08e8611381d8ea996d6621cd8b08694`.
+Exact gcodeviewer 3.7.18 source c0dad3b was fetched/checked, tied to the selected
+supplier integrity. No package/source code was executed.
+
+The sdbus wheel's static linkage prompted a bounded source trace: the release
+recipe at cf211a7 documents systemd 255.22 and unversioned Debian 11 libcap-dev.
+The exact systemd source commit 356c543, upstream sdbus source/patches and available
+Debian 11 libcap 2.44-1+deb11u1 source material are retained. That is documented supplier
+association, not a measurement of the embedded libcap patch level or a supplier
+wheel reproduction. The source descriptor signature was not independently
+verified; HTTPS/descriptor file hashes were checked. Initial libcap helper syntax
+failed before any remote mutation and was corrected. Preserve these limits; do
+not invent a universal legal-compliance/source-to-binary reproduction pass.
+
+Full actual-image/source/selected-notice preparation reran successfully with the
+changed input in 182.724 seconds. Corrected image inventory and actual image SHA256
+remain unchanged. Notice export then copied 910 unique unmodified texts totalling
+8,094,003 bytes: all actual dpkg/common-license texts from all three roots, wheel/
+npm notices, approved supplementary/standard terms and collected source notices.
+No package copyright was missing in the actual software roots.
+
+The source-only review tar is 2,069,923,840 bytes, SHA256
+`a0a19078bf28eb515ab4e55f02ca0a1dacd06f71a0208dcca95185abd7c87f06`.
+All 2,168 entries were fully read back against the manifest. Its nine exported
+shallow Git repositories pass fsck; five actual project/app checkouts are clean at
+their exact pins. This additional format check generated 420,515,982 bytes of
+explicit disposable clones, still charged. A small non-secret build-input
+companion is 122,880 bytes, SHA256
+`be276f4167972b924a6f36d571dcdb334fc1d226c8c3c7b761ad367d427cb1d0`;
+all 11 files pass byte readback. It includes exact normal/recovery/update profiles/
+manifests, protocol dictionary and PUBLIC signing certificates. No private key,
+owner identity, original archive, printer data or task-root recursion is included.
+The measured original-data export SD profile is private development preservation
+input, not a distributed normal/recovery source input. Both archives remain
+private/unreleased; none establishes physical or overall release qualification.
+
+Source packaging adds 3 GiB generated output within the unused existing process
+allowance, taking current ceilings to 29,100 process-seconds/228 GiB native; source
+ceiling stays 7,200 seconds/1.75 GiB. Prior/quarantined/failed outputs and all attempts
+carry without deletion credit. Large archives stay on the assigned ARM storage;
+only receipts/logs are mirrored on Codex. The first packager heredoc failed local
+syntax before creating a file or launching a remote action; the corrected helper
+was syntax checked before execution. All bounded native process handles are now
+terminal; never restart them from a stale lock/log. Private phase holds source/
+notice/package results and all allocation files. Native source material is under
+`outputs/corresponding-source-package-9eba1cd/` in the existing task root.
+
+PR40 is mergeable and both applicable checks pass at 37e3488: package/release
+46380536661 and agent-workflow 46380536717. Its source task remains validated,
+awaiting owner integration. PR39 remains the separate supported-candidate review.
+No PR was merged. The printer remains PSU OFF/bridge absent/relay present; fresh
+reader observation again found no new SD. No corrected SD write receipt, boot,
+actual login/export, preserved original archive or eMMC installation exists.
+The same card dependency has persisted through the internal-component, normal
+composition and source/OTA preparation continuations. Remaining install,
+commissioning/printing/peripheral and final actual LAN-update/recovery/publication
+steps depend on that physical route. Current next owner task remains moving only
+the new SD to Beelink, keeping the tested rescue aside and USB in the printer.
+
+After archive/readback and exported-Git acceptance, only the regenerable
+`exported-git-check` clone tree (420,515,982 logical bytes) was retired. Source
+archives, the complete source packet, public build-input companion and all
+receipts remain. This cleanup grants no deletion credit to cumulative generation.

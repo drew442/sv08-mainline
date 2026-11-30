@@ -7,11 +7,21 @@ is authorised by this queue or the delivery-overhaul PR.
 
 ## Current checkpoint — 2026-11-30
 
-The complete first-supported-release goal remains active and incomplete. The
-corrected standalone recovery component uses runtime source `9eba1cd`, with image
-`acc875e9…82aa212`; it is built, source-qualified and fully byte-checked. The
-normal/internal-recovery/OTA artifacts retain their c696 identities. Earlier
-profile-only output remains quarantined, and the tested rescue is preserved.
+This execution continuation supersedes artifact/budget statuses in the earlier
+source-task handoff; its original validation bindings remain frozen. Current
+ceilings are native 29,100 process-seconds/228 GiB and source 7,200 seconds/1.75 GiB,
+carrying every prior attempt/output without deletion credit. See the linked
+commissioning session and private phase allocations for source-bound results.
+
+The complete first-supported-release goal remains incomplete; physical progress
+is held on the card transfer. The corrected standalone recovery component uses runtime source `9eba1cd`, with image
+`acc875e9…82aa212`; it is built, source-qualified and fully byte-checked. The affected normal image, internal recovery and revision 6
+LAN-update components
+now also use source 9eba1cd. Normal image SHA256 is `ab23df48…70c7d18`; internal
+recovery is `799d39a5…d14570c`; signed update is `dfb1817e…15f7df8`. Construction,
+full readbacks and relevant software/source checks pass; none is physically
+qualified or publicly released. Old c696 artifacts, the quarantined intermediate
+and tested rescue remain preserved.
 
 Current read-only observations: PSU OFF, printer USB bridge absent, HW-667 relay
 present; the expected new SD is **not detected in Beelink's reader**. The corrected
@@ -25,6 +35,15 @@ and Beelink powered. Fresh exact-card/layout/inactivity/hash checks, reviewed
 prefix write/directreadback/postcheck and explicit returned-card/hands-clear
 confirmation remain required before receive-only-capture-ready USB restoration.
 No corrected-image boot, login, export or installation is claimed.
+
+Offline release-source preparation has verified 1,090 Debian source files for
+339 source versions, custom upstream/boot sources, 49 version-checked Python
+source releases and gcodeviewer source. A wrong MarkupSafe source association
+is corrected in a new input file, with old evidence preserved. The source-only review package and non-secret
+build-input companion now pass
+full readback; they remain private and are not release/physical passes.
+[PR40](https://github.com/drew442/sv08-mainline/pull/40) fixes the offline control
+parser; its two applicable CI workflows pass. No printer operation was needed.
 
 Private independent backup-copy directories are prepared on Beelink and Codex,
 on separate local ext4 filesystems. Recheck actual complete archive size, FAT
