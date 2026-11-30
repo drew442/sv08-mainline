@@ -1,5 +1,45 @@
 # Current delivery state
 
+## Current continuation — corrected recovery component ready, 2026-11-30
+
+The full native first-supported-release goal is active and incomplete. Runtime
+source `9eba1cd` fixes the measured recovery kernel API and console-login defects.
+The standalone corrected SD component is built, source-qualified and fully byte
+checked. Image SHA256 is `acc875e91bddd7e1f4dcf7a112adfba45db18b903a572f02f0fef7cca82aa212`.
+It remains private and unqualified for release/printing. Normal/internal-recovery/
+OTA artifacts retain their c696 source identities; no artifact is relabelled for
+tracking-only updates. The profile-only intermediate image remains quarantined.
+
+On November 30 the same reviewed image hash was rechecked locally and on Beelink.
+The new card is absent from Beelink's reader, and there is no corrected-image
+write receipt. PSU is OFF, printer USB bridge absent and relay present. The next
+owner action is to move only the new SD from the printer host slot to Beelink's
+reader, keeping the tested rescue aside, backup USB in the printer and Beelink
+powered. Fresh reviewed target/layout/inactivity/hash checks remain mandatory.
+No printer power restoration occurs until verified write/postcheck, card return
+and explicit fitted/hands-clear confirmation with receive-only capture ready.
+
+The existing source run `c58c1f75e9ff4db9b256ae38823629a7` retains its scope,
+acceptance checks and previous attempts. Its authoritative feature record governs
+source-checkpoint status. The new source/build evidence is
+`docs/features/supported-release-candidate/kernel-api-build-evidence.json`.
+Physical boot/login/export, independent backup copies, actual installation,
+commissioning/printing/peripherals, final LAN update/recovery and qualified
+publication remain outstanding; software/fixture passes do not satisfy them.
+
+Private independent backup-copy directories are prepared on Beelink and Codex.
+Their complete archive size, available capacity, FAT limits and remaining output
+allowance must pass before export/copy. Current ceilings remain source 7,200 seconds/
+1.75 GiB and native 23,400 seconds/190 GiB, including all prior/quarantined output and
+attempts without deletion credits. Do not rebuild images for this record update.
+The [physical queue](../docs/hardware/coordinated-human-tasks.md) and its single
+commissioning session own the next physical boundary and current observations.
+
+## Earlier delivery checkpoints (historical)
+
+The dated text below retains its evidence at that time. Its old next actions,
+power/media states and budgets are superseded by the current section above.
+
 ## Current continuation — recovery media ready, 2026-11-19
 
 The native first-supported-release goal remains active. The actual 31,014,191,104-byte

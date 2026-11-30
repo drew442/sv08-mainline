@@ -753,3 +753,48 @@ rescue aside and backup USB unchanged in the printer. No new physical write or
 export has occurred since the diagnostic. Cumulative ceilings remain 23,400 seconds/
 190 GiB native output and 7,200 seconds/1.75 GiB source; all prior/quarantined outputs
 and attempts carry forward without deletion credit.
+
+
+## Resumption and backup-copy preparation, 2026-11-30
+
+The native goal was explicitly resumed with its full release objective intact.
+Read-only reconciliation found the expected new SD absent from Beelink, PSU OFF,
+printer bridge absent and relay present. The corrected-image write and postcheck
+receipts are absent. Fresh complete local and staged-image hashes still equal
+`acc875e91bddd7e1f4dcf7a112adfba45db18b903a572f02f0fef7cca82aa212`.
+No write, power restoration or printer operation was attempted on this resumption.
+The previous turn made source/build/evidence progress; this is not a presumed live
+process wait. Earlier capture jobs remain historical, not proof of a running job.
+
+Concrete private copy destinations are now prepared: Beelink
+`/var/tmp/sv08-release-20261119/original-backup-copies` (root 0700, local ext4,
+5,662,425,088 bytes free) and Codex
+`~/.sv08-release-20261117/first-export-20261120/original-backup-copies` (drew 0700,
+local ext4, 3,511,545,856 bytes free). Both are empty. The complete original archive
+must first finish and verify on the actual USB; after ordinary shutdown/unmount
+and USB hold-off the owner can transfer that USB for read-only copying. Bind its
+actual archive name/hash, exact USB identity and live size before copy. Unique
+private 0600 destination files require full hash/size readback after durable flush;
+no private archive contents or keys enter public evidence.
+
+Initial copy allocation is up to 1 GiB per copy, reserving 1 GiB free on each host;
+recheck both capacities, FAT/file limits and the existing cumulative allowance
+before export. This is an execution allocation, not a data-exclusion policy. If
+complete required data exceeds it, provision suitable capacity/allowance first;
+never omit data to make a backup fit. No backup or preservation result is claimed.
+Private plan is `original-backup-copy-plan.json` in the existing phase directory.
+
+The offline source/evidence continuation also reconciles the owned current-goals
+handoff with actual state. Runtime code remains 9eba1cd; documentation checkpoints
+are separate from the built image identity. The 77 previously bound input hashes were
+checked: exactly 4 source/test files changed before the new evidence update, and
+all 4 are covered by 135 passed affected/related checks plus native construction,
+public project-source qualification and full SD readbacks. Old rendered/PAM/
+activation evidence is reused only for matching inputs; old receipts/hashes and
+failed attempts remain preserved. The existing task/run and C1–C5 scope are
+unchanged. The full goal still needs the physical and publication phases above.
+
+This reconciliation/source-closure suballowance is 300 process-seconds/16 MiB inside
+the existing source 7,200 seconds/1.75 GiB ceiling. Native ceiling remains 23,400 seconds/
+190 GiB; all previous outputs/attempts remain charged with no deletion credit.
+No image rebuild, tool install, unrelated work interruption or new spending.

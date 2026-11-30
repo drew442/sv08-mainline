@@ -5,41 +5,32 @@ Use [one configured-printer commissioning session](test-sv08-01-commissioning-se
 not separate repeated sensor/firmware/print appointments. No physical operation
 is authorised by this queue or the delivery-overhaul PR.
 
-## Current checkpoint — 2026-11-20
+## Current checkpoint — 2026-11-30
 
-This supersedes older preparation/dispatch statements below. The owner confirmed
-that the newly prepared card is fitted, the old tested rescue card is set aside,
-and hands are clear. The coordinator operates PSU power through Beelink's
-`sv08-power`, USB host power through the identified HW-667 relay, and screen/input
-through GLKVM. Do not ask the owner to unplug power or report the screen.
+The complete first-supported-release goal remains active and incomplete. The
+corrected standalone recovery component uses runtime source `9eba1cd`, with image
+`acc875e9…82aa212`; it is built, source-qualified and fully byte-checked. The
+normal/internal-recovery/OTA artifacts retain their c696 identities. Earlier
+profile-only output remains quarantined, and the tested rescue is preserved.
 
-The new independent SD booted its verified sealed userspace. Its storage preparer
-refused a topology mismatch **before mounting printer data or the backup USB**.
-The actual differing field is not yet known; no policy bypass or export occurred.
-GLKVM shows the recovery page. VT2 starts, but cannot execute missing `/bin/login`;
-the convenience account therefore has no working login through that path.
+Current read-only observations: PSU OFF, printer USB bridge absent, HW-667 relay
+present; the expected new SD is **not detected in Beelink's reader**. The corrected
+image hash matches locally and in root-owned Beelink staging. There is no write
+receipt for that image. The coordinator controls PSU/USB power and GLKVM; do not
+ask the owner to switch power or report the screen.
 
-A separately assessed single GLKVM Power-key request produced clean unmount and
-`Power down`. USB power was then held off and observed absent; PSU remains OFF.
-The fitted diagnostic SD booted and its attended console collected the actual
-inventory. The mismatch is proven: SD removable false and final CID byte `e1`
-versus the policy's true/reader `01`; all other media fields match. Exact measured
-values now replace all SD role references, without relaxing the identity guard.
-Only read-only SD root/userspace were mounted; SD/eMMC/USB write counters were zero.
+Current owner action: move **only the same new SD** from the printer host slot to
+Beelink's reader, keeping the old tested rescue aside, backup USB in the printer
+and Beelink powered. Fresh exact-card/layout/inactivity/hash checks, reviewed
+prefix write/directreadback/postcheck and explicit returned-card/hands-clear
+confirmation remain required before receive-only-capture-ready USB restoration.
+No corrected-image boot, login, export or installation is claimed.
 
-The diagnostic host is cleanly shut down and USB power held off. A fresh recovery
-component at `9eba1cd` now includes the measured policy, exact SELinux API admission
-and working console entry point/separate volatile home. Fresh cached-package
-assembly, public-source qualification and complete SD byte checks pass; all four
-PR workflows pass at `7f4e77a`. The profile-only image remains quarantined.
-
-The independent changed-image assessment returned GO with conditions for the exact
-new-card prefix write, one host-only boot, and live login/export checks. Current
-owner action is to move **only the new SD** from the printer's host slot to
-Beelink's reader. Keep tested rescue aside, backup USB in the printer and Beelink
-powered. Fresh identity/layout/inactivity/hash checks and full write readback
-remain required before its return; no new boot/export/installation is claimed.
-See the [ready component record](test-sv08-01-commissioning-session.md#corrected-recovery-component-ready-2026-11-20).
+Private independent backup-copy directories are prepared on Beelink and Codex,
+on separate local ext4 filesystems. Recheck actual complete archive size, FAT
+limits, free capacity and cumulative allowance before export/copy; no archive has
+been copied. The source feature record governs offline checkpoint status; it
+does not complete any physical phase. See the [latest reconciliation](test-sv08-01-commissioning-session.md#resumption-and-backup-copy-preparation-2026-11-30).
 
 | Existing H scope | Remaining action | Before requesting attendance |
 | --- | --- | --- |
