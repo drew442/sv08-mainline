@@ -262,3 +262,26 @@ module pins remain unchanged. Final changed supported checks12pass; unchanged
 SD-loader8pass, prior media63pass and root preservation/ownership9pass retain
 their named logs/hashes. Agent routes are requested named profiles; effective
 settings are not independently observable and no savings are claimed.
+
+
+## Recovery compatibility source checkpoint — 2026-11-30
+
+The [new source/build evidence](kernel-api-build-evidence.json) closes the offline
+C1–C5 continuation for runtime source `9eba1cd`. It preserves the earlier source
+checkpoint and all historical evidence. An audit of the 77 previously bound files
+found exactly 4 changed source/test files; those passed 135 unique affected/related
+checks. Other prior input hashes still match, including owner/PAM/UI/activation
+inputs, so their matching evidence is reused rather than relabelled.
+
+Fresh recovery assembly, SD derivation, filesystem build, standard payloads,
+public matching project-source qualification and full assembled-image byte checks
+passed. The normal/internal-recovery/OTA artifacts retain their original c696
+identities. No ancestor exception relabels new runtime code as old source.
+The corrected image is `acc875e91bddd7e1f4dcf7a112adfba45db18b903a572f02f0fef7cca82aa212`.
+
+Current-state reconciliation on November 30 found matching local/Beelink image
+hashes, no new-image write receipt and no new card in Beelink. The printer PSU is
+OFF and bridge absent. Actual new-image login/preparation/export remains pending;
+none is inferred from source fixtures. The existing commissioning session owns
+that next boundary and the full release goal remains incomplete. Historical
+failure logs, source identities and cumulative allowances are retained unchanged.
