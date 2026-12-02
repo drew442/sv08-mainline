@@ -16,7 +16,8 @@ commissioning session and private phase allocations for source-bound results.
 The complete first-supported-release goal remains incomplete. Actual SD boot
 exposed a missing whole-medium read-only step in the shared initramfs selector.
 Repair at `0f5b86d` passes119 source checks and a native KVM component check using
-the pinned Debian VM kernel; physical image assembly/readback/review remain.
+the pinned Debian VM kernel. Its source-qualified physical image is fully built,
+read back, independently assessed and written/verified on the new card.
 The last physically attempted standalone recovery component uses runtime source `9eba1cd`, with image
 `acc875e9…82aa212`; it is built, source-qualified and fully byte-checked. The affected normal image, internal recovery and revision 6
 LAN-update components
@@ -38,10 +39,12 @@ preserved. Do not repeat this unchanged boot or bypass the provider protection.
 The coordinator controls PSU/USB power and GLKVM; do not
 ask the owner to switch power or report the screen.
 
-The new SD is back in Beelink's reader. No owner action is requested while the
-replacement image is prepared. Keep the old tested rescue aside, backup USB in
-the printer and Beelink powered. Changed-image assessment precedes a new write;
-another fitted/hands-clear confirmation will precede any later boot.
+The new704MiB image `213e6c77…dbd37d` passed exact prefix write/direct readback and
+postcheck at00:58UTC; no tail write, resize or repair. Current owner action:
+move only this newly verified SD from Beelink's reader to the printer host slot
+and confirm fitted/hands clear. Keep the old tested rescue aside, backup USB in
+the printer and Beelink powered. Receive-only capture and fresh power guards
+precede the single assessed host-only boot; no such boot is yet claimed.
 Actual export, preservation copies and installation remain unproven.
 
 Offline release-source preparation has verified 1,090 Debian source files for

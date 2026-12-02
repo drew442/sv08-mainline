@@ -285,3 +285,10 @@ OFF and bridge absent. Actual new-image login/preparation/export remains pending
 none is inferred from source fixtures. The existing commissioning session owns
 that next boundary and the full release goal remains incomplete. Historical
 failure logs, source identities and cumulative allowances are retained unchanged.
+
+
+## Whole-medium recovery protection checkpoint — 2026-12-02
+
+Actual9eba recovery boot measured whole-SD RO0/partitionRO1 and safely refused; public login/UID/home passed. Source0f5b86d now protects and verifies both canonical devices before mounting, preserving provider admission. [New evidence](whole-medium-evidence.json) records119 source passes, native KVM component proof with its Debian kernel substitution, fresh source-qualified recovery construction and complete image/readback bindings. One new-card prefix write/direct readback/postcheck passes for image213e6c77…dbd37d. No new-source physical boot or archive/install/printing pass is claimed.
+
+Previous records, receipts and failed attempts remain historical and unchanged. Exactly the selector and three tests differ from9eba executable/test inputs; other code-bound results are reused explicitly. Current full release state, power/media handoff and allowances are in the existing H queue/session and current-goals entry. Owner power-light/fan observations are separately bound in [their result](power-control-evidence-20261202.json). PR39 remains draft pending actual physical progression; the full release goal is not complete.
