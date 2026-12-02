@@ -755,6 +755,38 @@ export has occurred since the diagnostic. Cumulative ceilings remain 23,400 seco
 and attempts carry forward without deletion credit.
 
 
+## Owner power-control checks — 2026-12-02
+
+The owner requested independent USB host-power and main-PSU light/fan checks.
+After separately assessed one-packet USB restoration with PSU OFF, the printer
+bridge appeared and the owner confirmed the host power light. The existing eMMC
+boot stopped at SPL DRAM final size validation before Linux; no boot repair was
+attempted. The explicit failure/hang and bounded static capture were preserved.
+
+Before USB removal, the owner requested PSU ON. The pending USB-OFF action had
+not executed and was superseded. A separate assessment admitted one bounded
+PSU ON/OFF test with USB retained, fresh utility/target/status checks, receive-only
+capture and OFF cleanup ready. Separate plug status reads confirmed ON at
+00:40:23 and OFF at00:41:53 after the90-second observation window. Owner confirmed
+“PSU fan running; host LEDs on”. The actual utility SHA256 is
+`512ae106d30cf572f65eb400fd8955a27c2937bf9179f3090cfd2fd933f2acea`.
+
+Healthy RX capture was ready before the PSU cycle and observed no further UART
+bytes or port errors. The post-cycle independent assessment distinguished its
+continued-pre-OS-halt inference from a newly observed Linux shutdown. Fresh
+guards then admitted one USB hold-off at00:43:47, followed by five bridge-absent/
+relay-present samples and PSU OFF. No heater/motor/MCU, wiring, configuration,
+storage or boot-repair commands were issued. Actual eMMC binary identity and
+fresh MCU electrical-output safety were not measured by these light checks.
+
+[Sanitized power-control evidence](../features/supported-release-candidate/power-control-evidence-20261202.json)
+records scope, the restore wrapper's final metadata-save failure and its read-only
+reconciliation without action retry, independent assessments and owner observations.
+Original receipts/console are private under `host-light-test-20261202/`; native
+recovery builds continued independently. These checks establish power-control/
+fan/LED observations, not boot, thermal, printing or release qualification.
+The new SD remains in Beelink's reader; old rescue remains aside.
+
 ## Actual corrected SD boot and protected refusal — 2026-12-02
 
 Owner confirmed the verified card fitted and hands clear. Fresh PSU OFF, exact

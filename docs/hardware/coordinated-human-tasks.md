@@ -9,13 +9,15 @@ is authorised by this queue or the delivery-overhaul PR.
 
 This execution continuation supersedes artifact/budget statuses in the earlier
 source-task handoff; its original validation bindings remain frozen. Current
-ceilings are native 31,200 process-seconds/229.25 GiB and source 8,400 seconds/1.8125 GiB,
+ceilings are native 33,000 process-seconds/237.25 GiB and source 8,400 seconds/1.8125 GiB,
 carrying every prior attempt/output without deletion credit. See the linked
 commissioning session and private phase allocations for source-bound results.
 
 The complete first-supported-release goal remains incomplete. Actual SD boot
-exposed a missing whole-medium read-only step in the shared initramfs selector;
-source repair and fresh artifact qualification are required. The standalone recovery component uses runtime source `9eba1cd`, with image
+exposed a missing whole-medium read-only step in the shared initramfs selector.
+Repair at `0f5b86d` passes119 source checks and a native KVM component check using
+the pinned Debian VM kernel; physical image assembly/readback/review remain.
+The last physically attempted standalone recovery component uses runtime source `9eba1cd`, with image
 `acc875e9…82aa212`; it is built, source-qualified and fully byte-checked. The affected normal image, internal recovery and revision 6
 LAN-update components
 now also use source 9eba1cd. Normal image SHA256 is `ab23df48…70c7d18`; internal
@@ -24,8 +26,10 @@ full readbacks and relevant software/source checks pass; none is physically
 qualified or publicly released. Old c696 artifacts, the quarantined intermediate
 and tested rescue remain preserved.
 
-Current observations: PSU OFF, printer USB bridge absent, HW-667 relay present
-after positive orderly halt and reviewed USB hold-off. The owner fitted the
+Current observations: PSU OFF, printer USB bridge absent, HW-667 relay present.
+The owner's subsequent USB/main-PSU light/fan checks passed and ended with both
+power controls OFF; [the separate result](../features/supported-release-candidate/power-control-evidence-20261202.json)
+records the observed pre-OS eMMC halt and reviewed stop basis. Earlier, the owner fitted the
 verified new SD; its one host-only boot verified the exact envelope/userspace and
 the public recovery login, UID1000 and HOME0700. Preparation refused whole-SD
 RO=0 despite partition RO=1, and cleaned up the source/destination mounts. No
@@ -34,10 +38,10 @@ preserved. Do not repeat this unchanged boot or bypass the provider protection.
 The coordinator controls PSU/USB power and GLKVM; do not
 ask the owner to switch power or report the screen.
 
-Current owner action: return **only the new SD** from the printer host slot to
-Beelink's reader, keeping the old tested rescue aside, backup USB in the printer
-and Beelink powered. Repair/test/build and changed-image assessment precede a new
-write; another fitted/hands-clear confirmation will precede any later boot.
+The new SD is back in Beelink's reader. No owner action is requested while the
+replacement image is prepared. Keep the old tested rescue aside, backup USB in
+the printer and Beelink powered. Changed-image assessment precedes a new write;
+another fitted/hands-clear confirmation will precede any later boot.
 Actual export, preservation copies and installation remain unproven.
 
 Offline release-source preparation has verified 1,090 Debian source files for
