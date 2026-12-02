@@ -755,6 +755,51 @@ export has occurred since the diagnostic. Cumulative ceilings remain 23,400 seco
 and attempts carry forward without deletion credit.
 
 
+## Actual corrected SD boot and protected refusal — 2026-12-02
+
+Owner confirmed the verified card fitted and hands clear. Fresh PSU OFF, exact
+HW-667 relay identity, absent printer bridge/card reader and successful prior
+write/postcheck receipts admitted the single reviewed USB restoration at
+00:13:30 UTC. The receive-only collector was active beforehand. Actual kernel
+command line matches both expected envelope/provider hashes, with no debug
+argument; independent compressed userspace verification passed.
+
+Preparation protected the source eMMC whole device and data partition and mounted
+ext4 `ro,noload,nosuid,nodev,noexec`. Its final provider snapshot then refused:
+**Recovery root requires premounted read-only partition AND whole medium**.
+It cleaned up the source/destination mounts. No export or installation was
+requested; no live policy edit, manual mount or bypass was attempted.
+
+The public `recovery` login now succeeds on the actual host. Visual read-only
+checks establish UID/GID1000, HOME `/run/recovery-user`, owned UID1000/mode0700;
+the original API/login/home fixes therefore have actual evidence. A separate
+read-only sysfs observation establishes recovery whole SD RO=0 and partition
+RO=1; root is `/dev/mmcblk2p2 ext4 ro,relatime,norecovery`. This confirms the source
+diagnosis: the shared initramfs selector protects only the partition, while the
+provider correctly demands both. Preserve the protection and fix the selector.
+
+One ordinary HID power-key shutdown completed at 00:16:35 UTC: all filesystems
+unmounted, swaps deactivated, final sync and `reboot: Power down` observed.
+The read-only userspace loop remained attached at shutdown; no claim that every
+loop detached. Only after that evidence did the reviewed relay hold USB power off
+at 00:16:51 UTC. Five samples found bridge absent/relay present, and PSU stayed
+OFF. Capture was stopped, inactive/dead, MainPID0/ExecMainStatus0. Console70,680
+bytes, SHA256 `910c1a8bd9367bb03edfd022bcfe35f8367694dbca29c23ffcf990226ed89c46`.
+
+[Sanitized result](../features/supported-release-candidate/sd-whole-medium-failure-20261202.json)
+binds the source/image, observations and limitations. Original console, inspected
+screenshots and process/action receipts remain private in the existing phase's
+`fixed-boot-20261202/`. A fresh project_researcher with omitted effort (configured
+low, effective unobserved) traced only source; no hardware delegation occurred.
+The same supported-candidate task is reopened, preserving its historical source
+validation and carrying previous run/allowances forward. Current ceilings are
+native31,200seconds/229.25GiB and source8,400seconds/1.8125GiB; the added boot
+continuation is1,800seconds/256MiB and source repair1,200seconds/64MiB. No deletion
+credit. New SD return to Beelink's reader is requested; old rescue remains aside,
+backup USB remains in printer. Replacement build/write/boot needs changed-image
+assessment and fresh guards. Actual export, preservation, installation and the
+full supported-release goal remain incomplete.
+
 ## Corrected SD written and verified — 2026-11-30 22:45 UTC
 
 The owner confirmed the new card was in Beelink's reader. Fresh checks found

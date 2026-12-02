@@ -1,0 +1,42 @@
+{
+  "source_revision": "9eba1cdbf955a316940a2f98fccf1904d37d6319",
+  "image_sha256": "acc875e91bddd7e1f4dcf7a112adfba45db18b903a572f02f0fef7cca82aa212",
+  "date": "2026-12-02",
+  "environment": "Actual configured test-sv08-01, host USB power only, PSU OFF",
+  "owner_confirmation": "card fitted; hands clear",
+  "usb_restore_utc": "2026-12-02T00:13:30Z",
+  "kernel": "6.18.51-sv08-candidate1",
+  "envelope_sha256": "58babee62bb208b715b1cb7f00ddd9500822f9df8d73fe59cc62876c74062997",
+  "provider_sha256": "718aed5186729f3cb441f07b00f21d9bc9009738e980a227a321115787422b6e",
+  "verified_userspace": true,
+  "preparation": "failed safely: Recovery root requires premounted read-only partition AND whole medium",
+  "cleanup": "source/destination mount units deactivated; source ext4 unmounted",
+  "independent_readonly_observations": {
+    "recovery_whole_sysfs_ro": 0,
+    "recovery_partition_sysfs_ro": 1,
+    "root_mount": "/dev/mmcblk2p2 ext4 ro,relatime,norecovery"
+  },
+  "public_local_login": {
+    "authenticated": true,
+    "uid": 1000,
+    "gid": 1000,
+    "home": "/run/recovery-user",
+    "home_uid": 1000,
+    "home_mode": "0700"
+  },
+  "no_export_or_install_requested": true,
+  "no_mcu_motion_or_heat_requested": true,
+  "halt_utc": "2026-12-02T00:16:35Z",
+  "halt": "All filesystems unmounted; all swaps deactivated; reboot: Power down",
+  "halt_limitation": "Read-only userspace loop remained attached at shutdown; final sync and Power down positively observed. Do not claim every loop detached.",
+  "usb_holdoff_utc": "2026-12-02T00:16:51Z",
+  "usb_holdoff_observed": "printer bridge absent across five samples, relay present, PSU OFF",
+  "capture_unit": "sv08-export-capture-20261202.service",
+  "capture_final_state": "inactive/dead, MainPID0, ExecMainStatus0",
+  "console_bytes": 70680,
+  "console_sha256": "910c1a8bd9367bb03edfd022bcfe35f8367694dbca29c23ffcf990226ed89c46",
+  "private_evidence": "existing release phase first-export-20261120/fixed-boot-20261202; original UART and inspected screenshots retained, not published",
+  "source_diagnosis": "configs/host-os/recovery-board-root protects only the partition; provider correctly requires partition AND whole medium. Preserve refusal; fix shared selector before mount.",
+  "agent_assignment": "project_researcher, omitted effort/configured low, fork_turns=none; effective runtime settings not independently observed",
+  "release_or_printing_acceptance": false
+}

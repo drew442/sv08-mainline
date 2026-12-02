@@ -5,16 +5,17 @@ Use [one configured-printer commissioning session](test-sv08-01-commissioning-se
 not separate repeated sensor/firmware/print appointments. No physical operation
 is authorised by this queue or the delivery-overhaul PR.
 
-## Current checkpoint — 2026-11-30
+## Current checkpoint — 2026-12-02
 
 This execution continuation supersedes artifact/budget statuses in the earlier
 source-task handoff; its original validation bindings remain frozen. Current
-ceilings are native 29,400 process-seconds/229 GiB and source 7,200 seconds/1.75 GiB,
+ceilings are native 31,200 process-seconds/229.25 GiB and source 8,400 seconds/1.8125 GiB,
 carrying every prior attempt/output without deletion credit. See the linked
 commissioning session and private phase allocations for source-bound results.
 
-The complete first-supported-release goal remains incomplete; physical progress
-is held on the card transfer. The corrected standalone recovery component uses runtime source `9eba1cd`, with image
+The complete first-supported-release goal remains incomplete. Actual SD boot
+exposed a missing whole-medium read-only step in the shared initramfs selector;
+source repair and fresh artifact qualification are required. The standalone recovery component uses runtime source `9eba1cd`, with image
 `acc875e9…82aa212`; it is built, source-qualified and fully byte-checked. The affected normal image, internal recovery and revision 6
 LAN-update components
 now also use source 9eba1cd. Normal image SHA256 is `ab23df48…70c7d18`; internal
@@ -23,19 +24,21 @@ full readbacks and relevant software/source checks pass; none is physically
 qualified or publicly released. Old c696 artifacts, the quarantined intermediate
 and tested rescue remain preserved.
 
-Current observations: PSU OFF, printer USB bridge absent, HW-667 relay
-present. The owner returned the expected new SD to Beelink's reader. The reviewed
-corrected-image prefix write, full direct readback and partition/inactivity
-postcheck passed at 22:45 UTC. The card is unmounted and ready to remove; the
-write receipt is preserved remotely and a sanitized execution record locally.
+Current observations: PSU OFF, printer USB bridge absent, HW-667 relay present
+after positive orderly halt and reviewed USB hold-off. The owner fitted the
+verified new SD; its one host-only boot verified the exact envelope/userspace and
+the public recovery login, UID1000 and HOME0700. Preparation refused whole-SD
+RO=0 despite partition RO=1, and cleaned up the source/destination mounts. No
+export or installation was requested. Capture is stopped; original evidence is
+preserved. Do not repeat this unchanged boot or bypass the provider protection.
 The coordinator controls PSU/USB power and GLKVM; do not
 ask the owner to switch power or report the screen.
 
-Current owner action: move **only the newly written SD** from Beelink's reader to
-the printer host slot, keeping the old tested rescue aside, backup USB in the
-printer and Beelink powered. Explicit returned-card/hands-clear confirmation
-remains required before receive-only-capture-ready USB restoration.
-No corrected-image boot, login, export or installation is claimed.
+Current owner action: return **only the new SD** from the printer host slot to
+Beelink's reader, keeping the old tested rescue aside, backup USB in the printer
+and Beelink powered. Repair/test/build and changed-image assessment precede a new
+write; another fitted/hands-clear confirmation will precede any later boot.
+Actual export, preservation copies and installation remain unproven.
 
 Offline release-source preparation has verified 1,090 Debian source files for
 339 source versions, custom upstream/boot sources, 49 version-checked Python
