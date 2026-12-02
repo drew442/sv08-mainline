@@ -1,39 +1,52 @@
-# Current delivery state
+# Current goals
 
-## Current continuation — corrected recovery component ready, 2026-11-30
+## Current continuation — verified whole-medium recovery fix, 2026-12-02
 
-The full native first-supported-release goal is active and incomplete. Runtime
-source `9eba1cd` fixes the measured recovery kernel API and console-login defects.
-The standalone corrected SD component is built, source-qualified and fully byte
-checked. Image SHA256 is `acc875e91bddd7e1f4dcf7a112adfba45db18b903a572f02f0fef7cca82aa212`.
-It remains private and unqualified for release/printing. Normal/internal-recovery/
-OTA artifacts retain their c696 source identities; no artifact is relabelled for
-tracking-only updates. The profile-only intermediate image remains quarantined.
+The full first-supported-release objective remains incomplete. Source `0f5b86d`
+fixes the demonstrated missing whole-SD read-only step in the shared initramfs
+selector; provider protection remains unchanged. Exactly one production selector
+and three test files differ from runtime `9eba1cd`. Fresh119 source checks and a
+native KVM component test pass. The latter substitutes the pinned Debian VM
+kernel because the H616 kernel has no Virtio drivers; actual H616 qualification
+remains separate.
 
-On November 30 the same reviewed image hash was rechecked locally and on Beelink.
-The new card is absent from Beelink's reader, and there is no corrected-image
-write receipt. PSU is OFF, printer USB bridge absent and relay present. The next
-owner action is to move only the new SD from the printer host slot to Beelink's
-reader, keeping the tested rescue aside, backup USB in the printer and Beelink
-powered. Fresh reviewed target/layout/inactivity/hash checks remain mandatory.
-No printer power restoration occurs until verified write/postcheck, card return
-and explicit fitted/hands-clear confirmation with receive-only capture ready.
+Fresh recovery assembly/derive/build and anonymous project-source verification
+bind0f5b86d. The production initrd equals the source gate exactly, without VM
+instrumentation. The complete704MiB SD image SHA256 is
+`213e6c77a59d1788aa48ccd8896b6689cb46726b2f5e4a95e0a1fc80f3dbd37d`.
+Changed-image independent assessment passed with conditions. One exact new-card
+prefix write, full direct readback and postcheck passed at00:58UTC. The card is
+unmounted; owner return/fitted-hands-clear confirmation precedes the next
+receive-only-capture-ready host-only boot. Old tested rescue remains aside and
+the backup USB stays in the printer.
 
-The existing source run `c58c1f75e9ff4db9b256ae38823629a7` retains its scope,
-acceptance checks and previous attempts. Its authoritative feature record governs
-source-checkpoint status. The new source/build evidence is
-`docs/features/supported-release-candidate/kernel-api-build-evidence.json`.
-Physical boot/login/export, independent backup copies, actual installation,
-commissioning/printing/peripherals, final LAN update/recovery and qualified
-publication remain outstanding; software/fixture passes do not satisfy them.
+The last9eba physical SD boot verified sealed userspace and actual public login,
+UID1000 and HOME0700, then safely refused recovery whole-SD RO=0/partitionRO=1.
+No export/install was requested. Owner subsequently confirmed USB host LED and
+PSU fan/host LEDs in bounded independently assessed power tests. Both power
+controls are now OFF; the existing eMMC's pre-OS DRAM halt and stop inference are
+recorded separately, without claiming a normal eMMC boot or new OS shutdown.
 
-Private independent backup-copy directories are prepared on Beelink and Codex.
-Their complete archive size, available capacity, FAT limits and remaining output
-allowance must pass before export/copy. Current ceilings remain source 7,200 seconds/
-1.75 GiB and native 23,400 seconds/190 GiB, including all prior/quarantined output and
-attempts without deletion credits. Do not rebuild images for this record update.
-The [physical queue](../docs/hardware/coordinated-human-tasks.md) and its single
-commissioning session own the next physical boundary and current observations.
+Normal image, internal recovery and revision6 OTA remain truthfully9eba artifacts.
+The verified source/notice review packet remains bound to those9eba artifacts;
+no bytes or historical evidence are relabelled. Four obsolete c696 intermediate
+roots were retired only after preserving their metadata and checking retained
+completed images/bundle. No deletion credit.
+
+The same supported-release-candidate C1–C5 task continues in run
+`9b9b8471706241d5aecbb333d8b00abf`, session `supported-release-20261202`, carrying
+previous run `c58c1f75e9ff4db9b256ae38823629a7`, attempts and allowances forward.
+The authoritative feature record governs source-checkpoint status. Current
+ceilings are source8,400process-seconds/1.8125GiB and native33,000seconds/237.25GiB.
+Physical boot/preparation/export, independently preserved complete original,
+installation/owner setup, commissioning/printing/peripherals, final LAN update/
+recovery and qualified publication remain. Before actual export/copy, bind live
+archive plan/size, FAT limits, free capacities and cumulative allowance; never
+omit data to fit an allocation.
+
+Use the [single current physical queue](../docs/hardware/coordinated-human-tasks.md)
+and its commissioning session for next actions. PR39 remains draft; source,
+construction, native fixtures and physical/release qualification are distinct.
 
 ## Earlier delivery checkpoints (historical)
 

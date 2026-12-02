@@ -755,6 +755,90 @@ export has occurred since the diagnostic. Cumulative ceilings remain 23,400 seco
 and attempts carry forward without deletion credit.
 
 
+## Whole-medium source repair and verified replacement card — 2026-12-02
+
+Source `0f5b86dd481b04a13b602f29abd4ee9e51fc2bc0` adds canonical parent topology/
+device identity checks, then sets and checks whole-medium and partition RO before
+the recovery mount. Runtime provider protection remains unchanged. Exactly this
+selector and three test files differ from9eba executable/test inputs. Fresh119
+source checks pass: board12, SD host8, media35, recovery image39, preparation13,
+supported composition12. Original failures and corrected invocations remain
+preserved; worker results are explicitly transcribed tool evidence, not raw logs.
+Unchanged prior source/rendered/native evidence retains its original identities.
+
+Native fresh assembly211.836s, derive35.993s, build222.141s and payload4.757s
+complete with source preserved. Anonymous corresponding project-source and
+filesystem checks pass. Complete unchanged measured policy and all installed
+provider inputs match the new envelope/provider bindings. Root image SHA256 is
+`4c9b5f263cd6adea1b9c2285589313d3b82318d9f269bf8691b238c3737315f8`;
+production initrd is `32d9a58a780c31924352874cf3f1d95bb7c4b68ae3ddf31ea82476e9b82da3a1`.
+
+Native KVM reports enabled/present true, initial writable disk whole/partition
+RO0/0 and post-selector1/1, verified compressed userspace and unchanged guest
+disk in11.800s. Initial fixture setup found the production H616 kernel lacks
+Virtio; the corrected fixture uses the already pinned Debian6.12 VM kernel and
+module closure, with driver loading/flag observations only. This is a component
+check, not actual H616 or export/service qualification. The physical initrd is
+separately extracted and compared byte-for-byte with the uninstrumented source
+gate; no VM markers enter the card.
+
+Full SD assembly/readback19.076s binds source0f5b86d and image
+`213e6c77a59d1788aa48ccd8896b6689cb46726b2f5e4a95e0a1fc80f3dbd37d`.
+Kernel, DTB, BL31, SD-only loader configuration, DRAM/rail settings remain exact
+reviewed inputs. All GPT/SPL/root/FAT payloads, zero eMMC environment regions and
+both kernel-manifest bindings pass readback. Beelink staging is root0600 and
+matches the full image. Changed-image independent assessment passes with the
+existing source/target/recovery, actual admission, backup completeness and safe
+shutdown conditions; no installation, MCU, heat, motion or release coverage.
+
+One exact new-card738,197,504-byte prefix write passed in73.888s at00:58:11UTC.
+Direct readback matches every byte; no tail write, resize or repair. Exact card,
+geometry, UUID, mount/swap/holder/open-user and postcheck guards pass. PSU OFF and
+printer bridge absent/relay present were rechecked. Owner has been asked to fit
+this card and confirm hands clear; actual0f5b86d boot/export/install remain open.
+Original private receipts are in the phase `fixed-boot-20261202/` and Beelink's
+`whole-ro-card-0f5b86d/`; prior evidence and images remain distinct.
+
+Native allowance adds1,800seconds/8GiB for this build/fixture/assembly/staging/
+guarded-write continuation, taking ceilings to33,000seconds/237.25GiB; source
+remains8,400seconds/1.8125GiB. Prior light-test suballocations and all failed
+attempts/output remain charged. Four generated c696 intermediate roots were
+retired after full checks of retained completed normal/recovery images and OTA;
+every top-level manifest/log was copied and hash-checked first. No completed
+image/bundle or historical evidence was removed, and no deletion credit claimed.
+
+## Owner power-control checks — 2026-12-02
+
+The owner requested independent USB host-power and main-PSU light/fan checks.
+After separately assessed one-packet USB restoration with PSU OFF, the printer
+bridge appeared and the owner confirmed the host power light. The existing eMMC
+boot stopped at SPL DRAM final size validation before Linux; no boot repair was
+attempted. The explicit failure/hang and bounded static capture were preserved.
+
+Before USB removal, the owner requested PSU ON. The pending USB-OFF action had
+not executed and was superseded. A separate assessment admitted one bounded
+PSU ON/OFF test with USB retained, fresh utility/target/status checks, receive-only
+capture and OFF cleanup ready. Separate plug status reads confirmed ON at
+00:40:23 and OFF at00:41:53 after the90-second observation window. Owner confirmed
+“PSU fan running; host LEDs on”. The actual utility SHA256 is
+`512ae106d30cf572f65eb400fd8955a27c2937bf9179f3090cfd2fd933f2acea`.
+
+Healthy RX capture was ready before the PSU cycle and observed no further UART
+bytes or port errors. The post-cycle independent assessment distinguished its
+continued-pre-OS-halt inference from a newly observed Linux shutdown. Fresh
+guards then admitted one USB hold-off at00:43:47, followed by five bridge-absent/
+relay-present samples and PSU OFF. No heater/motor/MCU, wiring, configuration,
+storage or boot-repair commands were issued. Actual eMMC binary identity and
+fresh MCU electrical-output safety were not measured by these light checks.
+
+[Sanitized power-control evidence](../features/supported-release-candidate/power-control-evidence-20261202.json)
+records scope, the restore wrapper's final metadata-save failure and its read-only
+reconciliation without action retry, independent assessments and owner observations.
+Original receipts/console are private under `host-light-test-20261202/`; native
+recovery builds continued independently. These checks establish power-control/
+fan/LED observations, not boot, thermal, printing or release qualification.
+The new SD remains in Beelink's reader; old rescue remains aside.
+
 ## Actual corrected SD boot and protected refusal — 2026-12-02
 
 Owner confirmed the verified card fitted and hands clear. Fresh PSU OFF, exact

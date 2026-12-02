@@ -1,0 +1,45 @@
+{
+  "date": "2026-12-02",
+  "scope": "Owner-requested USB host power LED and main-PSU fan/host LED checks, no heater/motion/MCU or configuration commands",
+  "usb_test": {
+    "restore_sent_once": true,
+    "bridge_appeared": true,
+    "main_psu_remained_off": true,
+    "owner_observation": "Yes, the light is on",
+    "receipt_limitation": "Restore command/observations passed, then wrapper JSON-save child failed newline quoting; failed tool output retained and fresh read-only observations reconciled state without repeating action."
+  },
+  "existing_emmc_boot": {
+    "result": "Halted during SPL DRAM final size validation before U-Boot proper/Linux output",
+    "console_bytes": 3289,
+    "console_sha256": "936625c4e1f617641bec1ea45794f6153629c11b093444766fa393d018fa5ca6",
+    "actual_emmc_binary_hash": "not independently verified",
+    "stop_basis": "Matching diagnostic failure calls hang(); static terminal capture supports pre-OS halt, not an OS Power down or proof of no prior persistent write."
+  },
+  "psu_test": {
+    "utility_sha256": "512ae106d30cf572f65eb400fd8955a27c2937bf9179f3090cfd2fd933f2acea",
+    "on_status_utc": "2026-12-02T00:40:23Z",
+    "owner_observation": "PSU fan running; host LEDs on",
+    "off_status_utc": "2026-12-02T00:41:53Z",
+    "bounded_controller_elapsed_seconds": 90.94661711109802,
+    "usb_retained_during_psu_cycle": true,
+    "no_new_uart_bytes_during_cycle": true,
+    "receiver_ready_before_cycle": true,
+    "cleanup": "Bounded 90-second observation timeout returned PSU OFF; owner confirmation separately recorded."
+  },
+  "final_usb_holdoff": {
+    "packet_utc": "2026-12-02T00:43:47Z",
+    "five_samples_bridge_absent_relay_present": true,
+    "psu_status": "OFF",
+    "basis": "Independent post-PSU assessment: prior explicit hang plus continuous healthy RX with no new boot output and no reset action supports continued pre-OS halt. Inference distinguished from a new OS shutdown."
+  },
+  "independent_assessment": {
+    "agent": "/root/usb_host_light_test_review",
+    "role": "high_consequence_reviewer",
+    "configured_effort": "medium",
+    "effective_settings": "not independently observed",
+    "decisions": "Bounded conditional GO for one USB restore; frozen-SPL stop; one attended PSU ON/OFF test; changed-state USB holdoff. Owner authorizations separate."
+  },
+  "preserved_media": "New SD in Beelink reader; old tested rescue aside; backup USB stays in printer; no media/firmware write in these light tests",
+  "private_evidence": "existing release phase first-export-20261120/host-light-test-20261202 and named Beelink test staging directories",
+  "acceptance_limit": "Power control and owner fan/LED observations only; not electrical isolation, thermal, boot, printing or complete release qualification"
+}
