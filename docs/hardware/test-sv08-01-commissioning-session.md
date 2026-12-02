@@ -755,6 +755,49 @@ export has occurred since the diagnostic. Cumulative ceilings remain 23,400 seco
 and attempts carry forward without deletion credit.
 
 
+## Attempted replacement SD boot selected original eMMC — 2026-12-02 02:46 UTC
+
+This physical execution entry supersedes the earlier source-checkpoint's pending
+card-return state; historical validation bindings remain unchanged. Owner
+confirmed fitted/hands clear. Fresh PSU OFF, bridge absent, exact relay identity,
+card absent from reader and successful0f write/postcheck receipts admitted one
+USB restoration at02:46:48 with receive-only capture already active.
+
+The intended SD loader did not run. SPL reported boot from MMC2; actual U-Boot
+model/controller enumeration, redundant environment read/write and RAUC slotB
+selection identify the existing eMMC path. Linux root is original slotB's
+PARTUUID, without either recovery manifest binding; printing-service masks remain.
+Repeated Linux `mmc1` card busy/-110 errors are retained, but that Linux index's
+physical controller was not established from the scoped primary source. No
+recovery preparation, export, installation, firmware, motion or heater operation
+was attempted. Normal boot saved environment and mounted writable data; no claim
+that it performed zero persistent writes.
+
+One ordinary power-key shutdown reached all-filesystems-unmounted, all swaps/
+loops/MD/DM detached and `reboot: Power down` at02:49:41. Only then one reviewed
+USB hold-off at02:50:56; five samples show bridge absent/relay present and PSU
+OFF. Capture is stopped; raw70,320bytes SHA256
+`694e4dda8f7b4b8e03572d63d96f961c627d6bffe80b860947da9a7505cce888`
+and action receipts are preserved privately under `whole-ro-boot-20261202/`.
+
+A bounded source-only project_researcher comparison validates both generated
+loaders' eGON magic,40,960-byte SPL length and stamped checksum. Their SPL regions
+are byte-identical, SHA256 `a5d0d304fa15dcc60eb643b5f8ae5a2beafc77bc4e1f1117a4b1dc75572911c7`;
+the complete loaders differ only in the expected boot-script hash text. Thus no
+recovery initramfs/source failure was demonstrated; on-card bytes/readability
+after power cycling remain unobserved. [Sanitized result](../features/supported-release-candidate/sd-boot-selection-20261202.json)
+distinguishes those facts from an unknown physical cause. No source rebuild or
+boot/configuration repair was attempted.
+
+Owner return of only the new card to Beelink is requested. Next is fresh exact
+identity/inactivity and complete-prefix read-only hash comparison against the
+intended image before any rewrite or reviewed retry. Old tested rescue stays
+aside, backup USB stays in the printer. Existing33,000seconds/237.25GiB native
+and8,400seconds/1.8125GiB source ceilings, previous attempts and outputs remain
+carried; this boot's900seconds/64MiB suballocation is within them, no reset or
+deletion credit. C1–C5 remains a source checkpoint; actual new-SD recovery,
+complete backup, installation and the full release remain unproven.
+
 ## Whole-medium source repair and verified replacement card — 2026-12-02
 
 Source `0f5b86dd481b04a13b602f29abd4ee9e51fc2bc0` adds canonical parent topology/

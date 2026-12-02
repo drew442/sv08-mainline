@@ -1,0 +1,67 @@
+{
+  "date": "2026-12-02",
+  "scope": "Actual attempted0f recovery SD boot; booted original normal eMMC instead. Not recovery qualification.",
+  "expected_image_sha256": "213e6c77a59d1788aa48ccd8896b6689cb46726b2f5e4a95e0a1fc80f3dbd37d",
+  "expected_envelope_sha256": "2c92737b86e2ef6332e271c2aa7e6d2b9537ec2f9a0013d874f15303791e3428",
+  "expected_provider_sha256": "2cfc408e0f3f6be7dbebd948077e4ce52479802f12c79c24c5c1fad662bf929d",
+  "lineage_boot_attempt": 5,
+  "source_sd_attempt": 1,
+  "owner_confirmation": "card fitted; hands clear",
+  "restore_utc": "2026-12-02T02:46:48Z",
+  "psu_remained_off": true,
+  "actual_boot": {
+    "spl_source": "Trying to boot from MMC2",
+    "uboot_model": "Sovol SV08 test-sv08-01 U-Boot diagnostic",
+    "controllers": "MMC: mmc@4020000: 0, mmc@4022000: 1",
+    "boot_method": "RAUC, original slotB",
+    "root_partuuid": "d8d04a9a-f51f-41b3-a474-e079efe97186",
+    "recovery_bindings_absent": true,
+    "physical_services_kernel_masked": true,
+    "card_error": "mmc1: Card stuck being busy! __mmc_poll_for_busy; error -110 whilst initialising SD card",
+    "linux_mmc1_physical_controller": "not established from scoped primary source; do not conflate with hardware MMC1/Wi-Fi"
+  },
+  "persistence_limit": "Ordinary original normal boot saved boot environment and mounted writable state. No recovery preparation/export, installation, manual storage/configuration, MCU, motion or heater action was requested. Do not claim original medium had no incidental writes.",
+  "stop": {
+    "ordinary_hid_power_key_once": true,
+    "power_down_utc": "2026-12-02T02:49:41Z",
+    "all_filesystems_unmounted": true,
+    "all_swaps_loops_md_dm_detached": true,
+    "usb_holdoff_utc": "2026-12-02T02:50:56Z",
+    "psu_status": "OFF",
+    "five_bridge_absent_relay_present_samples": true,
+    "capture_stopped": true
+  },
+  "console_bytes": 70320,
+  "console_sha256": "694e4dda8f7b4b8e03572d63d96f961c627d6bffe80b860947da9a7505cce888",
+  "loader_comparison": {
+    "older_source": "9eba1cd",
+    "new_source": "0f5b86d",
+    "whole_loader_bytes": 743753,
+    "spl_bytes": 40960,
+    "spl_magic": "eGON.BT0",
+    "initial_arm_branch": "0xea000016",
+    "spl_stored_and_recomputed_checksum": "0x0e0e4fde",
+    "checksum_algorithm_source": "assigned upstream tools/sunxi_egon.c and include/sunxi_image.h; stamped little-endian32-bit sum over declared length",
+    "spl_sha256_both": "a5d0d304fa15dcc60eb643b5f8ae5a2beafc77bc4e1f1117a4b1dc75572911c7",
+    "spl_regions_identical": true,
+    "whole_loader_different_byte_positions": 60,
+    "difference_offsets_inclusive": [
+      565904,
+      565967
+    ],
+    "difference_kind": "Embedded expected boot.scr SHA256 text only",
+    "config_sha256_both": "0fbfbffe985dde15eb3953512f7a07974640ecf4406739f50f158f3f56f77d63"
+  },
+  "source_assessment": {
+    "agent": "/root/recovery_sd_readonly_trace",
+    "role": "project_researcher",
+    "effort_requested": "omitted/configured low",
+    "effective_settings": "not independently observed",
+    "scope": "Assigned source/binary comparison only; no remotes/hardware/edits",
+    "finding": "Actual model/controller/RAUC/environment behavior is incompatible with SD-only loader; intended recovery code never ran. On-card state after power cycling is not yet observed."
+  },
+  "physical_cause": "Not established; do not infer seating, card defect, voltage or software cause.",
+  "next_check": "Owner return new card to Beelink reader, then fresh read-only exact identity/inactivity and complete intended-prefix hash comparison after power cycle. No rewrite/retry without evidence/review. Preserve old tested rescue and USB backup.",
+  "private_evidence": "existing release first-export-20261120/whole-ro-boot-20261202; raw UART not published",
+  "goal_complete": false
+}
