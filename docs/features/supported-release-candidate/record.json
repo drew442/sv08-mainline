@@ -73,7 +73,11 @@
       "hazards": [],
       "human_task": null,
       "id": "implement",
-      "implementation": null,
+      "implementation": {
+        "actor": "root/coordinator",
+        "run": "9b9b8471706241d5aecbb333d8b00abf",
+        "session": "supported-release-20261202"
+      },
       "input_paths": [
         "runtime/sv08_state.py",
         "runtime/sv08_identity.py",
@@ -183,7 +187,7 @@
       "resumption": "Correct demonstrated missing whole-medium RO in shared initramfs selector; verify exact parent identity and both RO readbacks before mount. Carry previous run c58c1f75e9ff4db9b256ae38823629a7 and all allowances/attempts forward. Preserve media admission and actual login/UID1000/HOME0700 pass; export/install remain unproven.",
       "review_policy": "self",
       "review_reason": "Reversible source/disposable test work only; physical operations and public flashable release remain separately gated.",
-      "status": "pending",
+      "status": "running",
       "title": "Implement and validate supported candidate source path",
       "validation": null,
       "verification": null

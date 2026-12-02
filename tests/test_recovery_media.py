@@ -757,6 +757,10 @@ class RecoveryMediaTests(unittest.TestCase):
                  patch('sv08_recovery_media.os.fstatvfs', side_effect=lambda fd:SimpleNamespace(f_flag=0 if held[fd] == '/media/usb' else os.ST_RDONLY)), \
                  patch('sv08_recovery_media.Path.read_text', return_value='sv08.recovery='+policy['image_manifest_sha256']) as cmdline:
                 self.assertIn('recovery', provider.snapshot())  # Positive control.
+                blocks['/']['disk_readonly'] = False
+                with self.assertRaisesRegex(ValueError, 'premounted read-only partition AND whole medium'):
+                    provider.snapshot()
+                blocks['/']['disk_readonly'] = True
                 blocks['/media/usb']['stable'] = {'device/wwid':'unmounted-slot-medium', 'device/serial':'extra-attribute'}
                 with self.assertRaisesRegex(ValueError, 'shares a system/source medium'):provider.snapshot()
                 # Preserve known aliases on either side, regardless of insertion
