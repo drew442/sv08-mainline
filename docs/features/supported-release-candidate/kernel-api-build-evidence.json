@@ -1,0 +1,181 @@
+{
+  "format_version": 1,
+  "scope": "C1-C5 offline source checkpoint; not physical or release completion",
+  "runtime_source_revision": "9eba1cdbf955a316940a2f98fccf1904d37d6319",
+  "previous_source_checkpoint": "0c8aad2b21b26a3d52cfdcef99b0a02e48b3e3ed",
+  "previous_checkpoint_preserved_in_git": "3e4b8337237735af4cf7f35709dc313c48ed8bf9",
+  "reuse_audit": {
+    "previous_bound_source_fields": 77,
+    "changed_paths_before_this_evidence_update": [
+      "runtime/sv08_recovery_media.py",
+      "scripts/recovery_image.py",
+      "tests/test_recovery_image.py",
+      "tests/test_recovery_media.py"
+    ],
+    "all_other_prior_input_hashes_match": true,
+    "method": "Compare each of the 77 previously bound files with the clean runtime source; revalidate all 4 changed files. Historical receipts and their Git-bound hashes remain intact; this checkpoint adds separate evidence and appends a new evidence.md section."
+  },
+  "source_checks": {
+    "unique_passes": 135,
+    "focused": 74,
+    "related": 61,
+    "failures_preserved": [
+      "Initial recovery image discovery import error; corrected explicit PYTHONPATH",
+      "16 activation tests initially used forbidden /tmp ancestry; only those 16 rerun with assigned private TMPDIR"
+    ],
+    "test_guard_weakened": false,
+    "actual_host_tmpfiles_check": "UID/GID1000 mode0700 and writeprobe passed; production login remains pending"
+  },
+  "native_recorded_date": "2026-11-20",
+  "native_phases": [
+    {
+      "stage": "assemble",
+      "exit_code": 0,
+      "elapsed_seconds": 210.59291215700796,
+      "log_sha256": "93a6e7fd3e9cfd8cafd2046d8367f7fc72b3c39680a10c6f42a15e0f8b780010"
+    },
+    {
+      "stage": "derive",
+      "exit_code": 0,
+      "elapsed_seconds": 35.41401929000858,
+      "log_sha256": "c47fec8dd48f474f17dfebb5bd9f21391a01714c11d3df1fbefc04935dbed70b"
+    },
+    {
+      "stage": "build",
+      "exit_code": 0,
+      "elapsed_seconds": 222.98218351899413,
+      "log_sha256": "5ffef21c03b5c924aac72ad9c986141ce71c1f39b64260e6092f18a31eac0655"
+    },
+    {
+      "stage": "sd-payloads",
+      "exit_code": 0,
+      "source_revision": "9eba1cdbf955a316940a2f98fccf1904d37d6319",
+      "elapsed_seconds": 475.16886074800277,
+      "log_sha256": "119159093ca3f74b7c1529cabbc442bca1b32f72403093812c8ed7285bd2291a"
+    }
+  ],
+  "component_source_qualification": {
+    "public_source_qualified": true,
+    "source_revision": "9eba1cdbf955a316940a2f98fccf1904d37d6319",
+    "scope": "project-source-only",
+    "actual_login_pending": true
+  },
+  "recorded_mount_replay": {
+    "recorded_mount_count": 20,
+    "all_admitted_with_exact_source_fix": true,
+    "physical_new_boot": false
+  },
+  "component_bindings": {
+    "corrected_profile_exact": true,
+    "new_clean_source_revision": "9eba1cdbf955a316940a2f98fccf1904d37d6319",
+    "source_preserved": true,
+    "boot_command_exact_standard_builder": true,
+    "diagnostic_console_absent": true,
+    "profile_sha256": "ae7e6aa570b404d0b34775c2b21a93be9c4568a2233667f5d02a0bdfe4c84a34",
+    "root_sha256": "fae738167dac0b52c59d286774a1f77391bcf5f1ad009c0e7d0cc2718e8df573",
+    "envelope_binding": "58babee62bb208b715b1cb7f00ddd9500822f9df8d73fe59cc62876c74062997",
+    "provider_binding": "718aed5186729f3cb441f07b00f21d9bc9009738e980a227a321115787422b6e"
+  },
+  "image_readback": {
+    "deployable": false,
+    "image_sha256": "acc875e91bddd7e1f4dcf7a112adfba45db18b903a572f02f0fef7cca82aa212",
+    "image_bytes": 738197504,
+    "source_composition_sha256": "119159093ca3f74b7c1529cabbc442bca1b32f72403093812c8ed7285bd2291a",
+    "loader_receipt_sha256": "f963f72dcd418e84a4f5688b2ebe16720c190a12a347f8f36fed0c4b5986a6d7",
+    "root_index": 2,
+    "root_partuuid": "deaf981d-7441-428c-bf43-ce40bca6ca65",
+    "physical_boot": false,
+    "payloads": {
+      "Image": {
+        "sha256": "5bc7c62df2b521610d0dea0a82b38aceb54af7d340a44b02a27428d6ea28dc34",
+        "bytes": 33405440,
+        "actual_fat_readback": true
+      },
+      "boot.scr": {
+        "sha256": "7f52c7cdf4a885f30425cd31da356cf83ba932de8c93ab060460a32d40f25d06",
+        "bytes": 1154,
+        "actual_fat_readback": true
+      },
+      "initrd.img": {
+        "sha256": "49bc70acf19e161a5706177e7dc26000a2d2ab7fc0c3cc0c5b689048c2bbcf0f",
+        "bytes": 2712471,
+        "actual_fat_readback": true
+      },
+      "sv08.dtb": {
+        "sha256": "571288762747007542bb00c7ce04c2e0994678422e441975d928022588da9d3f",
+        "bytes": 48208,
+        "actual_fat_readback": true
+      }
+    },
+    "root_partition_readback": true,
+    "spl_readback": true,
+    "primary_and_backup_gpt_valid": true,
+    "emmc_environment_regions_zero": true,
+    "kernel_manifest_bindings": {
+      "envelope": [
+        "58babee62bb208b715b1cb7f00ddd9500822f9df8d73fe59cc62876c74062997"
+      ],
+      "recovery": [
+        "718aed5186729f3cb441f07b00f21d9bc9009738e980a227a321115787422b6e"
+      ]
+    },
+    "producer_source_revision": "9eba1cdbf955a316940a2f98fccf1904d37d6319",
+    "delivery_builder_source_revision": "9eba1cdbf955a316940a2f98fccf1904d37d6319",
+    "corrected_full_profile_sha256": "ae7e6aa570b404d0b34775c2b21a93be9c4568a2233667f5d02a0bdfe4c84a34",
+    "profile_binding_note": "Coordinator must independently bind corrected profile to envelope; profile is not a recipe input.",
+    "elapsed_seconds": 14.342714535072446,
+    "physical_write": false,
+    "release_qualified": false
+  },
+  "beelink_staging": {
+    "bytes": 738197504,
+    "sha256": "acc875e91bddd7e1f4dcf7a112adfba45db18b903a572f02f0fef7cca82aa212",
+    "staged_readback": true,
+    "mode": "0o600",
+    "utc": "2026-11-20T08:17:44Z",
+    "elapsed_seconds": 10.959432979580015
+  },
+  "ci_reuse": {
+    "head": "7f4e77a4c2c2353dacb07a96a94092f3422ebadb",
+    "recorded_result": "all4 passed on2026-11-20",
+    "product_runtime_scripts_configs_tests_identical_to_runtime_source": true,
+    "runs": [
+      44700471421,
+      44700471431,
+      44700471396,
+      44700471417
+    ]
+  },
+  "check_mapping": {
+    "c1": "Fresh standalone recovery assembly/derive/build/payload construction and full image readbacks; explicit current source identity and measured media policy; old normal/internal/OTA source identities preserved. Supported composition regression passes.",
+    "c2": "Recovery owner tests pass; other previously bound owner/PAM/GUI inputs match prior accepted hashes. Convenience login alias/home have new source fixtures and staged-image checks; actual authentication is a pending physical check.",
+    "c3": "Supported activation/rollback regressions pass; commissioned-start and MCU policy inputs unchanged. No service activation, flashing or printing claim.",
+    "c4": "135 affected/related source checks pass. Previous rendered owner-enrollment evidence is reused only for unchanged UI/controller inputs; source fixes introduce no UI changes.",
+    "c5": "Source-bound logs, immutable source/component/image identities, preserved failure history, cumulative allowance and explicit physical handoff documented."
+  },
+  "current_observation_date": "2026-11-30",
+  "current_observations": {
+    "local_and_beelink_image_hash_match_reviewed": true,
+    "new_card_reader_absent": true,
+    "new_image_write_receipt_absent": true,
+    "printer_psu": "OFF",
+    "printer_bridge_absent": true
+  },
+  "allowance": {
+    "source_process_seconds": 7200,
+    "source_generated_bytes": 1879048192,
+    "native_process_seconds": 23400,
+    "native_generated_bytes": 204010946560,
+    "all_prior_attempts_carried": true,
+    "no_deletion_credit": true
+  },
+  "remaining": [
+    "Owner transfer of same new SD to Beelink reader",
+    "Fresh exact-card admission, prefix write/directreadback/postcheck and attended return/boot",
+    "Actual recovery login, UID/HOME and full preparation admission",
+    "Live export plan/capacity checks, completed verified archive and independent full-hash copies",
+    "Actual installation/clean-owner access, commissioning/printing/peripherals/final LAN update/recovery",
+    "Final release convergence, qualification and owner-authorised binary/source/notice publication"
+  ],
+  "no_public_binary_release": true
+}
