@@ -755,6 +755,24 @@ export has occurred since the diagnostic. Cumulative ceilings remain 23,400 seco
 and attempts carry forward without deletion credit.
 
 
+## Card returned; reader host unreachable — 2026-12-03
+
+Owner confirms the new SD is in Beelink's reader. The planned read-only exact
+identity/inactivity and complete-prefix comparison could not start: Beelink SSH
+returned `No route to host`. One bounded network diagnosis confirmed DNS resolution
+and a local route but no ping response; the native ARM host's SSH was also
+unreachable, so no reader check through that host was possible. This does not
+establish that Beelink was tested from the ARM host. Private receipt is
+`whole-ro-boot-20261202/reader-reachability-20261203.json` in the existing phase.
+
+No card, printer or host configuration mutation, power operation or new boot was
+attempted. Last measured PSU/USB hold-off remains the December2 observation;
+current power is unobservable while the control host is unavailable. Owner is
+asked to check Beelink's network availability or provide a changed address,
+leaving the new card in its reader. Resume only the read-only card check after
+connectivity returns; no rewrite/retry is justified yet. Source checkpoint,
+artifacts, prior attempts and existing cumulative allowances remain unchanged.
+
 ## Attempted replacement SD boot selected original eMMC — 2026-12-02 02:46 UTC
 
 This physical execution entry supersedes the earlier source-checkpoint's pending
