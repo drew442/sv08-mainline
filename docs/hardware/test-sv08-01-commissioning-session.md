@@ -755,6 +755,39 @@ export has occurred since the diagnostic. Cumulative ceilings remain 23,400 seco
 and attempts carry forward without deletion credit.
 
 
+## Reseated SD boot and export review — 2026-12-04
+
+The owner confirmed the exact reverified card was fitted and hands were clear.
+Fresh power and reader checks passed and the receive-only capture was active
+before USB was restored at 01:52:06 UTC. The expected SD loader, kernel root and
+both recovery manifest bindings were observed. The sealed userspace verified
+and `sv08-recovery-prepare` completed on the actual H616. The original eMMC data
+partition and recovery SD root mounted without journal replay. The public local
+login succeeded as UID 1000 with the expected mode-0700 home. The console showed
+both whole-disk and partition flags read-only for the SD and the source eMMC, and
+the reviewed destination mounted as FAT on `/dev/sda1`.
+
+The first render showed stale status. Refresh exposed Save user data. Selecting
+Backup USB drive and Review produced the installed exporter's refusal:
+“Export requires regular files/directories on the source filesystem; links and
+special files are not followed”. The inventory uses that error for a different
+filesystem or an unsupported inode type, so the exact trigger remains unknown.
+The plan failed before an Apply action or any archive creation. No source entry
+was removed or excluded and no installation was attempted.
+
+One ordinary shutdown unmounted all filesystems and reached `Power down` at
+01:57:26 UTC. USB was held off at 01:57:45 with five bridge-absent samples,
+relay still present and PSU OFF. Capture stopped. The runtime evidence and
+screenshots are preserved privately in `reseat-boot-20261204/`. The final
+70,945-byte console capture matches SHA-256
+`32670029d41458bca58e7006ce19200ec00879d1286153aedaca9884b6742f18`.
+
+Return of the new SD to Beelink was requested so the authenticated normal system
+can supply a bounded inode metadata diagnosis. Keep the old rescue card aside
+and the backup USB in the printer. Actual boot, login and preparation now pass
+for the replacement image. A complete verified export and independent copies
+are still needed before installation.
+
 ## Returned SD verification and shutdown — 2026-12-04
 
 Beelink access returned. The card in its reader matched the expected CID hash,

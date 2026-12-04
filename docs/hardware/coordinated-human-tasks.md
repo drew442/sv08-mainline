@@ -27,13 +27,12 @@ full readbacks and relevant software/source checks pass; none is physically
 qualified or publicly released. Old c696 artifacts, the quarantined intermediate
 and tested rescue remain preserved.
 
-Beelink is reachable again. The returned SD passed exact identity, partition
-layout and inactivity checks. Direct readback of all 738,197,504 image bytes
-matches `213e6c77…dbd37d`. The printer host was running original slot B on USB
-power when access returned. The PSU reported OFF. An ordinary shutdown reached
-`Power down` at 00:09 UTC, then USB hold-off was confirmed by the disappearance
-of the printer bridge. Both power controls are off. See the
-[December 4 session evidence](test-sv08-01-commissioning-session.md#returned-sd-verification-and-shutdown--2026-12-04).
+The reverified SD booted the expected recovery after reseating. The installed
+preparer passed and the public recovery login worked. Both the SD and source
+eMMC reported read-only at the disk and partition levels. Save user data reached
+the Backup USB destination, then its review refused a source filesystem entry
+before archive creation. The exact entry and kind still need diagnosis. See the
+[December 4 session evidence](test-sv08-01-commissioning-session.md#reseated-sd-boot-and-export-review--2026-12-04).
 
 Last measured December2: PSU OFF, printer USB bridge absent, HW-667 relay present.
 The owner's subsequent USB/main-PSU light/fan checks passed and ended with both
@@ -56,12 +55,13 @@ USB hold-off at02:50:56 and PSU OFF are observed. Capture is stopped.
 [Boot-selection evidence](../features/supported-release-candidate/sd-boot-selection-20261202.json)
 also verifies the generated old/new SPL regions are identical with valid checksums;
 the recovery-source fix was not exercised and no physical cause is established.
-Current owner action: fit the reverified new SD and confirm it is fitted and
-hands are clear. Keep the old tested rescue aside, backup USB in the printer and
-Beelink powered. A separate assessment covers one monitored USB-only boot after
-reseating the card. The original normal boot performed ordinary
-boot-environment/state writes; do not describe it as read-only preservation.
-Actual export, preservation copies and installation remain unproven.
+Current owner action: return the new SD to Beelink's reader and confirm it is
+fitted there. The recovery host shut down with all filesystems unmounted, and
+both power controls were confirmed OFF. Keep the old tested rescue aside, backup
+USB in the printer and Beelink powered. The next diagnosis is a metadata-only
+scan of original data from the authenticated normal system after fresh boot
+guards and independent assessment. The normal boot may perform ordinary state
+writes. Export, independent preservation copies and installation remain open.
 
 Offline release-source preparation has verified 1,090 Debian source files for
 339 source versions, custom upstream/boot sources, 49 version-checked Python
