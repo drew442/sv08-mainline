@@ -55,13 +55,14 @@ USB hold-off at02:50:56 and PSU OFF are observed. Capture is stopped.
 [Boot-selection evidence](../features/supported-release-candidate/sd-boot-selection-20261202.json)
 also verifies the generated old/new SPL regions are identical with valid checksums;
 the recovery-source fix was not exercised and no physical cause is established.
-Current owner action: return the new SD to Beelink's reader and confirm it is
-fitted there. The recovery host shut down with all filesystems unmounted, and
-both power controls were confirmed OFF. Keep the old tested rescue aside, backup
-USB in the printer and Beelink powered. The next diagnosis is a metadata-only
-scan of original data from the authenticated normal system after fresh boot
-guards and independent assessment. The normal boot may perform ordinary state
-writes. Export, independent preservation copies and installation remain open.
+The owner returned the new SD to Beelink's reader. The original-system boot for
+diagnosis stopped during SPL memory initialization, before Linux and the scan.
+Following independent assessment of the halted state, USB was held off and the
+PSU remains off. The next route is a metadata-only scan from the tested SanDisk
+rescue SD using authenticated recovery SSH and a private read-only mount of the
+original data partition. Fresh media placement and an exact operation assessment
+are required. Keep the new SD in Beelink's reader and the backup USB in the
+printer. Export, independent preservation copies and installation remain open.
 
 Offline release-source preparation has verified 1,090 Debian source files for
 339 source versions, custom upstream/boot sources, 49 version-checked Python

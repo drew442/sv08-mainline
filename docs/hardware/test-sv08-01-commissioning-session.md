@@ -755,6 +755,28 @@ export has occurred since the diagnostic. Cumulative ceilings remain 23,400 seco
 and attempts carry forward without deletion credit.
 
 
+## Original-system diagnosis halted before Linux — 2026-12-04
+
+The new SD was back in Beelink's reader with the expected CID and capacity.
+After independent review, PSU and relay checks and receive-only capture enabled
+one original-system USB-only boot at 04:31:31 UTC with the main PSU off. The
+console stopped at `SV08-DRAM: final size validation init failed` and the SPL
+reset message. No storage-loading or Linux marker appeared, so the inode scan
+could not run. The earlier observed intermittent memory initialization failure
+does not explain which entry blocked the backup review.
+
+A separate stop assessment reviewed the terminal capture and the loader's halt
+path. After the capture stayed unchanged through a longer observation, USB was
+held off at 04:33:06 UTC. Five samples confirmed the printer bridge was absent,
+the relay was present, and the PSU was off. Capture stopped. The 1,794-byte
+console SHA-256 was `762680042ec105f9e63d9a9273ea2b17f654ed26a8353bfe2db3da9e2a6902dc`.
+Private evidence and the bounded scan are under `original-inode-boot-20261204/`.
+
+The tested SanDisk rescue SD has earlier authenticated SSH and private
+read-only ext4 inspection evidence. It supplies a separate route to the inode
+diagnosis with fresh board, boot, identity and mount checks. The new SD remains
+in Beelink's reader. Neither SD was written during this attempt.
+
 ## Reseated SD boot and export review — 2026-12-04
 
 The owner confirmed the exact reverified card was fitted and hands were clear.
