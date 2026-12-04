@@ -61,7 +61,10 @@ Following independent assessment of the halted state, USB was held off and the
 PSU remains off. The next route is a metadata-only scan from the tested SanDisk
 rescue SD using authenticated recovery SSH and a private read-only mount of the
 original data partition. Fresh media placement and an exact operation assessment
-are required. Keep the new SD in Beelink's reader and the backup USB in the
+are required. The old card previously carried a managed loader as well as the
+independent loader. The independent assessment requires a current read-only
+prefix and loader match before boot. Set the new SD aside and put the old tested
+SanDisk rescue SD in Beelink's reader for that check. Leave the backup USB in the
 printer. Export, independent preservation copies and installation remain open.
 
 Offline release-source preparation has verified 1,090 Debian source files for
