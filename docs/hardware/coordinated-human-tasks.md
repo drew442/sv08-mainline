@@ -60,12 +60,13 @@ diagnosis stopped during SPL memory initialization, before Linux and the scan.
 Following independent assessment of the halted state, USB was held off and the
 PSU remains off. The next route is a metadata-only scan from the tested SanDisk
 rescue SD using authenticated recovery SSH and a private read-only mount of the
-original data partition. Fresh media placement and an exact operation assessment
-are required. The old card previously carried a managed loader as well as the
-independent loader. The independent assessment requires a current read-only
-prefix and loader match before boot. Set the new SD aside and put the old tested
-SanDisk rescue SD in Beelink's reader for that check. Leave the backup USB in the
-printer. Export, independent preservation copies and installation remain open.
+original data partition. The old SanDisk rescue SD passed complete prefix and
+independent loader readback in Beelink's reader. Both printer power controls
+were confirmed off afterward. Fit this verified old card in the printer host
+slot and confirm hands are clear. Keep the new SD aside and leave the backup
+USB in the printer. The boot and scan still require fresh admission and the
+operation assessment. Export, independent preservation copies and installation
+remain open.
 
 Offline release-source preparation has verified 1,090 Debian source files for
 339 source versions, custom upstream/boot sources, 49 version-checked Python

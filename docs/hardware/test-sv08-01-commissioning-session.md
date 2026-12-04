@@ -755,6 +755,24 @@ export has occurred since the diagnostic. Cumulative ceilings remain 23,400 seco
 and attempts carry forward without deletion credit.
 
 
+## Old independent rescue media verified — 2026-12-04
+
+After the owner put the old SanDisk SD in Beelink's reader, a read-only check
+matched its reader CID digest `1bbe0b9820fab74cd1e0027bbec1cd752c8049fa0ae8b03d0f0c64834b4dd224`.
+All 738,197,504 prefix bytes matched the restored independent image SHA-256
+`2b0a6fa177515652722b53c0a7f306c3fb452c84b1af1ffa4dc01ab5c8ed0040`. The
+743,753-byte loader at offset 8192 matched
+`4def569998f4315d78687450276f9c1499b9d9b1eed03015044bf4177f8603e3`.
+The printer PSU and USB power were both off after the check. The owner was
+asked to fit this verified card and confirm hands clear. The new SD stays aside
+and the backup USB stays in the printer.
+
+The private `original-inode-boot-20261204/rescue-reader-readback.json` binds the
+measured card to the preboot review. The diagnostic will bind the rescue SSH
+key to fresh UART output, confirm the old SD root and original eMMC identity,
+and scan inode metadata from a private read-only mount. Actual rescue boot and
+the cause of the export refusal remain pending.
+
 ## Original-system diagnosis halted before Linux — 2026-12-04
 
 The new SD was back in Beelink's reader with the expected CID and capacity.
