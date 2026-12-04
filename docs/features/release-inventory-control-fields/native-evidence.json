@@ -1,0 +1,108 @@
+{
+  "tool_source_revision": "8cce4ac743f280376f0461617782822a10ba6301",
+  "parser_sha256": "d83fd748a253e918a98423c33691d8c611b3676da97a51b28a2dc9ed2c6cfc11",
+  "unchanged_dependency_source_revision": "9eba1cdbf955a316940a2f98fccf1904d37d6319",
+  "artifact_source_revision": "9eba1cdbf955a316940a2f98fccf1904d37d6319",
+  "image_sha256": "ab23df488d56d691780480430eac7c88a9671cdf1d9355c3926cacc7270c7d18",
+  "image_unchanged": true,
+  "original_reports_preserved": true,
+  "all_non_package_report_fields_unchanged": true,
+  "actual_dpkg_query": [
+    {
+      "partition": 2,
+      "installed_packages": 513,
+      "all_identities_match_dpkg_query": true,
+      "identity_sha256": "fcdaad9a867801309e33217f96d5e2ea8f4c78b523a01141b2ec012e5d8367c6",
+      "readonly_exact_image_mount": true
+    },
+    {
+      "partition": 4,
+      "installed_packages": 513,
+      "all_identities_match_dpkg_query": true,
+      "identity_sha256": "fcdaad9a867801309e33217f96d5e2ea8f4c78b523a01141b2ec012e5d8367c6",
+      "readonly_exact_image_mount": true
+    },
+    {
+      "partition": 5,
+      "installed_packages": 287,
+      "all_identities_match_dpkg_query": true,
+      "identity_sha256": "4e39ba2ecff2b4394c879449b576c6b5c68e4e26c76a7e773fd9b98e54aff36c",
+      "readonly_exact_image_mount": true
+    }
+  ],
+  "explained_report_changes": [
+    {
+      "partition": 2,
+      "package": "debian-archive-keyring",
+      "version": "2025.1",
+      "removed_contamination_lines": 9
+    },
+    {
+      "partition": 2,
+      "package": "libaudit-common",
+      "version": "1:4.0.2-2",
+      "removed_contamination_lines": 1
+    },
+    {
+      "partition": 2,
+      "package": "libsemanage-common",
+      "version": "3.8.1-1",
+      "removed_contamination_lines": 1
+    },
+    {
+      "partition": 4,
+      "package": "debian-archive-keyring",
+      "version": "2025.1",
+      "removed_contamination_lines": 9
+    },
+    {
+      "partition": 4,
+      "package": "libaudit-common",
+      "version": "1:4.0.2-2",
+      "removed_contamination_lines": 1
+    },
+    {
+      "partition": 4,
+      "package": "libsemanage-common",
+      "version": "3.8.1-1",
+      "removed_contamination_lines": 1
+    },
+    {
+      "partition": 5,
+      "package": "libaudit-common",
+      "version": "1:4.0.2-2",
+      "removed_contamination_lines": 1
+    }
+  ],
+  "selected_software_report": {
+    "checks": [
+      {
+        "id": "image",
+        "status": "passed"
+      },
+      {
+        "id": "public-project-source",
+        "status": "passed"
+      },
+      {
+        "id": "selected-software-notices",
+        "status": "passed"
+      }
+    ],
+    "format_version": 1,
+    "hardware_qualified": false,
+    "limitations": [
+      "Hardware, recovery execution, legal compliance and full reproducibility are not qualified.",
+      "Third-party corresponding-source completeness and opaque boot/data license coverage remain separate.",
+      "Artifact must travel alongside this evidence package and match its exact hash."
+    ],
+    "overall_release_qualified": false,
+    "profile": "selected-software",
+    "project_source_qualified": true,
+    "software_notice_inventory_checked": true
+  },
+  "corrected_image_inventory_sha256": "da62c02359c663280c92cdef6fd1ca29f283d501d0e5cdd8bb5fdd02071de7dc",
+  "elapsed_seconds": 206.28777258982882,
+  "physical_operation": false,
+  "overall_release_qualified": false
+}
