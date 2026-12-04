@@ -5,7 +5,7 @@ Use [one configured-printer commissioning session](test-sv08-01-commissioning-se
 not separate repeated sensor/firmware/print appointments. No physical operation
 is authorised by this queue or the delivery-overhaul PR.
 
-## Current checkpoint — 2026-12-03
+## Current checkpoint — 2026-12-04
 
 This execution continuation supersedes artifact/budget statuses in the earlier
 source-task handoff; its original validation bindings remain frozen. Current
@@ -27,12 +27,13 @@ full readbacks and relevant software/source checks pass; none is physically
 qualified or publicly released. Old c696 artifacts, the quarantined intermediate
 and tested rescue remain preserved.
 
-The owner now confirms the new SD is in Beelink's reader. Its post-power-cycle
-readback has not started: Beelink SSH returns `No route to host`. A bounded
-read-only network check also could not reach the native ARM host, so that
-alternate path was unavailable. No card read/write, retry boot or power operation
-occurred on this resumption. Owner network/address clarification is pending;
-keep the new card in the reader. Current printer power state is not observable.
+Beelink is reachable again. The returned SD passed exact identity, partition
+layout and inactivity checks. Direct readback of all 738,197,504 image bytes
+matches `213e6c77…dbd37d`. The printer host was running original slot B on USB
+power when access returned. The PSU reported OFF. An ordinary shutdown reached
+`Power down` at 00:09 UTC, then USB hold-off was confirmed by the disappearance
+of the printer bridge. Both power controls are off. See the
+[December 4 session evidence](test-sv08-01-commissioning-session.md#returned-sd-verification-and-shutdown--2026-12-04).
 
 Last measured December2: PSU OFF, printer USB bridge absent, HW-667 relay present.
 The owner's subsequent USB/main-PSU light/fan checks passed and ended with both
@@ -55,11 +56,10 @@ USB hold-off at02:50:56 and PSU OFF are observed. Capture is stopped.
 [Boot-selection evidence](../features/supported-release-candidate/sd-boot-selection-20261202.json)
 also verifies the generated old/new SPL regions are identical with valid checksums;
 the recovery-source fix was not exercised and no physical cause is established.
-Current owner action: check Beelink's LAN availability or supply its changed
-address; the owner has already returned the new card to the reader. Fresh
-read-only post-power-cycle identity/prefix verification remains next after access
-returns. No rewrite/retry is admitted by the failed attempt. Keep the old tested rescue aside, backup USB in
-the printer and Beelink powered. The original normal boot performed ordinary
+Current owner action: fit the reverified new SD and confirm it is fitted and
+hands are clear. Keep the old tested rescue aside, backup USB in the printer and
+Beelink powered. A separate assessment covers one monitored USB-only boot after
+reseating the card. The original normal boot performed ordinary
 boot-environment/state writes; do not describe it as read-only preservation.
 Actual export, preservation copies and installation remain unproven.
 

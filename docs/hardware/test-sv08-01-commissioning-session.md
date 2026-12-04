@@ -755,6 +755,39 @@ export has occurred since the diagnostic. Cumulative ceilings remain 23,400 seco
 and attempts carry forward without deletion credit.
 
 
+## Returned SD verification and shutdown — 2026-12-04
+
+Beelink access returned. The card in its reader matched the expected CID hash,
+15,931,539,456-byte capacity, partition geometry and filesystem identities.
+The exclusive read-only check found no mounts, holders or open users. Direct
+readback of all 738,197,504 bytes matched
+`213e6c77a59d1788aa48ccd8896b6689cb46726b2f5e4a95e0a1fc80f3dbd37d`.
+The card passed this check after the failed boot and subsequent power cycle.
+
+The main PSU was OFF and the USB bridge was present. Authenticated observation
+found normal immutable slot B, release `0.1.0-physical-update.2`, no trial or
+pending update, automatic updates disabled and printing services masked and
+inactive. The current Linux `mmc1` is attached to the SDIO radio controller and
+the card socket is on `mmc2`. Linux numbering can vary across boots, so that
+mapping does not identify the controller behind the earlier timeout. The cause
+of the prior SD boot selection remains unknown.
+
+After a fresh independent assessment and receive-only capture readiness, a
+single ordinary power-key shutdown unmounted all filesystems and reached
+`Power down` at 00:09:18 UTC. USB hold-off at 00:09:30 was confirmed by five
+bridge-absent samples with the relay present and the PSU OFF. Capture stopped.
+The primary records and hash-bound raw capture are preserved privately under
+`whole-ro-boot-20261202/`, in the `reader-return-*` and `reseat-review-*` files.
+The SD stayed in the reader throughout the verification and shutdown.
+
+The independent assessment permits one monitored, USB-only cold start after
+the owner reseats this exact card and confirms it is fitted and hands are clear.
+That attempt tests boot selection after reseating. If recovery loads, its actual
+image bindings and media protections must pass before backup export. If boot
+selection fails again, record the outcome and reassess the recovery route.
+Existing release evidence and cumulative allowances remain bound to their
+original records.
+
 ## Card returned; reader host unreachable — 2026-12-03
 
 Owner confirms the new SD is in Beelink's reader. The planned read-only exact
