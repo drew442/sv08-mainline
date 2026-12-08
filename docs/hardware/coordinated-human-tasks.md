@@ -5,7 +5,7 @@ Use [one configured-printer commissioning session](test-sv08-01-commissioning-se
 not separate repeated sensor/firmware/print appointments. No physical operation
 is authorised by this queue or the delivery-overhaul PR.
 
-## Current checkpoint — 2026-12-04
+## Current checkpoint — 2026-12-08
 
 This execution continuation supersedes artifact/budget statuses in the earlier
 source-task handoff; its original validation bindings remain frozen. Current
@@ -62,11 +62,11 @@ PSU remains off. The next route is a metadata-only scan from the tested SanDisk
 rescue SD using authenticated recovery SSH and a private read-only mount of the
 original data partition. The old SanDisk rescue SD passed complete prefix and
 independent loader readback in Beelink's reader. Both printer power controls
-were confirmed off afterward. Fit this verified old card in the printer host
-slot and confirm hands are clear. Keep the new SD aside and leave the backup
-USB in the printer. The boot and scan still require fresh admission and the
-operation assessment. Export, independent preservation copies and installation
-remain open.
+were confirmed off afterward. The owner fitted this verified old card and
+confirmed hands clear on December 8. Beelink is unreachable, so fresh power and
+relay checks and the reviewed diagnostic boot are pending. Leave the verified
+rescue fitted, the new SD aside and the backup USB in the printer. Export,
+independent preservation copies and installation remain open.
 
 Offline release-source preparation has verified 1,090 Debian source files for
 339 source versions, custom upstream/boot sources, 49 version-checked Python
