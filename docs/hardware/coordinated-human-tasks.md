@@ -57,14 +57,14 @@ also verifies the generated old/new SPL regions are identical with valid checksu
 the recovery-source fix was not exercised and no physical cause is established.
 The owner returned the new SD to Beelink's reader. The original-system boot for
 diagnosis stopped during SPL memory initialization, before Linux and the scan.
-Following independent assessment of the halted state, USB was held off and the
-PSU remains off. The next route is a metadata-only scan from the tested SanDisk
+Following independent assessment of that halt, USB was held off and the PSU
+was observed off. The next route is a metadata-only scan from the tested SanDisk
 rescue SD using authenticated recovery SSH and a private read-only mount of the
 original data partition. The old SanDisk rescue SD passed complete prefix and
 independent loader readback in Beelink's reader. Both printer power controls
 were confirmed off afterward. The owner fitted this verified old card and
-confirmed hands clear on December 8. Beelink is unreachable, so fresh power and
-relay checks and the reviewed diagnostic boot are pending. Leave the verified
+confirmed hands clear on December 8. Beelink is unreachable. Current power and
+relay state are unverified, and the reviewed diagnostic boot is pending. Leave the verified
 rescue fitted, the new SD aside and the backup USB in the printer. Export,
 independent preservation copies and installation remain open.
 
