@@ -119,6 +119,24 @@ class ImageInventoryTests(unittest.TestCase):
         notice.write_text('changed');self.assertNotEqual(first,m.installed_packages(self.base))
         notice.unlink();self.assertEqual(m.installed_packages(self.base)[0]['notice_status'],'missing')
 
+    def test_empty_control_fields_own_conffile_continuations(self):
+        status=self.base/'var/lib/dpkg/status';status.parent.mkdir(parents=True)
+        identities=[('ordinary','2.3','arm64',None),
+                    ('source-version','4.5-6','all','upstream-source (4.5-5)'),
+                    ('epoch-version','1:7.8-9','arm64','epoch-source (2:7.8-1)')]
+        status.write_text('\n\n'.join(
+            f'Package: {name}\nStatus: install ok installed\nArchitecture: {architecture}\n'
+            + (f'Source: {source}\n' if source is not None else '')
+            + f'Version: {version}\nConffiles:\n'
+              ' /etc/example.conf 0123456789abcdef0123456789abcdef\n'
+              '\t/etc/other.conf fedcba9876543210fedcba9876543210\n'
+            for name,version,architecture,source in identities))
+        packages=m.installed_packages(self.base)
+        self.assertEqual([(p['name'],p['version'],p['architecture'],p['source'])
+                          for p in packages],sorted(identities))
+        self.assertTrue(all(p['notice_status']=='missing' and p['notice'] is None
+                            for p in packages))
+
     def test_managed_mount_cleanup_on_check_failure_and_no_writes(self):
         calls=[]
         def run(args,**kwargs):calls.append(args)
