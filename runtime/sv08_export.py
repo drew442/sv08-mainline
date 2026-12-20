@@ -20,6 +20,9 @@ from sv08_recovery_links import read_link, validate_links, validate_modes
 DIRECTORY = os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW
 CHUNK = 1024 * 1024
 TAR_BUFFER = 10240
+# Historical observation IPC endpoints have no restorable payload.
+OMITTED_SOCKETS = {('sv08', directory, 'api.sock') for directory in
+                   ('sensor-observation-20261004', 'sensor-observation-20261004-f2')}
 MAX_MANIFEST = 16 * 1024**2
 
 
@@ -54,6 +57,11 @@ def opened(root, relative=(), flags=DIRECTORY):
         os.close(fd)
 
 
+def archive_entries(entries):
+    """Keep observed sockets in the review fingerprint and both source rechecks."""
+    return ((path, stamp) for path, stamp in entries if not stat.S_ISSOCK(stamp[2]))
+
+
 def inventory(root, limit=100000):
     result = []
     with opened(root) as root_fd:
@@ -63,9 +71,10 @@ def inventory(root, limit=100000):
                 names = sorted(entry.name for entry in entries)
             for name in names:
                 entry = os.stat(name, dir_fd=fd, follow_symlinks=False)
-                if entry.st_dev != device or not (stat.S_ISREG(entry.st_mode) or stat.S_ISDIR(entry.st_mode) or stat.S_ISLNK(entry.st_mode)):
-                    raise ValueError('Export requires regular files/directories on the source filesystem; links and special files are not followed')
                 relative = (*parts, name)
+                omitted = relative in OMITTED_SOCKETS and stat.S_ISSOCK(entry.st_mode)
+                if entry.st_dev != device or not (stat.S_ISREG(entry.st_mode) or stat.S_ISDIR(entry.st_mode) or stat.S_ISLNK(entry.st_mode) or omitted):
+                    raise ValueError('Export requires regular files/directories on the source filesystem; links and special files are not followed')
                 stamp = identity(entry)
                 if stat.S_ISLNK(entry.st_mode):
                     stamp = (*stamp, read_link(fd, name, stamp, identity))
@@ -79,9 +88,9 @@ def inventory(root, limit=100000):
                     finally: os.close(child)
         visit(root_fd, ())
     validate_links({p: ('directory' if stat.S_ISDIR(s[2]) else ('symlink' if stat.S_ISLNK(s[2]) else 'file'),
-                        s[9] if stat.S_ISLNK(s[2]) else None) for p, s in result})
+                        s[9] if stat.S_ISLNK(s[2]) else None) for p, s in archive_entries(result)})
     validate_modes({p: dict(type='directory' if stat.S_ISDIR(s[2]) else 'file',
-                            mode=stat.S_IMODE(s[2]), uid=s[6]) for p, s in result})
+                            mode=stat.S_IMODE(s[2]), uid=s[6]) for p, s in archive_entries(result)})
     # Read-only validation does not create or repair source lock bookkeeping.
     paths = {relative for relative, _ in result}
     for relative, stamp in result:
@@ -265,8 +274,8 @@ class Export:
             with opened(self.source) as fd: source_identity = identity(os.fstat(fd))[:2]
             entries = inventory(self.source)
             # Tar record padding plus an upper bound for the checksummed manifest.
-            size = 10240 + sum(len(member(p, s).tobuf(format=tarfile.PAX_FORMAT)) + ((member(p, s).size+511)//512)*512 for p,s in entries)
-            size += 10240 + sum(2*len(json.dumps('/'.join(p)).encode())+1024 for p,s in entries)
+            size = 10240 + sum(len(member(p, s).tobuf(format=tarfile.PAX_FORMAT)) + ((member(p, s).size+511)//512)*512 for p,s in archive_entries(entries))
+            size += 10240 + sum(2*len(json.dumps('/'.join(p)).encode())+1024 for p,s in archive_entries(entries))
             self.space(target, size)
             if guard is not None: guard.recheck()
             return dict(destination=target_id, source_identity=source_identity,
@@ -302,7 +311,7 @@ class Export:
                         writer = HashWriter(output)
                         header_bytes = 512
                         with tarfile.open(fileobj=writer, mode='w', format=tarfile.PAX_FORMAT) as archive:
-                            for relative, stamp in plan['entries']:
+                            for relative, stamp in archive_entries(plan['entries']):
                                 info = member(relative, stamp)
                                 header_bytes = max(header_bytes, len(info.tobuf(format=archive.format,
                                     encoding=archive.encoding, errors=archive.errors)))
@@ -389,9 +398,11 @@ class ExportAdapter:
         return False, 'No verified backend is available for this operation.'
     def summary(self, plan):
         digest = hashlib.sha256(json.dumps(plan, sort_keys=True).encode()).hexdigest()
+        omitted = sum(stat.S_ISSOCK(s[2]) for _, s in plan['entries'])
         return dict(fingerprint=digest, destination=plan['destination'],
                     label=self.exporter.targets[plan['destination']]['label'],
-                    required_bytes=plan['required_bytes'], entries=len(plan['entries']))
+                    required_bytes=plan['required_bytes'], entries=len(plan['entries']) - omitted,
+                    omitted_sockets=omitted)
     def review_export(self, target): return self.summary(self.exporter.prepare(target))
     def apply(self, plan):
         if plan['action'] != 'recovery.export': raise ValueError('Unsupported export operation')

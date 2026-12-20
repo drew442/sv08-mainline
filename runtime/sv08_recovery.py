@@ -81,8 +81,12 @@ class RecoveryController(Controller):
                     raise ValueError('Export preflight is unavailable')
                 plan['export'] = self.adapter.review_export(arguments['destination'])
                 detail = plan['export']
+                omitted = detail.get('omitted_sockets', 0)
+                notice = (f"Temporary sensor connections skipped ({omitted}). These sockets contain no saved data. "
+                          if omitted else "")
                 plan['effect'] = (f"Save user data to {detail['label']}. Allow up to "
                                   f"{detail['required_bytes'] / 1024**2:.1f} MiB for {detail['entries']} entries. "
+                                  f"{notice}"
                                   'The archive includes private configuration and credentials. Keep the destination private. '
                                   'The source and existing destination files are preserved.')
             if action in ('recovery.data-restore', 'recovery.initialize'):
