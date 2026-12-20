@@ -5,11 +5,11 @@ Use [one configured-printer commissioning session](test-sv08-01-commissioning-se
 not separate repeated sensor/firmware/print appointments. No physical operation
 is authorised by this queue or the delivery-overhaul PR.
 
-## Current checkpoint — 2026-12-02
+## Current checkpoint — 2026-12-20
 
 This execution continuation supersedes artifact/budget statuses in the earlier
 source-task handoff; its original validation bindings remain frozen. Current
-ceilings are native 33,000 process-seconds/237.25 GiB and source 8,400 seconds/1.8125 GiB,
+ceilings are native 33,000 process-seconds/237.25 GiB and source 8,700 seconds/1.875 GiB,
 carrying every prior attempt/output without deletion credit. See the linked
 commissioning session and private phase allocations for source-bound results.
 
@@ -18,8 +18,7 @@ exposed a missing whole-medium read-only step in the shared initramfs selector.
 Repair at `0f5b86d` passes119 source checks and a native KVM component check using
 the pinned Debian VM kernel. Its source-qualified physical image is fully built,
 read back, independently assessed and written/verified on the new card.
-The last physically attempted standalone recovery component uses runtime source `9eba1cd`, with image
-`acc875e9…82aa212`; it is built, source-qualified and fully byte-checked. The affected normal image, internal recovery and revision 6
+The standalone export image `213e6c77…dbd37d` supersedes `acc875e9…82aa212`. The affected normal image, internal recovery and revision 6
 LAN-update components
 now also use source 9eba1cd. Normal image SHA256 is `ab23df48…70c7d18`; internal
 recovery is `799d39a5…d14570c`; signed update is `dfb1817e…15f7df8`. Construction,
@@ -27,7 +26,14 @@ full readbacks and relevant software/source checks pass; none is physically
 qualified or publicly released. Old c696 artifacts, the quarantined intermediate
 and tested rescue remain preserved.
 
-Current observations: PSU OFF, printer USB bridge absent, HW-667 relay present.
+The reverified SD booted the expected recovery after reseating. The installed
+preparer passed and the public recovery login worked. Both the SD and source
+eMMC reported read-only at the disk and partition levels. Save user data reached
+the Backup USB destination, then its review refused a source filesystem entry
+before archive creation. Two stale diagnostic sockets were subsequently identified. See the
+[December 4 session evidence](test-sv08-01-commissioning-session.md#reseated-sd-boot-and-export-review--2026-12-04).
+
+On December 2 the PSU was off, the printer USB bridge was absent and the HW-667 relay was present.
 The owner's subsequent USB/main-PSU light/fan checks passed and ended with both
 power controls OFF; [the separate result](../features/supported-release-candidate/power-control-evidence-20261202.json)
 records the observed pre-OS eMMC halt and reviewed stop basis. Earlier, the owner fitted the
@@ -40,12 +46,29 @@ The coordinator controls PSU/USB power and GLKVM; do not
 ask the owner to switch power or report the screen.
 
 The new704MiB image `213e6c77…dbd37d` passed exact prefix write/direct readback and
-postcheck at00:58UTC; no tail write, resize or repair. Current owner action:
-move only this newly verified SD from Beelink's reader to the printer host slot
-and confirm fitted/hands clear. Keep the old tested rescue aside, backup USB in
-the printer and Beelink powered. Receive-only capture and fresh power guards
-precede the single assessed host-only boot; no such boot is yet claimed.
-Actual export, preservation copies and installation remain unproven.
+postcheck at00:58UTC. The owner fitted it; one captured USB-only boot at02:46:48
+instead selected the original eMMC loader and normal slotB, with repeated Linux
+card-initialization timeouts. No recovery code, export or installation ran.
+Ordinary shutdown positively unmounted all filesystems and reached Power down;
+USB hold-off at02:50:56 and PSU OFF are observed. Capture is stopped.
+[Boot-selection evidence](../features/supported-release-candidate/sd-boot-selection-20261202.json)
+also verifies the generated old/new SPL regions are identical with valid checksums;
+the recovery-source fix was not exercised and no physical cause is established.
+The owner returned the new SD to Beelink's reader. The original-system boot for
+diagnosis stopped during SPL memory initialization, before Linux and the scan.
+Following independent assessment of that halt, USB was held off and the PSU
+was observed off. The chosen route was a metadata-only scan from the tested SanDisk
+rescue SD using authenticated recovery SSH and a private read-only mount of the
+original data partition. The old SanDisk rescue SD passed complete prefix and
+independent loader readback in Beelink's reader. Both printer power controls
+were confirmed off afterward. The owner fitted this verified old card and
+confirmed hands clear on December 8.
+
+[December 20 diagnosis](test-sv08-01-commissioning-session.md#rescue-diagnosis--2026-12-20)
+confirmed two leftover Unix sockets. The host shut down and USB and PSU were
+observed off. Leave the old rescue fitted, new SD aside and backup USB in place.
+The corrected export image needs the ARM build workspace, currently unreachable.
+Export, independent preservation copies and installation remain open.
 
 Offline release-source preparation has verified 1,090 Debian source files for
 339 source versions, custom upstream/boot sources, 49 version-checked Python

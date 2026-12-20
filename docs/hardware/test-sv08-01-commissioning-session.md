@@ -755,6 +755,203 @@ export has occurred since the diagnostic. Cumulative ceilings remain 23,400 seco
 and attempts carry forward without deletion credit.
 
 
+## Rescue diagnosis — 2026-12-20
+
+Beelink returned with the USB bridge already connected and printer PSU off.
+The initial SSH key lacked boot evidence and was never trusted. Following
+independent review, one GLKVM Power key requested normal shutdown. Fresh
+serial output showed all filesystems unmounted and Power down before USB
+was disconnected. Five samples confirmed bridge absence.
+
+One reviewed USB-only boot matched the independent SD loader, root, envelope
+and verification marker. The fresh UART host fingerprint matched strict SSH.
+The scan bound the old SD and original eMMC identities and checked disk and
+partition read-only protection before and after a private ext4 mount with
+journal replay disabled. It inspected 567 entries, finding two Unix sockets
+from earlier sensor observations, zero other special nodes and zero filesystem
+crossings. No file contents were read. The scan exited successfully and the
+closure check found no surviving process or diagnostic mount.
+
+Authenticated shutdown reached all filesystems unmounted and Power down.
+The first post-OFF observation failed. Without sending a second command,
+the coordinator confirmed serial disconnect, five bridge-absent samples,
+relay present and PSU off. Both capture units stopped. Private evidence under
+`original-inode-boot-20261204/old-rescue-20261220/` includes scan SHA-256
+`14ce54de53ef56be7afef3dda25add237faab4137195e671be5cce78fbee8e01`
+and UART SHA-256
+`8a511db07261ccbc4a9559ec39d2859fb3da6bd69dadd4bcdf74d24a4a1edda1`.
+The rescue image emitted a sudo hostname lookup warning. No archive or
+installation was attempted. The source repair adds 300 process-seconds and
+64 MiB to the previous source ceiling, retaining prior charges. The ARM
+runner was unreachable for image work.
+
+## Old independent rescue media verified — 2026-12-04
+
+After the owner put the old SanDisk SD in Beelink's reader, a read-only check
+matched its reader CID digest `1bbe0b9820fab74cd1e0027bbec1cd752c8049fa0ae8b03d0f0c64834b4dd224`.
+All 738,197,504 prefix bytes matched the restored independent image SHA-256
+`2b0a6fa177515652722b53c0a7f306c3fb452c84b1af1ffa4dc01ab5c8ed0040`. The
+743,753-byte loader at offset 8192 matched
+`4def569998f4315d78687450276f9c1499b9d9b1eed03015044bf4177f8603e3`.
+The printer PSU and USB power were both off after the check. The owner was
+asked to fit this verified card and confirm hands clear. The new SD stays aside
+and the backup USB stays in the printer.
+
+The private `original-inode-boot-20261204/rescue-reader-readback.json` binds the
+measured card to the preboot review. The diagnostic will bind the rescue SSH
+key to fresh UART output, confirm the old SD root and original eMMC identity,
+and scan inode metadata from a private read-only mount. Actual rescue boot and
+the cause of the export refusal remain pending.
+
+## Original-system diagnosis halted before Linux — 2026-12-04
+
+The new SD was back in Beelink's reader with the expected CID and capacity.
+After independent review, PSU and relay checks and receive-only capture enabled
+one original-system USB-only boot at 04:31:31 UTC with the main PSU off. The
+console stopped at `SV08-DRAM: final size validation init failed` and the SPL
+reset message. No storage-loading or Linux marker appeared, so the inode scan
+could not run. The earlier observed intermittent memory initialization failure
+does not explain which entry blocked the backup review.
+
+A separate stop assessment reviewed the terminal capture and the loader's halt
+path. After the capture stayed unchanged through a longer observation, USB was
+held off at 04:33:06 UTC. Five samples confirmed the printer bridge was absent,
+the relay was present, and the PSU was off. Capture stopped. The 1,794-byte
+console SHA-256 was `762680042ec105f9e63d9a9273ea2b17f654ed26a8353bfe2db3da9e2a6902dc`.
+Private evidence and the bounded scan are under `original-inode-boot-20261204/`.
+
+The tested SanDisk rescue SD has earlier authenticated SSH and private
+read-only ext4 inspection evidence. It supplies a separate route to the inode
+diagnosis with fresh board, boot, identity and mount checks. The new SD remains
+in Beelink's reader. Neither SD was written during this attempt.
+
+## Reseated SD boot and export review — 2026-12-04
+
+The owner confirmed the exact reverified card was fitted and hands were clear.
+Fresh power and reader checks passed and the receive-only capture was active
+before USB was restored at 01:52:06 UTC. The expected SD loader, kernel root and
+both recovery manifest bindings were observed. The sealed userspace verified
+and `sv08-recovery-prepare` completed on the actual H616. The original eMMC data
+partition and recovery SD root mounted without journal replay. The public local
+login succeeded as UID 1000 with the expected mode-0700 home. The console showed
+both whole-disk and partition flags read-only for the SD and the source eMMC, and
+the reviewed destination mounted as FAT on `/dev/sda1`.
+
+The first render showed stale status. Refresh exposed Save user data. Selecting
+Backup USB drive and Review produced the installed exporter's refusal:
+“Export requires regular files/directories on the source filesystem; links and
+special files are not followed”. The inventory uses that error for a different
+filesystem or an unsupported inode type, so the exact trigger remains unknown.
+The plan failed before an Apply action or any archive creation. No source entry
+was removed or excluded and no installation was attempted.
+
+One ordinary shutdown unmounted all filesystems and reached `Power down` at
+01:57:26 UTC. USB was held off at 01:57:45 with five bridge-absent samples,
+relay still present and PSU OFF. Capture stopped. The runtime evidence and
+screenshots are preserved privately in `reseat-boot-20261204/`. The final
+70,945-byte console capture matches SHA-256
+`32670029d41458bca58e7006ce19200ec00879d1286153aedaca9884b6742f18`.
+
+Return of the new SD to Beelink was requested so the authenticated normal system
+can supply a bounded inode metadata diagnosis. Keep the old rescue card aside
+and the backup USB in the printer. Actual boot, login and preparation now pass
+for the replacement image. A complete verified export and independent copies
+are still needed before installation.
+
+## Returned SD verification and shutdown — 2026-12-04
+
+Beelink access returned. The card in its reader matched the expected CID hash,
+15,931,539,456-byte capacity, partition geometry and filesystem identities.
+The exclusive read-only check found no mounts, holders or open users. Direct
+readback of all 738,197,504 bytes matched
+`213e6c77a59d1788aa48ccd8896b6689cb46726b2f5e4a95e0a1fc80f3dbd37d`.
+The card passed this check after the failed boot and subsequent power cycle.
+
+The main PSU was OFF and the USB bridge was present. Authenticated observation
+found normal immutable slot B, release `0.1.0-physical-update.2`, no trial or
+pending update, automatic updates disabled and printing services masked and
+inactive. The current Linux `mmc1` is attached to the SDIO radio controller and
+the card socket is on `mmc2`. Linux numbering can vary across boots, so that
+mapping does not identify the controller behind the earlier timeout. The cause
+of the prior SD boot selection remains unknown.
+
+After a fresh independent assessment and receive-only capture readiness, a
+single ordinary power-key shutdown unmounted all filesystems and reached
+`Power down` at 00:09:18 UTC. USB hold-off at 00:09:30 was confirmed by five
+bridge-absent samples with the relay present and the PSU OFF. Capture stopped.
+The primary records and hash-bound raw capture are preserved privately under
+`whole-ro-boot-20261202/`, in the `reader-return-*` and `reseat-review-*` files.
+The SD stayed in the reader throughout the verification and shutdown.
+
+The independent assessment permits one monitored, USB-only cold start after
+the owner reseats this exact card and confirms it is fitted and hands are clear.
+That attempt tests boot selection after reseating. If recovery loads, its actual
+image bindings and media protections must pass before backup export. If boot
+selection fails again, record the outcome and reassess the recovery route.
+Existing release evidence and cumulative allowances remain bound to their
+original records.
+
+## Card returned; reader host unreachable — 2026-12-03
+
+Owner confirms the new SD is in Beelink's reader. The planned read-only exact
+identity/inactivity and complete-prefix comparison could not start: Beelink SSH
+returned `No route to host`. One bounded network diagnosis confirmed DNS resolution
+and a local route but no ping response; the native ARM host's SSH was also
+unreachable, so no reader check through that host was possible. This does not
+establish that Beelink was tested from the ARM host. Private receipt is
+`whole-ro-boot-20261202/reader-reachability-20261203.json` in the existing phase.
+
+No card, printer or host configuration mutation, power operation or new boot was
+attempted. Last measured PSU/USB hold-off remains the December2 observation;
+current power is unobservable while the control host is unavailable. Owner is
+asked to check Beelink's network availability or provide a changed address,
+leaving the new card in its reader. Resume only the read-only card check after
+connectivity returns; no rewrite/retry is justified yet. Source checkpoint,
+artifacts, prior attempts and existing cumulative allowances remain unchanged.
+
+## Attempted replacement SD boot selected original eMMC — 2026-12-02 02:46 UTC
+
+This physical execution entry supersedes the earlier source-checkpoint's pending
+card-return state; historical validation bindings remain unchanged. Owner
+confirmed fitted/hands clear. Fresh PSU OFF, bridge absent, exact relay identity,
+card absent from reader and successful0f write/postcheck receipts admitted one
+USB restoration at02:46:48 with receive-only capture already active.
+
+The intended SD loader did not run. SPL reported boot from MMC2; actual U-Boot
+model/controller enumeration, redundant environment read/write and RAUC slotB
+selection identify the existing eMMC path. Linux root is original slotB's
+PARTUUID, without either recovery manifest binding; printing-service masks remain.
+Repeated Linux `mmc1` card busy/-110 errors are retained, but that Linux index's
+physical controller was not established from the scoped primary source. No
+recovery preparation, export, installation, firmware, motion or heater operation
+was attempted. Normal boot saved environment and mounted writable data; no claim
+that it performed zero persistent writes.
+
+One ordinary power-key shutdown reached all-filesystems-unmounted, all swaps/
+loops/MD/DM detached and `reboot: Power down` at02:49:41. Only then one reviewed
+USB hold-off at02:50:56; five samples show bridge absent/relay present and PSU
+OFF. Capture is stopped; raw70,320bytes SHA256
+`694e4dda8f7b4b8e03572d63d96f961c627d6bffe80b860947da9a7505cce888`
+and action receipts are preserved privately under `whole-ro-boot-20261202/`.
+
+A bounded source-only project_researcher comparison validates both generated
+loaders' eGON magic,40,960-byte SPL length and stamped checksum. Their SPL regions
+are byte-identical, SHA256 `a5d0d304fa15dcc60eb643b5f8ae5a2beafc77bc4e1f1117a4b1dc75572911c7`;
+the complete loaders differ only in the expected boot-script hash text. Thus no
+recovery initramfs/source failure was demonstrated; on-card bytes/readability
+after power cycling remain unobserved. [Sanitized result](../features/supported-release-candidate/sd-boot-selection-20261202.json)
+distinguishes those facts from an unknown physical cause. No source rebuild or
+boot/configuration repair was attempted.
+
+Owner return of only the new card to Beelink is requested. Next is fresh exact
+identity/inactivity and complete-prefix read-only hash comparison against the
+intended image before any rewrite or reviewed retry. Old tested rescue stays
+aside, backup USB stays in the printer. Existing33,000seconds/237.25GiB native
+and8,400seconds/1.8125GiB source ceilings, previous attempts and outputs remain
+carried; this boot's900seconds/64MiB suballocation is within them, no reset or
+deletion credit. C1–C5 remains a source checkpoint; actual new-SD recovery,
+complete backup, installation and the full release remain unproven.
+
 ## Whole-medium source repair and verified replacement card — 2026-12-02
 
 Source `0f5b86dd481b04a13b602f29abd4ee9e51fc2bc0` adds canonical parent topology/
