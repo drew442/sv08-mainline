@@ -152,7 +152,8 @@ def installed_packages(root):
         fields = {}; key = None
         for line in stanza.splitlines():
             if line.startswith((' ', '\t')) and key: fields[key] += '\n'+line
-            elif ': ' in line: key, value = line.split(': ',1); fields[key] = value
+            elif ':' in line:
+                key, value = line.split(':',1); fields[key] = value.lstrip(' \t')
         if fields.get('Status') != 'install ok installed': continue
         name = fields['Package']; version = fields['Version']; architecture = fields['Architecture']
         if '/' in name or name in ('.','..'): raise ValueError('Unsafe dpkg package name')

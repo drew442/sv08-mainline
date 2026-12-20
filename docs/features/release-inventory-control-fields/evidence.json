@@ -1,0 +1,46 @@
+{
+  "tool_source_revision": "8cce4ac743f280376f0461617782822a10ba6301",
+  "artifact_source_revision": "9eba1cdbf955a316940a2f98fccf1904d37d6319",
+  "implementation": {
+    "role": "project_implementer",
+    "requested_effort": "omitted/default low",
+    "effective_settings": "not independently observed for this dispatch",
+    "agent": "/root/release_inventory_parser_fix"
+  },
+  "tests": [
+    {
+      "command": "PYTHONDONTWRITEBYTECODE=1 python3 tests/test_image_license_inventory.py",
+      "exit_code": 0,
+      "passed": 15,
+      "log_sha256": "859c15d29d1fd160e58e9aee3984c26a00ec4c9593eb7ed1da62fc34b45b19a9"
+    },
+    {
+      "command": "PYTHONDONTWRITEBYTECODE=1 python3 tests/test_prepare_release.py",
+      "exit_code": 0,
+      "tests": 13,
+      "passed": 12,
+      "skipped": 1,
+      "skip_reason": "requires retained exact supplier archive via SV08_GCODEVIEWER_ARCHIVE",
+      "log_sha256": "0e2acffe65a4202798c7302714ce671f61a03c504bec5daf313404df2cd33f08"
+    }
+  ],
+  "negative_control": {
+    "new_regression_with_original_parser_exit_code": 1,
+    "expected_failure": true,
+    "log_sha256": "66f8f33b465834515fd7080ddaf59c5341a411672c83ba33de907a9de0aa8212"
+  },
+  "initial_invocation_correction": "Requested tests/test_release_preparation.py did not exist; actual tests/test_prepare_release.py ran, and its hash is bound in evidence. Original task input-path spelling and authorization remain historical.",
+  "native_evidence_sha256": "28043fa371b1c85008b95c55cd26b55a754fdfbb9a3bcf52d13967c4fe2cab56",
+  "native_elapsed_seconds": 206.28777258982882,
+  "native_source_separation": "Only committed image inspector 8cce4ac was loaded from private data staging; unchanged imports and preparation code came from clean R checkout. All roots verified against anonymous R source. Original image/reports retained.",
+  "scope": "Offline metadata correction and actual-image acceptance only; no source archive retrieval, physical test, image rebuild, release publication or overall qualification.",
+  "allowances": {
+    "source_process_seconds": 300,
+    "source_generated_bytes": 16777216,
+    "native_process_seconds": 300,
+    "native_generated_bytes": 134217728,
+    "cumulative_native_ceiling_seconds": 26400,
+    "cumulative_native_ceiling_bytes": 238370684928,
+    "previous_consumption_attempts_carried": true
+  }
+}
