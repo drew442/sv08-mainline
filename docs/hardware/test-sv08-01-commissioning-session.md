@@ -755,6 +755,36 @@ export has occurred since the diagnostic. Cumulative ceilings remain 23,400 seco
 and attempts carry forward without deletion credit.
 
 
+## Rescue diagnosis — 2026-12-20
+
+Beelink returned with the USB bridge already connected and printer PSU off.
+The initial SSH key lacked boot evidence and was never trusted. Following
+independent review, one GLKVM Power key requested normal shutdown. Fresh
+serial output showed all filesystems unmounted and Power down before USB
+was disconnected. Five samples confirmed bridge absence.
+
+One reviewed USB-only boot matched the independent SD loader, root, envelope
+and verification marker. The fresh UART host fingerprint matched strict SSH.
+The scan bound the old SD and original eMMC identities and checked disk and
+partition read-only protection before and after a private ext4 mount with
+journal replay disabled. It inspected 567 entries, finding two Unix sockets
+from earlier sensor observations, zero other special nodes and zero filesystem
+crossings. No file contents were read. The scan exited successfully and the
+closure check found no surviving process or diagnostic mount.
+
+Authenticated shutdown reached all filesystems unmounted and Power down.
+The first post-OFF observation failed. Without sending a second command,
+the coordinator confirmed serial disconnect, five bridge-absent samples,
+relay present and PSU off. Both capture units stopped. Private evidence under
+`original-inode-boot-20261204/old-rescue-20261220/` includes scan SHA-256
+`14ce54de53ef56be7afef3dda25add237faab4137195e671be5cce78fbee8e01`
+and UART SHA-256
+`8a511db07261ccbc4a9559ec39d2859fb3da6bd69dadd4bcdf74d24a4a1edda1`.
+The rescue image emitted a sudo hostname lookup warning. No archive or
+installation was attempted. The source repair adds 300 process-seconds and
+64 MiB to the previous source ceiling, retaining prior charges. The ARM
+runner was unreachable for image work.
+
 ## Old independent rescue media verified — 2026-12-04
 
 After the owner put the old SanDisk SD in Beelink's reader, a read-only check
