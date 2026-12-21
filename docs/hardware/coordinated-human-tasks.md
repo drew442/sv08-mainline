@@ -67,9 +67,9 @@ confirmed hands clear on December 8.
 [December 20 diagnosis](test-sv08-01-commissioning-session.md#rescue-diagnosis--2026-12-20)
 confirmed two leftover Unix sockets. The host shut down and USB and PSU were
 observed off. The [corrected export image](test-sv08-01-commissioning-session.md#socket-fix-and-sd-staging--2026-12-21)
-is staged on Beelink. Put only the newer SC16G in its reader. Leave the
-old rescue fitted and the backup USB in place until the new card passes
-write, direct readback and postcheck.
+passed direct readback and postcheck on the newer SC16G. Both power
+controls were off. Await owner confirmation that the new card is fitted
+and hands are clear. Keep the old rescue aside and backup USB connected.
 Export, independent preservation copies and installation remain open.
 
 Offline release-source preparation has verified 1,090 Debian source files for

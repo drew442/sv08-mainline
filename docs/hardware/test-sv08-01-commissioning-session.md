@@ -784,7 +784,13 @@ GPT, loader, FAT payloads and root partition passed readback. The staged
 `64bdf5074b38164f00594621203600d9a8049f3bd0fd3c259fbbb7671657b88d`.
 Independent assessment passed conditionally for the exact new card, one
 USB-only boot and export after fresh checks. Review must report exactly two
-omitted sockets. No card write or physical export is claimed here.
+omitted sockets.
+
+At 00:50 UTC the newer SC16G passed identity, capacity, layout and inactivity
+checks, a 738,197,504-byte write and full direct readback matching the staged
+digest above. The remainder of the card was untouched. Both partitions passed
+postcheck with no mounts or open users. PSU off and USB bridge absent were
+confirmed before requesting the swap. Physical boot and export remain pending.
 
 Private receipts under `socket-export-20261221/` include `build.json`,
 `qualification.json`, `vm.json`, `loader-receipt.json`, `readback.json`
