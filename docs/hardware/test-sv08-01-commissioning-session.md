@@ -755,6 +755,29 @@ export has occurred since the diagnostic. Cumulative ceilings remain 23,400 seco
 and attempts carry forward without deletion credit.
 
 
+## Silent host after card swap — 2026-12-21
+
+After the owner confirmed the verified SC16G was fitted and hands clear,
+the reader was empty, the PSU off and the printer bridge absent. Receive-only
+capture started at 02:10:24 UTC. USB power was enabled once at 02:10:26.
+The expected bridge appeared and capture acquired it one second later.
+At 02:14:39 the same process still owned the port with zero received bytes.
+Two GLKVM captures showed no live video, the keyboard remained unattached
+at each check and the wired address did not answer. No host input was sent.
+
+The loader exactly matches the last successful export boot after replacing
+the embedded boot script SHA256. Kernel, device tree and initrd match.
+The previous eMMC fallback produced UART within a second and enumerated
+the keyboard before mounting original data writable. Neither boot path is
+confirmed here. The absence of output does not establish a terminal halt.
+
+Two independent assessments declined a power cut on silence alone. A
+writable fallback would put the original at risk. Keep USB enabled, PSU
+off and media in place pending positive evidence of a safe stop or absence
+of host power. Private observations and conditions are in
+`legacy-export-20261221/silent-review.json`. No export or installation
+was requested.
+
 ## Original filesystem compatibility — 2026-12-21
 
 The old SanDisk rescue booted with PSU off. The fresh UART key matched

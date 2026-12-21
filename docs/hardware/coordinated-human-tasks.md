@@ -70,11 +70,11 @@ observed off. The [corrected export image](test-sv08-01-commissioning-session.md
 booted successfully. Backup review progressed to a separate symbolic link
 refusal. Shutdown completed with both power controls off. The old SanDisk rescue then
 [completed the read-only scan](test-sv08-01-commissioning-session.md#original-filesystem-compatibility--2026-12-21).
-The original remains unchanged and the printer is off. The newer SC16G passed
-the complete 704 MiB direct readback of the 76451a0 recovery image.
-Await fresh confirmation that this card is fitted in the host slot, the old
-rescue is aside, the backup USB remains connected and hands are clear.
-Recheck the power, reader and capture conditions before one USB-only boot.
+The owner fitted the verified new SC16G. The
+[USB-only boot attempt](test-sv08-01-commissioning-session.md#silent-host-after-card-swap--2026-12-21)
+produced no serial output or video. USB power remains enabled and the main
+PSU is off. Do not move media or cycle power. Establish the host power
+state or obtain positive halt evidence before attempting relay hold-off.
 Export, independent preservation copies and installation remain open.
 
 Offline release-source preparation has verified 1,090 Debian source files for
