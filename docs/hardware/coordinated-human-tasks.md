@@ -9,7 +9,7 @@ is authorised by this queue or the delivery-overhaul PR.
 
 This execution continuation supersedes artifact/budget statuses in the earlier
 source-task handoff; its original validation bindings remain frozen. Current
-ceilings are native 35,400 process-seconds/251.25 GiB and source 8,700 seconds/1.875 GiB,
+ceilings are native 36,300 process-seconds/251.3125 GiB and source 8,700 seconds/1.875 GiB,
 carrying every prior attempt/output without deletion credit. See the linked
 commissioning session and private phase allocations for source-bound results.
 
@@ -67,9 +67,11 @@ confirmed hands clear on December 8.
 [December 20 diagnosis](test-sv08-01-commissioning-session.md#rescue-diagnosis--2026-12-20)
 confirmed two leftover Unix sockets. The host shut down and USB and PSU were
 observed off. The [corrected export image](test-sv08-01-commissioning-session.md#socket-fix-and-sd-staging--2026-12-21)
-passed direct readback and postcheck on the newer SC16G. Both power
-controls were off. Await owner confirmation that the new card is fitted
-and hands are clear. Keep the old rescue aside and backup USB connected.
+booted successfully. Backup review progressed to a separate symbolic link
+refusal. Shutdown completed with both power controls off. The next step is
+a metadata scan from the verified old SanDisk rescue. Await confirmation
+that the old card is fitted and hands are clear, with the newer SC16G aside
+and the backup USB still connected.
 Export, independent preservation copies and installation remain open.
 
 Offline release-source preparation has verified 1,090 Debian source files for

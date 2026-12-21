@@ -790,7 +790,24 @@ At 00:50 UTC the newer SC16G passed identity, capacity, layout and inactivity
 checks, a 738,197,504-byte write and full direct readback matching the staged
 digest above. The remainder of the card was untouched. Both partitions passed
 postcheck with no mounts or open users. PSU off and USB bridge absent were
-confirmed before requesting the swap. Physical boot and export remain pending.
+confirmed before requesting the swap.
+
+After the owner confirmed placement, a USB-only boot at 00:54 UTC verified
+the expected kernel, envelope, provider and media preparation. The public
+account had UID 1000 and a private home. Both disks and relevant partitions
+were read-only, both ext4 mounts used norecovery and the USB destination
+mounted read-write. The public account could not query USB free space directly.
+Refresh enabled Save user data. Review passed the special-node inventory
+but stopped at “Recovery link requires a real state directory and regular
+registry”. No final plan, omission count or archive was produced.
+
+The host unmounted its filesystems and reached Power down. USB was held
+off at 00:58 UTC with five bridge-absent observations and PSU off.
+Private evidence is in `socket-export-20261221/physical-result.json`.
+The earlier scan did not retain symlink metadata. A separately assessed
+old-rescue scan will record link text without following links, plus inode,
+mode and size metadata for offline validation. Its continuation adds 900
+process-seconds and 64 MiB with prior charges retained.
 
 Private receipts under `socket-export-20261221/` include `build.json`,
 `qualification.json`, `vm.json`, `loader-receipt.json`, `readback.json`
