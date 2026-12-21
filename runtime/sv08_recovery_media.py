@@ -754,7 +754,7 @@ class MediaProvider(ExportAdapter):
                                 for key, value in policy['destinations'].items()}
             require(self.source == clean_path(policy['source_path']) and targets == reviewed_targets,
                     'Per-boot context differs from immutable source/destination policy')
-        super().__init__(Export(self.source, targets, self.admission))
+        super().__init__(Export(self.source, targets, self.admission, legacy_migration=policy['format_version'] == 2))
 
     def complete_inventory(self):
         if self.policy['format_version'] == 1:

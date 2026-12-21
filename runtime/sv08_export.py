@@ -57,12 +57,47 @@ def opened(root, relative=(), flags=DIRECTORY):
         os.close(fd)
 
 
-def archive_entries(entries):
-    """Keep observed sockets in the review fingerprint and both source rechecks."""
-    return ((path, stamp) for path, stamp in entries if not stat.S_ISSOCK(stamp[2]))
+def legacy_omissions(entries):
+    """Recognize only measured, payload-free legacy recovery bookkeeping.
+
+    All nodes remain in inventory (including link text) for review and rechecks.
+    This does not create, repair or export an absent committed history.
+    """
+    nodes = dict(entries); omitted = set()
+    history = ('sv08', 'admin-image-jobs')
+    if history in nodes and (*history, 'jobs.json') not in nodes:
+        expected = {history, (*history, 'ledger.lock'), (*history, 'worker.lock')}
+        actual = {p for p in nodes if p[:len(history)] == history}
+        root = nodes[history]
+        if (actual != expected or not stat.S_ISDIR(root[2]) or
+                stat.S_IMODE(root[2]) != 0o700 or root[6] != 0 or
+                not stat.S_ISREG(nodes.get(('sv08', 'state.json'), (0,0,0))[2]) or
+                not stat.S_ISDIR(nodes.get(('sv08',), (0,0,0))[2])):
+            raise ValueError('Unsupported legacy lock-only history tree')
+        for path in expected - {history}:
+            stamp = nodes[path]
+            if (not stat.S_ISREG(stamp[2]) or stat.S_IMODE(stamp[2]) != 0o600 or
+                    stamp[3] != 0 or stamp[6] != 0 or stamp[8] != 1):
+                raise ValueError('Unsupported legacy lock-only history object')
+        omitted.update(expected)
+    for socket in OMITTED_SOCKETS:
+        path = (*socket[:-1], 'gcode.tty')
+        if path not in nodes or not stat.S_ISLNK(nodes[path][2]): continue
+        stamp = nodes[path]
+        if (socket not in nodes or not stat.S_ISSOCK(nodes[socket][2]) or
+                not stat.S_ISLNK(stamp[2]) or stamp[6] != 0 or stamp[9] != '/dev/pts/0'):
+            raise ValueError('Unsupported legacy temporary terminal link')
+        omitted.add(path)
+    return omitted
 
 
-def inventory(root, limit=100000):
+def archive_entries(entries, legacy_migration=False):
+    omitted = legacy_omissions(entries) if legacy_migration else set()
+    return ((path, stamp) for path, stamp in entries
+            if path not in omitted and not stat.S_ISSOCK(stamp[2]))
+
+
+def inventory(root, limit=100000, legacy_migration=False):
     result = []
     with opened(root) as root_fd:
         device = os.fstat(root_fd).st_dev
@@ -88,13 +123,14 @@ def inventory(root, limit=100000):
                     finally: os.close(child)
         visit(root_fd, ())
     validate_links({p: ('directory' if stat.S_ISDIR(s[2]) else ('symlink' if stat.S_ISLNK(s[2]) else 'file'),
-                        s[9] if stat.S_ISLNK(s[2]) else None) for p, s in archive_entries(result)})
+                        s[9] if stat.S_ISLNK(s[2]) else None) for p, s in archive_entries(result, legacy_migration)})
     validate_modes({p: dict(type='directory' if stat.S_ISDIR(s[2]) else 'file',
-                            mode=stat.S_IMODE(s[2]), uid=s[6]) for p, s in archive_entries(result)})
+                            mode=stat.S_IMODE(s[2]), uid=s[6], gid=s[7]) for p, s in archive_entries(result, legacy_migration)})
     # Read-only validation does not create or repair source lock bookkeeping.
+    omitted = legacy_omissions(result) if legacy_migration else set()
     paths = {relative for relative, _ in result}
     for relative, stamp in result:
-        if relative[-1] == 'admin-image-jobs' and stat.S_ISDIR(stamp[2]):
+        if relative[-1] == 'admin-image-jobs' and stat.S_ISDIR(stamp[2]) and relative not in omitted:
             if (*relative, 'jobs.json') not in paths: raise ValueError('Missing committed history export manifest')
             from sv08_admin_jobs import Jobs
             Jobs(Path(root).joinpath(*relative), '').view()
@@ -108,7 +144,8 @@ def inventory(root, limit=100000):
     return result
 
 
-def history_bindings(root, entries):
+def history_bindings(root, entries, legacy_migration=False):
+    entries = list(archive_entries(entries, legacy_migration))
     result = []
     for relative, stamp in entries:
         if relative[-1] == 'admin-image-jobs' and stat.S_ISDIR(stamp[2]):
@@ -252,8 +289,9 @@ def verify_archive(path, expected, size, checksum, header_bytes):
 
 class Export:
     def __init__(self, source, destinations, admission, reserve_bytes=32*1024**2,
-                 max_archive_bytes=2**32-1):
+                 max_archive_bytes=2**32-1, legacy_migration=False):
         self.source = Path(source).absolute()
+        self.legacy_migration = legacy_migration
         self.targets = destinations
         self.admission = admission
         self.reserve_bytes, self.max_archive_bytes = reserve_bytes, max_archive_bytes
@@ -272,14 +310,14 @@ class Export:
         with self.admission(target_id) as guard:
             with opened(target) as fd: destination_identity = identity(os.fstat(fd))[:2]
             with opened(self.source) as fd: source_identity = identity(os.fstat(fd))[:2]
-            entries = inventory(self.source)
+            entries = inventory(self.source, legacy_migration=self.legacy_migration)
             # Tar record padding plus an upper bound for the checksummed manifest.
-            size = 10240 + sum(len(member(p, s).tobuf(format=tarfile.PAX_FORMAT)) + ((member(p, s).size+511)//512)*512 for p,s in archive_entries(entries))
-            size += 10240 + sum(2*len(json.dumps('/'.join(p)).encode())+1024 for p,s in archive_entries(entries))
+            size = 10240 + sum(len(member(p, s).tobuf(format=tarfile.PAX_FORMAT)) + ((member(p, s).size+511)//512)*512 for p,s in archive_entries(entries, self.legacy_migration))
+            size += 10240 + sum(2*len(json.dumps('/'.join(p)).encode())+1024 for p,s in archive_entries(entries, self.legacy_migration))
             self.space(target, size)
             if guard is not None: guard.recheck()
             return dict(destination=target_id, source_identity=source_identity,
-                        destination_identity=destination_identity, entries=entries, history=history_bindings(self.source, entries), required_bytes=size,
+                        destination_identity=destination_identity, entries=entries, history=history_bindings(self.source, entries, self.legacy_migration), required_bytes=size,
                         media_fingerprint=guard.fingerprint if guard is not None else None)
 
     def space(self, target, size):
@@ -297,7 +335,7 @@ class Export:
             with opened(target) as target_fd, opened(self.source) as source_fd:
                 if (identity(os.fstat(target_fd))[:2] != tuple(plan['destination_identity']) or
                         identity(os.fstat(source_fd))[:2] != tuple(plan['source_identity']) or
-                        inventory(self.source) != plan['entries']):
+                        inventory(self.source, legacy_migration=self.legacy_migration) != plan['entries']):
                     raise ValueError('Source or destination changed; review the export again')
                 self.space(target, plan['required_bytes'])
                 if guard is not None: guard.recheck()
@@ -311,7 +349,7 @@ class Export:
                         writer = HashWriter(output)
                         header_bytes = 512
                         with tarfile.open(fileobj=writer, mode='w', format=tarfile.PAX_FORMAT) as archive:
-                            for relative, stamp in archive_entries(plan['entries']):
+                            for relative, stamp in archive_entries(plan['entries'], self.legacy_migration):
                                 info = member(relative, stamp)
                                 header_bytes = max(header_bytes, len(info.tobuf(format=archive.format,
                                     encoding=archive.encoding, errors=archive.errors)))
@@ -351,7 +389,7 @@ class Export:
                         partial_stat = os.fstat(output.fileno())
                         partial_identity = (partial_stat.st_dev, partial_stat.st_ino,
                                              partial_stat.st_mode, partial_stat.st_nlink)
-                    if inventory(self.source) != plan['entries'] or history_bindings(self.source, plan['entries']) != plan.get('history', []): raise ValueError('Source changed during export')
+                    if inventory(self.source, legacy_migration=self.legacy_migration) != plan['entries'] or history_bindings(self.source, plan['entries'], self.legacy_migration) != plan.get('history', []): raise ValueError('Source changed during export')
                     with opened(self.source) as now:
                         if identity(os.fstat(now))[:2] != tuple(plan['source_identity']): raise ValueError('Source changed')
                     # Read via the held destination descriptor even if the mount path changes.
@@ -399,10 +437,13 @@ class ExportAdapter:
     def summary(self, plan):
         digest = hashlib.sha256(json.dumps(plan, sort_keys=True).encode()).hexdigest()
         omitted = sum(stat.S_ISSOCK(s[2]) for _, s in plan['entries'])
+        excluded = legacy_omissions(plan['entries']) if self.exporter.legacy_migration else set()
         return dict(fingerprint=digest, destination=plan['destination'],
                     label=self.exporter.targets[plan['destination']]['label'],
-                    required_bytes=plan['required_bytes'], entries=len(plan['entries']) - omitted,
-                    omitted_sockets=omitted)
+                    required_bytes=plan['required_bytes'], entries=len(plan['entries']) - omitted - len(excluded),
+                    omitted_sockets=omitted,
+                    omitted_temporary_links=sum(stat.S_ISLNK(s[2]) for p,s in plan['entries'] if p in excluded),
+                    omitted_lock_only_history=(('sv08', 'admin-image-jobs') in excluded))
     def review_export(self, target): return self.summary(self.exporter.prepare(target))
     def apply(self, plan):
         if plan['action'] != 'recovery.export': raise ValueError('Unsupported export operation')

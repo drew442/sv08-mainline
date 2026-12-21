@@ -82,8 +82,10 @@ class RecoveryController(Controller):
                 plan['export'] = self.adapter.review_export(arguments['destination'])
                 detail = plan['export']
                 omitted = detail.get('omitted_sockets', 0)
-                notice = (f"Temporary sensor connections skipped ({omitted}). These sockets contain no saved data. "
+                notice = (f"Temporary sensor connections skipped ({omitted}); no saved data. "
                           if omitted else "")
+                notice += (f"Temporary terminal links omitted ({detail.get('omitted_temporary_links', 0)}). " if detail.get('omitted_temporary_links') else '')
+                notice += ('Lock-only bookkeeping omitted (1 tree, 2 locks); no committed history. ' if detail.get('omitted_lock_only_history') else '')
                 plan['effect'] = (f"Save user data to {detail['label']}. Allow up to "
                                   f"{detail['required_bytes'] / 1024**2:.1f} MiB for {detail['entries']} entries. "
                                   f"{notice}"
