@@ -755,6 +755,75 @@ export has occurred since the diagnostic. Cumulative ceilings remain 23,400 seco
 and attempts carry forward without deletion credit.
 
 
+## Original filesystem compatibility — 2026-12-21
+
+The old SanDisk rescue booted with PSU off. The fresh UART key matched
+strict SSH. The reviewed 60-second private scan checked the original eMMC
+identity and disk and partition read-only state before and after mounting
+with journal replay disabled. It inspected 567 entries without reading regular
+files or following links. No other filesystem was crossed. The mount and scan
+closed. Linux reported successful unmount and Power down before USB hold-off.
+Five samples confirmed bridge absence and the PSU remained off.
+
+Two stale diagnostic terminal links accompanied the two sockets. The
+boot-health and commissioning-health journal directories inherited the group
+bit and had mode 02700. Image-job bookkeeping contained only two zero-byte
+lock files without a committed manifest. The private scan digest is
+`5f3562f7e1f44f21ec44b0fef801bd13e15e7d2e02f44e96d68e8544d82569ba`.
+
+[Recovery changes](https://github.com/drew442/sv08-mainline/commit/76451a06141c321feed9e0363db8bbfce2fecea7)
+keep the observed temporary endpoints and lock-only directory in both
+inventory rechecks. Version 2 media export discloses the omissions. No history
+directory without a manifest is archived and no manifest is invented. Other
+history rules remain in force.
+
+The [history requirements](../features/host-image-history-rollover/record.json)
+and [format contract](../features/host-image-history-rollover/storage-format.md)
+protect committed histories and forbid reconstructing missing manifests.
+The measured directory had no fence, history objects, temporary objects or
+receipt bytes. The read-only history reader treats that layout as uninitialized.
+Only the two empty, singly linked private locks and their directory qualify for
+this omission. No saved history is inferred from them. Any extra object rules
+out the exception. Ordinary export still refuses a missing manifest, and
+isolated history restore still requires one. This evidence gives no authority
+to remove anything on the original or to enable writes on a restored system.
+
+Restore accepts the two health directory modes
+only under the validated journal with matching group and root ownership.
+
+A private disposable fixture recreated the measured paths, types, file sizes,
+owners and modes using synthetic regular-file contents. Export produced
+503,408,640 bytes against a 503,904,670-byte estimate. Restore matched all
+560 retained nodes and ordinary re-export preflight passed. The seven omitted
+nodes were two sockets, two temporary terminal links and two empty locks with
+their directory. The real GTK review with fixture details fit 1024×600.
+A separate GTK selection and archive readback passed. All 94 additional contract
+tests passed with private scratch. The initial combined ownership fixture lacked
+its destination label and passed after the test input was corrected. All four
+hosted workflows passed at 76451a0. No actual backup is established by the fixture.
+
+The ARM build at 76451a0 passed the public project-source check, provider
+and policy comparisons, changed SquashFS file checks and filesystem check.
+Native ARM KVM verified sealed userspace, both read-only flags changing
+from 0 to 1 and an unchanged guest disk using the pinned Debian guest kernel.
+The H616 kernel still needs physical testing with this image. GPT, SPL,
+root, FAT payloads and the two manifest bindings passed readback. The
+738,197,504-byte image staged on Beelink matched SHA256
+`8ccb801db7e3fc3fb1773ce4845407f45276e25b7cb3e7274280d293cde1e3dd`.
+This is a private export image. Normal, internal recovery and update artifacts
+still predate these changes.
+
+Independent review passed with conditions for the exact new-card prefix,
+one USB-only boot after fresh owner confirmation, conditional GUI export
+and verified private copies. See `action-review.json` for the required live
+checks. Beelink's reader was empty at staging. No card write, installation
+or actual export occurred in this step.
+
+Private evidence is in `link-diagnosis-20261221/` and `legacy-export-20261221/`.
+The scan and build continuations add 3,300 native process-seconds and
+14.0625 GiB. Source adds 600 seconds and 4.25 GiB including both synthetic
+round trips. Prior charges and failed attempts remain counted.
+
 ## Socket fix and SD staging — 2026-12-21
 
 [PR 39 at 372a85b](https://github.com/drew442/sv08-mainline/commit/372a85baef4aea013fdcefc25b890e1d4da503cc)

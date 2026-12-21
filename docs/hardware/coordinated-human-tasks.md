@@ -9,7 +9,7 @@ is authorised by this queue or the delivery-overhaul PR.
 
 This execution continuation supersedes artifact/budget statuses in the earlier
 source-task handoff; its original validation bindings remain frozen. Current
-ceilings are native 36,300 process-seconds/251.3125 GiB and source 8,700 seconds/1.875 GiB,
+ceilings are native 38,700 process-seconds/265.3125 GiB and source 9,300 seconds/6.125 GiB,
 carrying every prior attempt/output without deletion credit. See the linked
 commissioning session and private phase allocations for source-bound results.
 
@@ -68,10 +68,12 @@ confirmed hands clear on December 8.
 confirmed two leftover Unix sockets. The host shut down and USB and PSU were
 observed off. The [corrected export image](test-sv08-01-commissioning-session.md#socket-fix-and-sd-staging--2026-12-21)
 booted successfully. Backup review progressed to a separate symbolic link
-refusal. Shutdown completed with both power controls off. The next step is
-a metadata scan from the verified old SanDisk rescue. Await confirmation
-that the old card is fitted and hands are clear, with the newer SC16G aside
-and the backup USB still connected.
+refusal. Shutdown completed with both power controls off. The old SanDisk rescue then
+[completed the read-only scan](test-sv08-01-commissioning-session.md#original-filesystem-compatibility--2026-12-21).
+The original remains unchanged and the printer is off. The corrected 76451a0
+image passed build and staging readback. Put the newer SC16G in Beelink’s
+reader while leaving the old rescue and backup USB in the printer. Verify
+the target and all review conditions before writing the new card.
 Export, independent preservation copies and installation remain open.
 
 Offline release-source preparation has verified 1,090 Debian source files for
