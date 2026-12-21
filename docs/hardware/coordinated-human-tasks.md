@@ -70,10 +70,11 @@ observed off. The [corrected export image](test-sv08-01-commissioning-session.md
 booted successfully. Backup review progressed to a separate symbolic link
 refusal. Shutdown completed with both power controls off. The old SanDisk rescue then
 [completed the read-only scan](test-sv08-01-commissioning-session.md#original-filesystem-compatibility--2026-12-21).
-The original remains unchanged and the printer is off. The corrected 76451a0
-image passed build and staging readback. Put the newer SC16G in Beelink’s
-reader while leaving the old rescue and backup USB in the printer. Verify
-the target and all review conditions before writing the new card.
+The original remains unchanged and the printer is off. The newer SC16G passed
+the complete 704 MiB direct readback of the 76451a0 recovery image.
+Await fresh confirmation that this card is fitted in the host slot, the old
+rescue is aside, the backup USB remains connected and hands are clear.
+Recheck the power, reader and capture conditions before one USB-only boot.
 Export, independent preservation copies and installation remain open.
 
 Offline release-source preparation has verified 1,090 Debian source files for

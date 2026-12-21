@@ -819,6 +819,13 @@ and verified private copies. See `action-review.json` for the required live
 checks. Beelink's reader was empty at staging. No card write, installation
 or actual export occurred in this step.
 
+After the owner returned the newer SC16G to Beelink, the identity,
+capacity, partition layout, inactivity, staged image and helper checks passed.
+At 01:34:44 UTC all 738,197,504 bytes written matched the image SHA256
+on direct readback. No tail write, resize or repair occurred. Both partitions
+passed postcheck with no mounts or users. The PSU remained off and the USB
+bridge was absent. See `prewrite.json`, `write-result.json` and `postcheck.json`.
+
 Private evidence is in `link-diagnosis-20261221/` and `legacy-export-20261221/`.
 The scan and build continuations add 3,300 native process-seconds and
 14.0625 GiB. Source adds 600 seconds and 4.25 GiB including both synthetic
