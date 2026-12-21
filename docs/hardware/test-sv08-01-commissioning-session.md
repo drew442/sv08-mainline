@@ -778,6 +778,14 @@ of host power. Private observations and conditions are in
 `legacy-export-20261221/silent-review.json`. No export or installation
 was requested.
 
+The owner subsequently confirmed the host power LED was on. The receive-only
+capture ended at its 20-minute limit at 02:30:24 UTC with zero bytes. There
+was no continuous serial observation after that point. At 06:53 UTC the
+bridge was still present, the PSU was off, the wired address failed ARP,
+the GLKVM keyboard was unattached and a fresh video capture matched the
+earlier no-signal frame. The LED confirms power only. No relay change was
+made. Leave the card in place pending a verified shutdown route.
+
 ## Original filesystem compatibility — 2026-12-21
 
 The old SanDisk rescue booted with PSU off. The fresh UART key matched
