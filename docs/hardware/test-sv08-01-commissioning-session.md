@@ -755,6 +755,43 @@ export has occurred since the diagnostic. Cumulative ceilings remain 23,400 seco
 and attempts carry forward without deletion credit.
 
 
+## Socket fix and SD staging — 2026-12-21
+
+[PR 39 at 372a85b](https://github.com/drew442/sv08-mainline/commit/372a85baef4aea013fdcefc25b890e1d4da503cc)
+retains both observed diagnostic sockets in the inventory and review fingerprint.
+Only those exact paths with socket type on the source filesystem are excluded
+from the archive. Review reports the omitted count. Regular files at either
+path remain payload. Both inventory rechecks still detect changes.
+
+All 132 selected local cases passed across the ordinary, assigned-scratch and
+root ownership runs. All four hosted checks passed at that revision. The
+native ARM build used a private 6 GiB filesystem to preserve existing outputs.
+The initial shell trap quoting failed before assembly. The corrected run
+passed all four stages, filesystem checks, anonymous project-source verification,
+full media policy comparison and readback of both changed modules from SquashFS.
+Native KVM with the pinned Debian guest kernel showed both read-only flags
+transition from zero to one, verified the compressed userspace and left the
+guest disk unchanged. The production H616 kernel and initrd match the December 4
+export image. This VM check did not run an actual export.
+
+The initial loader check caught an Ubuntu compiler package change from
+`13.3.0-6ubuntu2~24.04.1` to `13.3.0-6ubuntu2~24.04.2`. A fresh build
+verified that only the compiler comment changed in the configuration. All
+743,753 loader bytes matched the earlier export loader after substituting just
+the compiler string and expected boot-script hash. SPL was identical.
+GPT, loader, FAT payloads and root partition passed readback. The staged
+738,197,504-byte file on Beelink matched SHA-256
+`64bdf5074b38164f00594621203600d9a8049f3bd0fd3c259fbbb7671657b88d`.
+Independent assessment passed conditionally for the exact new card, one
+USB-only boot and export after fresh checks. Review must report exactly two
+omitted sockets. No card write or physical export is claimed here.
+
+Private receipts under `socket-export-20261221/` include `build.json`,
+`qualification.json`, `vm.json`, `loader-receipt.json`, `readback.json`
+and `image-staging.json`. The continuation adds 2,400 process-seconds and
+14 GiB to the native ceiling, retaining earlier attempts and output charges.
+Existing normal, internal recovery and update artifacts remain unchanged.
+
 ## Rescue diagnosis — 2026-12-20
 
 Beelink returned with the USB bridge already connected and printer PSU off.

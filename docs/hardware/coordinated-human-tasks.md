@@ -5,11 +5,11 @@ Use [one configured-printer commissioning session](test-sv08-01-commissioning-se
 not separate repeated sensor/firmware/print appointments. No physical operation
 is authorised by this queue or the delivery-overhaul PR.
 
-## Current checkpoint — 2026-12-20
+## Current checkpoint — 2026-12-21
 
 This execution continuation supersedes artifact/budget statuses in the earlier
 source-task handoff; its original validation bindings remain frozen. Current
-ceilings are native 33,000 process-seconds/237.25 GiB and source 8,700 seconds/1.875 GiB,
+ceilings are native 35,400 process-seconds/251.25 GiB and source 8,700 seconds/1.875 GiB,
 carrying every prior attempt/output without deletion credit. See the linked
 commissioning session and private phase allocations for source-bound results.
 
@@ -66,8 +66,10 @@ confirmed hands clear on December 8.
 
 [December 20 diagnosis](test-sv08-01-commissioning-session.md#rescue-diagnosis--2026-12-20)
 confirmed two leftover Unix sockets. The host shut down and USB and PSU were
-observed off. Leave the old rescue fitted, new SD aside and backup USB in place.
-The corrected export image needs the ARM build workspace, currently unreachable.
+observed off. The [corrected export image](test-sv08-01-commissioning-session.md#socket-fix-and-sd-staging--2026-12-21)
+is staged on Beelink. Put only the newer SC16G in its reader. Leave the
+old rescue fitted and the backup USB in place until the new card passes
+write, direct readback and postcheck.
 Export, independent preservation copies and installation remain open.
 
 Offline release-source preparation has verified 1,090 Debian source files for
