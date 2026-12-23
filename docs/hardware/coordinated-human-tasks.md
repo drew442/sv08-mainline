@@ -9,7 +9,7 @@ is authorised by this queue or the delivery-overhaul PR.
 
 This execution continuation supersedes artifact/budget statuses in the earlier
 source-task handoff; its original validation bindings remain frozen. Current
-ceilings are native 50,700 process-seconds/289.6875 GiB and source 10,200 seconds/6.625 GiB,
+ceilings are native 52,500 process-seconds/289.75 GiB and source 10,200 seconds/6.625 GiB,
 carrying every prior attempt/output without deletion credit. See the linked
 commissioning session and private phase allocations for source-bound results.
 
@@ -77,10 +77,11 @@ produced no serial output or video. The owner authorised one forced
 After reseating, [physical export and readback passed](test-sv08-01-commissioning-session.md#recovery-export-pass--2026-12-23).
 [Real archive validation and offline conversion](test-sv08-01-commissioning-session.md#installation-preparation--2026-12-23)
 passed. The [attended image check](test-sv08-01-commissioning-session.md#attended-image-confirmation--2026-12-23)
-reached the confirmation prompt with No selected. Keep the old rescue SD
-fitted, USB power and Ethernet connected, the main PSU off and the newer
-card and backup USB on Beelink. Physical write, installed boot and restore
-remain open.
+reached the confirmation prompt with No selected. After the owner confirmed,
+[installation and full readback passed](test-sv08-01-commissioning-session.md#installed-image-readback--2026-12-23).
+Both power sources are off. Remove and retain the tested rescue SD for a
+separately assessed first installed boot. Keep the newer SD and backup USB
+on Beelink. Owner enrollment and physical restoration remain open.
 
 Offline release-source preparation has verified 1,090 Debian source files for
 339 source versions, custom upstream/boot sources, 49 version-checked Python

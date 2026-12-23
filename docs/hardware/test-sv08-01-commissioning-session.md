@@ -755,6 +755,25 @@ export has occurred since the diagnostic. Cumulative ceilings remain 23,400 seco
 and attempts carry forward without deletion credit.
 
 
+## Installed image readback — 2026-12-23
+
+After explicit owner confirmation, the coordinator selected Yes visually
+and confirmed once at 03:09 UTC. The attended application reported
+“Complete image-range write, flush and readback matched.” for the
+[9eba1cd image](#installation-preparation--2026-12-23). At 03:23 UTC the same
+process had closed both descriptors. Its 7,818,182,656 bytes written agreed
+with the eMMC count of 15,269,888 sectors. Two observations showed no
+in-flight I/O. The write covered only the image range.
+
+The NFS source was unmounted. The rescue system reported all filesystems
+unmounted, one remaining loop device, final sync and Power down. The USB
+relay was held off at 03:23:43 UTC. Five checks found the bridge absent
+and the relay present. The PSU stayed off. Private evidence and hashes
+are in `attended-20261223/matched.json`. This verifies installation only.
+First installed boot, owner setup, physical restore and commissioning
+remain open. The next observation reserves 1,800 native seconds and
+64 MiB with all earlier charges retained in `installed-20261223/allocation.json`.
+
 ## Attended image confirmation — 2026-12-23
 
 The verified old rescue booted on USB power. The offered SSH host key
