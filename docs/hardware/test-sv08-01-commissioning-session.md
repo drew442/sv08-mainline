@@ -755,6 +755,26 @@ export has occurred since the diagnostic. Cumulative ceilings remain 23,400 seco
 and attempts carry forward without deletion credit.
 
 
+## Development host power-off — 2026-12-23
+
+The owner accepted the risk of one forced USB power-off and confirmed that
+all existing project-created data on this development printer host may be
+discarded. This supersedes the earlier requirement to preserve that specific
+dataset before installation. Release requirements for backup, restore,
+update preservation and rollback remain unchanged. Protect the separate
+tested rescue card and keep private data out of published evidence.
+
+After checking the PSU was off, both USB identities and the reviewed relay
+helper hash, the coordinator sent one off command at 01:34:34 UTC. Five
+one-second samples confirmed bridge absence and relay presence. The PSU
+remained off. No orderly shutdown or filesystem integrity is inferred.
+Private evidence is in `legacy-export-20261221/forced-off-result.log`.
+
+One same-card reseat and monitored USB-only boot is prepared pending fresh
+owner confirmation. The existing boot and export checks still apply. The
+continuation in `legacy-reseat-20261223/continuation.json` adds 1,800 native
+process-seconds and 1 GiB, retaining prior attempts and charges.
+
 ## Silent host after card swap — 2026-12-21
 
 After the owner confirmed the verified SC16G was fitted and hands clear,

@@ -9,7 +9,7 @@ is authorised by this queue or the delivery-overhaul PR.
 
 This execution continuation supersedes artifact/budget statuses in the earlier
 source-task handoff; its original validation bindings remain frozen. Current
-ceilings are native 38,700 process-seconds/265.3125 GiB and source 9,300 seconds/6.125 GiB,
+ceilings are native 40,500 process-seconds/266.3125 GiB and source 9,300 seconds/6.125 GiB,
 carrying every prior attempt/output without deletion credit. See the linked
 commissioning session and private phase allocations for source-bound results.
 
@@ -72,10 +72,12 @@ refusal. Shutdown completed with both power controls off. The old SanDisk rescue
 [completed the read-only scan](test-sv08-01-commissioning-session.md#original-filesystem-compatibility--2026-12-21).
 The owner fitted the verified new SC16G. The
 [USB-only boot attempt](test-sv08-01-commissioning-session.md#silent-host-after-card-swap--2026-12-21)
-produced no serial output or video. USB power remains enabled and the main
-PSU is off. Do not move media or cycle power. Establish the host power
-state or obtain positive halt evidence before attempting relay hold-off.
-Export, independent preservation copies and installation remain open.
+produced no serial output or video. The owner authorised one forced
+[USB shutdown](test-sv08-01-commissioning-session.md#development-host-power-off--2026-12-23).
+Both supplies are off. Await confirmation of the same SC16G reseated and
+hands clear for one monitored USB-only boot. The existing development data
+is expendable. Independent copies of it are no longer a prerequisite for
+installation. Recovery export and restore still require qualification.
 
 Offline release-source preparation has verified 1,090 Debian source files for
 339 source versions, custom upstream/boot sources, 49 version-checked Python
