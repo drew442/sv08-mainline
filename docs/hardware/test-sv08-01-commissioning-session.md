@@ -755,6 +755,49 @@ export has occurred since the diagnostic. Cumulative ceilings remain 23,400 seco
 and attempts carry forward without deletion credit.
 
 
+## Installation preparation — 2026-12-23
+
+The USB and newer card matched their recorded identities in Beelink. A
+private read-only USB mount and two private, independently read-back copies
+agreed on 503,408,640 archive bytes. The production restore scan verified
+560 entries and 502,821,266 payload bytes without extraction. The USB was
+unmounted and neither removable device was written.
+
+The first offline conversion rejected journal metadata. Its retained-data
+comparison started one level too deep to verify ownership of the state
+directory. [The converter correction](https://github.com/drew442/sv08-mainline/commit/b7ebe0b64367ce1d24a900f21dce56f727d1bb77)
+keeps the archive boundary for validation. The first fixture attempted to
+create an existing journal directory. With that input corrected it reproduced
+the failure before the fix. All 13 root installation and legacy checks then
+passed, including wrong-owner refusal. All four hosted checks passed.
+
+The corrected production CLI converted the actual immutable B revision 2
+export for the previously assembled 9eba1cd A revision 4 image. It verified
+the image and receipt, read the actual normal A manifest using read-only
+mounts, preserved original generations and registry and verified a disposable
+restore. No inherited start permission was present. Fresh commissioning is
+required. The 503,930,880-byte derived archive passed independent hash and
+compressed-copy readback. Private receipts and failure logs are under
+`legacy-reseat-20261223/validation/`. Temporary image and extracted working
+copies were retired. Neither private archive is on the network share.
+
+Both GPT headers and tables passed CRC, disk GUID and six partition record
+checks. The existing read-only Beelink NFS share now stages
+`sv08-supported-candidate-9eba1cd.img` with SHA256
+`ab23df488d56d691780480430eac7c88a9671cdf1d9355c3926cacc7270c7d18`.
+Only the redundant c69618e stage was retired after matching the retained ARM
+copy. The earlier selector and recovery limitations of this image still
+apply. The independent SD export fix is separate.
+
+Use the [attended procedure](../decisions/20261002-h12-scope-reduction.md)
+and [tested H12 application](host-h12-attended-sd-session-20261003.md).
+Both application hashes match the earlier physical evidence. Require current
+target and recovery checks, exact-operation assessment and an affirmative
+answer at the actual write prompt. No physical installation or restore has
+occurred. The additional native allowances total 10,200 seconds and 23.375
+GiB including the reserved intake session. Source adds 900 seconds and
+0.5 GiB. All prior attempts remain charged.
+
 ## Recovery export pass — 2026-12-23
 
 The owner reseated the same SC16G. The USB-only boot at 01:41 UTC started
