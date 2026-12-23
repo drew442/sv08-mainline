@@ -5,7 +5,7 @@ Use [one configured-printer commissioning session](test-sv08-01-commissioning-se
 not separate repeated sensor/firmware/print appointments. No physical operation
 is authorised by this queue or the delivery-overhaul PR.
 
-## Current checkpoint — 2026-12-21
+## Current checkpoint — 2026-12-23
 
 This execution continuation supersedes artifact/budget statuses in the earlier
 source-task handoff; its original validation bindings remain frozen. Current
@@ -76,9 +76,11 @@ produced no serial output or video. The owner authorised one forced
 [USB shutdown](test-sv08-01-commissioning-session.md#development-host-power-off--2026-12-23).
 After reseating, [physical export and readback passed](test-sv08-01-commissioning-session.md#recovery-export-pass--2026-12-23).
 [Real archive validation and offline conversion](test-sv08-01-commissioning-session.md#installation-preparation--2026-12-23)
-passed. Both supplies are off. Keep the USB drive and newer SC16G on
-Beelink. The next step uses the old tested rescue SD for attended H12
-intake. Physical installation, clean-owner startup and restore remain open.
+passed. The [attended image check](test-sv08-01-commissioning-session.md#attended-image-confirmation--2026-12-23)
+reached the confirmation prompt with No selected. Keep the old rescue SD
+fitted, USB power and Ethernet connected, the main PSU off and the newer
+card and backup USB on Beelink. Physical write, installed boot and restore
+remain open.
 
 Offline release-source preparation has verified 1,090 Debian source files for
 339 source versions, custom upstream/boot sources, 49 version-checked Python

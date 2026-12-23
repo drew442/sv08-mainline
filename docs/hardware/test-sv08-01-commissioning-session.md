@@ -755,6 +755,25 @@ export has occurred since the diagnostic. Cumulative ceilings remain 23,400 seco
 and attempts carry forward without deletion credit.
 
 
+## Attended image confirmation — 2026-12-23
+
+The verified old rescue booted on USB power. The offered SSH host key
+matched the fresh serial fingerprint. An inventory reporting error attempted
+to read a partition offset for a hardware boot area. After independent
+reassessment the report listed those areas separately, keeping all safety
+checks. The intended 31,272,730,624-byte eMMC had six partitions, no mounts,
+holders or swap and zero writes. The rescue root was read-only.
+
+Independent assessment covered volatile staging of the unchanged attended
+application and one conditional write after explicit confirmation. The
+display service ran with restart disabled. The application checked the full
+9eba1cd image over the read-only Beelink NFS mount. At 03:06 UTC the
+display showed the expected SHA256, 7,818,182,656-byte size, matching
+controller and target, replacement warning and No selected. The eMMC
+write counters were still zero. Private evidence in `attended-20261223/`
+includes the assessment, inventory, service configuration hashes, counters
+and screen captures. This checkpoint establishes no write or installed boot.
+
 ## Installation preparation — 2026-12-23
 
 The USB and newer card matched their recorded identities in Beelink. A
