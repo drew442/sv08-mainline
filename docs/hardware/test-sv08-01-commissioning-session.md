@@ -786,6 +786,19 @@ the GLKVM keyboard was unattached and a fresh video capture matched the
 earlier no-signal frame. The LED confirms power only. No relay change was
 made. Leave the card in place pending a verified shutdown route.
 
+On December 23 the owner reported no Ethernet link or activity lights
+with the cable connected to the shared switch. At 00:47 UTC Beelink had
+carrier and reached GLKVM and the A733 host. Printer ARP failed. The video
+frame still matched the no-signal capture and the keyboard was unattached.
+The PSU remained off and the USB bridge remained present. See private
+`switch-20261223.log` and `switch-20261223.jpg`. The serial capture had
+ended on December 21. These checks do not prove storage is idle.
+
+Independent reassessment found no proven safe stop. With no usable shutdown
+channel, a single forced USB power-off would require a separate owner decision
+accepting possible corruption or loss of the unbacked original data. No such
+action was taken. Do not move media while the host is powered.
+
 ## Original filesystem compatibility — 2026-12-21
 
 The old SanDisk rescue booted with PSU off. The fresh UART key matched
