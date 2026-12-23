@@ -755,6 +755,29 @@ export has occurred since the diagnostic. Cumulative ceilings remain 23,400 seco
 and attempts carry forward without deletion credit.
 
 
+## Recovery export pass — 2026-12-23
+
+The owner reseated the same SC16G. The USB-only boot at 01:41 UTC started
+the 76451a0 export image with the expected SD root and both verified bindings.
+The cause of the previous silent start remains unknown. Physical login and
+storage preparation passed. The SD and eMMC disks and respective partitions
+all reported read-only. Root and source had journal replay disabled. The
+source also disabled devices, execution and setuid. The USB destination was
+writable. The recovery account had a private mode 0700 home.
+
+The first screen reported missing state until Refresh. Save user data then
+offered the expected USB destination. Review matched the 560 entries,
+480.6 MiB estimate and seven disclosed omissions. One Apply produced
+a success message confirming archive readback. Keep the archive private.
+This export-only build does not offer restore. No claim of independent
+archive validation, restoration, installation or commissioning follows.
+
+Shutdown reported all filesystems unmounted, a remaining loop device
+(the boot report showed read-only SquashFS on loop0), sync and Power down.
+At 01:46 UTC five samples confirmed USB bridge removal with the relay
+present and the PSU off. Capture stopped. Private evidence and hashes are
+in `legacy-reseat-20261223/export-evidence.json`.
+
 ## Development host power-off — 2026-12-23
 
 The owner accepted the risk of one forced USB power-off and confirmed that

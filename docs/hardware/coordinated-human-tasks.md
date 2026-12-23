@@ -74,10 +74,10 @@ The owner fitted the verified new SC16G. The
 [USB-only boot attempt](test-sv08-01-commissioning-session.md#silent-host-after-card-swap--2026-12-21)
 produced no serial output or video. The owner authorised one forced
 [USB shutdown](test-sv08-01-commissioning-session.md#development-host-power-off--2026-12-23).
-Both supplies are off. Await confirmation of the same SC16G reseated and
-hands clear for one monitored USB-only boot. The existing development data
-is expendable. Independent copies of it are no longer a prerequisite for
-installation. Recovery export and restore still require qualification.
+After reseating, [physical export and readback passed](test-sv08-01-commissioning-session.md#recovery-export-pass--2026-12-23).
+Both supplies are off. Transfer the USB and newer SC16G to Beelink for
+private archive validation and restore preparation. The current development
+data is expendable. Recovery restore and installation still require qualification.
 
 Offline release-source preparation has verified 1,090 Debian source files for
 339 source versions, custom upstream/boot sources, 49 version-checked Python
