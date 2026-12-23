@@ -151,8 +151,15 @@ def contents(root):
 
 def retained_system(root):
     """Owner identity and shared data, excluding only active start permission."""
-    return [row for row in contents(root) if row[0][0] in ('system', 'shared') and
-            row[0] != ('system', 'klipper-start.json')]
+    # Inventory from the archive boundary so journal checks see the state
+    # directory itself and can verify its owner. Keep comparisons state-relative.
+    result = []
+    for relative, *metadata in contents(root.parent):
+        if relative[0] != root.name or relative[1:2] not in (('system',), ('shared',)):
+            continue
+        if relative[1:] != ('system', 'klipper-start.json'):
+            result.append((relative[1:], *metadata))
+    return result
 
 
 def prepare(*, archive, archive_sha256, source, image, image_sha256, receipt,

@@ -145,6 +145,26 @@ class InstallationArchiveTests(unittest.TestCase):
         self.assertTrue(proof['physical_start_quarantined'])
         self.assertNotIn(self.source['generation'], json.dumps(result))
 
+    @unittest.skipUnless(os.geteuid() == 0, 'Requires physical journal ownership metadata')
+    def test_conversion_preserves_health_journal_ancestry(self):
+        journal = self.store.root/'shared/logs/journal'
+        os.chown(journal, 0, 999)
+        journal.chmod(0o2755)
+        for name in ('boot-health', 'commissioning-health'):
+            child = journal/name
+            child.mkdir()
+            os.chown(child, 0, 999)
+            child.chmod(0o2700)
+        self.archive = self.export()
+        result = self.call()
+        restored = Path(result['archive']).parent/'roundtrip/sv08'
+        for name in ('boot-health', 'commissioning-health'):
+            info = (restored/'shared/logs/journal'/name).stat()
+            self.assertEqual((info.st_uid, info.st_gid, info.st_mode & 0o7777), (0, 999, 0o2700))
+        os.chown(self.store.root, 1234, 0)
+        with self.assertRaisesRegex(ValueError, 'Unsafe recovery permission metadata'):
+            retained_system(self.store.root)
+
     def test_input_and_source_binding_refusals(self):
         self.reject(archive_sha256='0'*64)
         self.reject(image_sha256='0'*64)
