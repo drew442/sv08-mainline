@@ -79,9 +79,11 @@ After reseating, [physical export and readback passed](test-sv08-01-commissionin
 passed. The [attended image check](test-sv08-01-commissioning-session.md#attended-image-confirmation--2026-12-23)
 reached the confirmation prompt with No selected. After the owner confirmed,
 [installation and full readback passed](test-sv08-01-commissioning-session.md#installed-image-readback--2026-12-23).
-Both power sources are off. Remove and retain the tested rescue SD for a
-separately assessed first installed boot. Keep the newer SD and backup USB
-on Beelink. Owner enrollment and physical restoration remain open.
+Both power sources are off. Keep the old rescue SD fitted for a read-only
+partition inventory. Keep the newer SD and backup USB on Beelink.
+[Owner setup](https://github.com/drew442/sv08-mainline/blob/9eba1cdbf955a316940a2f98fccf1904d37d6319/docs/development/host-os-build.md)
+and state activation precede the first normal boot. Physical restoration
+remains open.
 
 Offline release-source preparation has verified 1,090 Debian source files for
 339 source versions, custom upstream/boot sources, 49 version-checked Python

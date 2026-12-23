@@ -772,7 +772,11 @@ and the relay present. The PSU stayed off. Private evidence and hashes
 are in `attended-20261223/matched.json`. This verifies installation only.
 First installed boot, owner setup, physical restore and commissioning
 remain open. The next observation reserves 1,800 native seconds and
-64 MiB with all earlier charges retained in `installed-20261223/allocation.json`.
+64 MiB with earlier charges retained in `installed-20261223/allocation.json`.
+Independent assessment rejected the proposed early normal boot before
+owner setup. The same allowance now covers only a rescue inventory and
+shutdown (`installed-20261223/amendment.json`). No further boot occurred
+during this change of plan.
 
 ## Attended image confirmation — 2026-12-23
 
