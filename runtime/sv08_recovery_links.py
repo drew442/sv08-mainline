@@ -23,10 +23,16 @@ def validate_modes(entries, format_version=2):
         if relative[-3:] == ('shared', 'logs', 'journal'):
             prefix = relative[:-3]
         elif (len(relative) >= 4 and relative[-4:-1] == ('shared', 'logs', 'journal') and
-                re.fullmatch('[0-9a-f]{32}', relative[-1])):
+                (re.fullmatch('[0-9a-f]{32}', relative[-1]) or relative[-1] in ('boot-health', 'commissioning-health'))):
             prefix = relative[:-4]
-        if (format_version != 2 or mode != 0o2755 or metadata['type'] != 'directory' or
+        health = relative[-1] in ('boot-health', 'commissioning-health')
+        journal = relative[:-1] if health else relative
+        if (format_version != 2 or mode != (0o2700 if health else 0o2755) or metadata['type'] != 'directory' or
                 metadata['uid'] != 0 or prefix is None or
+                (health and (metadata.get('gid') != entries.get(journal, {}).get('gid') or
+                    entries.get(journal, {}).get('mode') != 0o2755 or
+                    entries.get(journal, {}).get('uid') != 0 or
+                    entries.get(prefix, {}).get('uid') != 0)) or
                 entries.get((*prefix, 'state.json'), {}).get('type') != 'file' or
                 any(entries.get(relative[:n], {}).get('type') != 'directory'
                     for n in range(1, len(relative)))):

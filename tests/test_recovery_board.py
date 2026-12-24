@@ -86,22 +86,27 @@ class BoardRecoveryTests(unittest.TestCase):
         gate=m.boot_gate(self.profile)
         selector=gate[gate.index('# Generated board selector'):gate.index('manifest=/newroot/')]
         selector=selector.replace('/bin/busybox blockdev','fixture_blockdev')
+        selector=selector.replace('[ ! -e "$whole_sysdevice/partition" ]', 'fixture_whole_partition_absent "$whole_sysdevice/partition"')
         harness=r'''
 fail() { echo "REFUSED:$*"; exit 91; }
 modprobe() { return 0; }
+fixture_whole_partition_absent() { [ "$scenario" != parentpartition ]; }
 sleep() { :; }
 cat() {
  case "$1" in
  /proc/cmdline) echo "$cmdline";;
  */partition) [ "$scenario" != whole ] && echo 5;;
  */size) if [ "$scenario" = capacity ]; then echo 1; else echo 1048576; fi;;
- */ro) if [ "$scenario" = sysrw ]; then echo 0; else echo 1; fi;;
+ */loop1/ro) echo SYSRO:/dev/loop1 >&2; if [ "$scenario" = wholesysrw ]; then echo 0; else echo 1; fi;;
+ */ro) echo SYSRO:/dev/loop0 >&2; if [ "$scenario" = sysrw ]; then echo 0; else echo 1; fi;;
+ */dev) if [ "$scenario" = parentidentity ]; then echo 7:9; else echo 7:1; fi;;
  *) exit 92;; esac
 }
 readlink() {
  case "$2" in
- /sys/dev/block/7:0) echo /sys/devices/virtual/block/loop0;;
- /sys/dev/block/7:1) echo /sys/devices/virtual/block/loop1;;
+ /sys/dev/block/7:0|/sys/class/block/loop0) echo /sys/devices/virtual/block/loop1/loop0;;
+ /sys/class/block/loop1) if [ "$scenario" = parenttopology ]; then echo /sys/devices/wrong; else echo /sys/devices/virtual/block/loop1; fi;;
+ /sys/dev/block/7:1) if [ "$scenario" = parentresolve ]; then return 1; else echo /sys/devices/virtual/block/loop1; fi;;
  *) echo "$2";; esac
 }
 stat() { case "$3" in /dev/loop1) echo 7:1;; *) echo 7:0;; esac; }
@@ -116,10 +121,11 @@ blkid() {
  *) exit 93;; esac
 }
 fixture_blockdev() {
- [ "$2" = /dev/loop0 ] || exit 94
+ [ "$2" = /dev/loop0 ] || [ "$2" = /dev/loop1 ] || exit 94
  case "$1" in
- --setro) echo SETRO; [ "$scenario" != setfail ];;
- --getro) if [ "$scenario" = stillrw ]; then echo 0; else echo 1; fi;;
+ --setro) echo "SETRO:$2"; if [ "$2" = /dev/loop1 ]; then [ "$scenario" != wholesetfail ]; else [ "$scenario" != setfail ]; fi;;
+ --getro) echo "GETRO:$2" >&2
+   if { [ "$scenario" = stillrw ] && [ "$2" = /dev/loop0 ]; } || { [ "$scenario" = wholestillrw ] && [ "$2" = /dev/loop1 ]; }; then echo 0; else echo 1; fi;;
  *) exit 95;; esac
 }
 mount() { echo "MOUNT:$*"; }
@@ -139,7 +145,7 @@ mount() { echo "MOUNT:$*"; }
                 self.assertNotIn('SETRO',result.stdout);self.assertNotIn('MOUNT:',result.stdout)
 
     def test_actual_discovery_and_readonly_refusals(self):
-        for scenario in ['none','ambiguous','nonblock','whole','capacity','uuid','setfail','stillrw','sysrw']:
+        for scenario in ['none','ambiguous','nonblock','whole','capacity','uuid','setfail','stillrw','sysrw','parentidentity','parenttopology','parentresolve','parentpartition','wholesetfail','wholestillrw','wholesysrw']:
             with self.subTest(scenario=scenario):
                 result=self.selector(self.root+' '+self.binding,scenario)
                 self.assertEqual(result.returncode,91,result.stdout+result.stderr)
@@ -149,7 +155,19 @@ mount() { echo "MOUNT:$*"; }
         for scenario in ['ok','aliases']:
             result=self.selector(self.root+' '+self.binding,scenario)
             self.assertEqual(result.returncode,0,result.stdout+result.stderr)
-            self.assertIn('SETRO\nMOUNT:-t ext4 -o ro,noload /dev/loop0 /newroot',result.stdout)
+            self.assertIn('SETRO:/dev/loop1\nSETRO:/dev/loop0\nMOUNT:-t ext4 -o ro,noload /dev/loop0 /newroot',result.stdout)
+            self.assertEqual(result.stderr.splitlines(),['GETRO:/dev/loop1','SYSRO:/dev/loop1','GETRO:/dev/loop0','SYSRO:/dev/loop0'])
+
+    def test_sd_selector_uses_same_reviewed_protection_gate(self):
+        spec=importlib.util.spec_from_file_location('sdhost',REPO/'scripts/build_sd_recovery_host.py')
+        sd=importlib.util.module_from_spec(spec);spec.loader.exec_module(sd)
+        gate=sd.gate()
+        selector=gate[gate.index('# Generated board selector'):gate.index('manifest=/newroot/')]
+        shared=(REPO/'configs/host-os/recovery-board-root').read_text()
+        for token,value in {'PARTUUID':sd.PARTUUID,'UUID':sd.ROOT_UUID,
+                            'INDEX':2,'SECTORS':sd.SIZE//512}.items():
+            shared=shared.replace('@'+token+'@',str(value))
+        self.assertEqual(selector,shared)
 
     def test_common_gates_retained_and_default_byte_identical(self):
         original=(REPO/'configs/host-os/recovery-init').read_text()

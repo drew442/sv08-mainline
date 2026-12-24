@@ -87,7 +87,7 @@ def scan(fd, stage=None, max_bytes=MAX_BYTES, max_entries=MAX_ENTRIES, history_r
             relative = parts(item.name)
             require(item.isdir() or item.isfile() or item.islnk() or item.issym(), 'Unsupported restore member type')
             require(type(item.mode) is int and
-                    (0 <= item.mode <= 0o777 or (item.isdir() and item.mode == 0o2755 and item.uid == 0)) and
+                    (0 <= item.mode <= 0o777 or (item.isdir() and item.mode in (0o2755, 0o2700) and item.uid == 0)) and
                     type(item.uid) is int and 0 <= item.uid <= 2**31-1 and
                     type(item.gid) is int and 0 <= item.gid <= 2**31-1 and
                     0 <= item.mtime <= 2**32-1,

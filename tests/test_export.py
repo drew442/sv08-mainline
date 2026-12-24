@@ -34,6 +34,65 @@ class ExportTests(unittest.TestCase):
             finally:self.depth-=1
         self.export=Export(self.source,{'usb-1':{'path':self.target,'label':'Test USB'}},admission,reserve_bytes=0)
 
+    def test_historical_sockets_are_bound_but_not_archived(self):
+        import socket
+        from sv08_export import inventory
+        def bind_socket(path):
+            # Keep AF_UNIX names short even in long CI fixture directories.
+            fd = os.open(path.parent, os.O_DIRECTORY)
+            try:
+                with socket.socket(socket.AF_UNIX) as endpoint:
+                    endpoint.bind(f'/proc/self/fd/{fd}/{path.name}')
+            finally:
+                os.close(fd)
+
+        endpoints=[]
+        for directory in ('sensor-observation-20261004', 'sensor-observation-20261004-f2'):
+            path=self.source/'sv08'/directory/'api.sock'
+            path.parent.mkdir(parents=True)
+            bind_socket(path)
+            endpoints.append(path)
+        plan=self.export.prepare('usb-1')
+        controller=RecoveryController(Store(self.source, budget=fixture_budget()),ExportAdapter(self.export))
+        review=controller.plan('recovery.export',{'destination':'usb-1'})
+        self.assertEqual(review['export']['omitted_sockets'],2)
+        self.assertEqual(review['export']['entries'],len(plan['entries'])-2)
+        self.assertIn('connections skipped (2)',review['effect'])
+        self.assertEqual(list(self.target.iterdir()),[])
+        with self.assertRaisesRegex(ValueError,'too many entries'):
+            inventory(self.source,limit=len(plan['entries'])-1)
+        result=self.export.execute(plan)
+        with tarfile.open(self.target/result['filename']) as archive:
+            self.assertFalse(any(name.endswith('api.sock') for name in archive.getnames()))
+            self.assertEqual(archive.extractfile('data/state.json').read(),b'damaged registry')
+        from sv08_export import HashWriter
+        original=HashWriter.write
+        changed=False
+        def remove_socket(writer, block):
+            nonlocal changed
+            if not changed:
+                endpoints[0].unlink();changed=True
+            return original(writer, block)
+        with patch.object(HashWriter, 'write', remove_socket):
+            with self.assertRaisesRegex(ValueError,'Source changed during export'):
+                self.export.execute(plan)
+        self.assertEqual(len(list(self.target.iterdir())),1)
+        endpoints[0].write_text('ordinary payload')
+        with self.assertRaisesRegex(ValueError,'changed'):
+            self.export.execute(plan)
+        plan=self.export.prepare('usb-1')
+        result=self.export.execute(plan)
+        with tarfile.open(self.target/result['filename']) as archive:
+            self.assertEqual(archive.extractfile('data/'+str(endpoints[0].relative_to(self.source))).read(),b'ordinary payload')
+        unrelated=self.source/'unrelated.sock'
+        bind_socket(unrelated)
+        with self.assertRaisesRegex(ValueError,'special files'):
+            self.export.prepare('usb-1')
+        unrelated.unlink()
+        endpoints[1].unlink();os.mkfifo(endpoints[1])
+        with self.assertRaisesRegex(ValueError,'special files'):
+            self.export.prepare('usb-1')
+
     def test_special_modes_refuse_before_archive_publication(self):
         file=self.source/'config/printer.cfg'
         for mode in (0o2755,0o4755,0o1755):
@@ -67,6 +126,7 @@ class ExportTests(unittest.TestCase):
         self.assertTrue(controller.status()['capabilities']['recovery.export']['available'])
         plan=controller.plan('recovery.export',{'destination':'usb-1'})
         self.assertIn('private configuration',plan['effect'])
+        self.assertNotIn('connections skipped',plan['effect'])
         self.assertEqual(plan['export']['label'],'Test USB')
         self.assertEqual(list(self.target.iterdir()),[])
         result=controller.apply(plan)

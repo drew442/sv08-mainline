@@ -73,13 +73,22 @@ class RecoveryController(Controller):
     def plan(self, action, arguments):
         with self._adapter_lock:
             plan = super().plan(action, arguments)
+            if action == 'recovery.owner':
+                plan['owner'] = self.adapter.review_owner(arguments)
+                plan['effect'] = ('Reset the existing' if arguments['reset'] else 'Set the initial')+" password for the sv08 account on the selected state. Local recovery can reset this password. No activation, boot selection or other account changes."
             if action == 'recovery.export':
                 if self.adapter is None or not hasattr(self.adapter, 'review_export'):
                     raise ValueError('Export preflight is unavailable')
                 plan['export'] = self.adapter.review_export(arguments['destination'])
                 detail = plan['export']
+                omitted = detail.get('omitted_sockets', 0)
+                notice = (f"Temporary sensor connections skipped ({omitted}); no saved data. "
+                          if omitted else "")
+                notice += (f"Temporary terminal links omitted ({detail.get('omitted_temporary_links', 0)}). " if detail.get('omitted_temporary_links') else '')
+                notice += ('Lock-only bookkeeping omitted (1 tree, 2 locks); no committed history. ' if detail.get('omitted_lock_only_history') else '')
                 plan['effect'] = (f"Save user data to {detail['label']}. Allow up to "
                                   f"{detail['required_bytes'] / 1024**2:.1f} MiB for {detail['entries']} entries. "
+                                  f"{notice}"
                                   'The archive includes private configuration and credentials. Keep the destination private. '
                                   'The source and existing destination files are preserved.')
             if action in ('recovery.data-restore', 'recovery.initialize'):
@@ -101,10 +110,20 @@ class RecoveryController(Controller):
                     ' at the next normal boot. Previous canonical state is retained for explicit rollback. No OS slot or heater changes.')
             return plan
 
+    def enroll_owner(self, plan, password, confirmation):
+        # Secrets are accepted only by this local method, never the public JSON
+        # review/apply contract. All public fields are revalidated before writes.
+        with self._adapter_lock:
+            if not isinstance(plan, dict) or plan.get('action') != 'recovery.owner' or plan != self.plan(plan.get('action'), plan.get('arguments')):
+                raise ValueError('Owner setup changed. Review the operation again.')
+            return self.adapter.enroll_owner(plan, password, confirmation)
+
     def apply(self, plan):
         with self._adapter_lock:
             if not isinstance(plan, dict) or plan != self.plan(plan.get('action'), plan.get('arguments')):
                 raise ValueError('Recovery state changed. Review the operation again.')
+            if plan['action'] == 'recovery.owner':
+                raise ValueError('Use local recovery password entry to apply owner setup.')
             if plan['action'] == 'recovery.check':
                 return dict(message=self.status()['diagnostic'])
             if self.adapter is None: raise ValueError('Verified recovery backend unavailable')

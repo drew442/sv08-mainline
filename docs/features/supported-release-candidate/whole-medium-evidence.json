@@ -1,0 +1,392 @@
+{
+  "format_version": 1,
+  "scope": "New C1-C5 source checkpoint, separate from the complete first-supported-release physical/publication goal",
+  "artifact_runtime_and_delivery_revision": "0f5b86dd481b04a13b602f29abd4ee9e51fc2bc0",
+  "baseline_runtime_revision": "9eba1cdbf955a316940a2f98fccf1904d37d6319",
+  "runtime_change_audit": {
+    "baseline_runtime_revision": "9eba1cdbf955a316940a2f98fccf1904d37d6319",
+    "current_revision": "0f5b86dd481b04a13b602f29abd4ee9e51fc2bc0",
+    "changed_executable_or_test_inputs": [
+      "configs/host-os/recovery-board-root",
+      "tests/sd_recovery_host_vm.py",
+      "tests/test_recovery_board.py",
+      "tests/test_recovery_media.py"
+    ],
+    "unchanged_runtime_regressions": "Historical source135 checks and applicable original rendered/native results reused only for matching inputs; fresh119 sourcechecks and native selector fixture cover this delta."
+  },
+  "checks": {
+    "c1": "Supported composition12 and fresh assembly/derive/build/payload/readback; production gate extracted byte-identical to source; all original profile/source/destination bindings retained.",
+    "c2": "Unchanged owner/enrollment/account/runtime code and prior source/rendered/native results reused; actual9eba public recovery login/UID1000/HOME0700 observed. New0f5b86d physical authentication not claimed.",
+    "c3": "Unchanged commissioning/start/firmware policy evidence reused; supported composition12 and preparation13 fresh. No automatic MCU flashing or output commands. Whole-medium provider refusal retained.",
+    "c4": "119 fresh source checks; native KVM component0/0->1/1 on initially writable guest disk, unchanged disk and sealed userspace verified; fixed Debian VM kernel substitution explicit. No new UI/physical qualification claim.",
+    "c5": "Historical evidence/failures/allowances retained; fresh source/artifact/write receipts and current H/goal handoff. Full release remains incomplete."
+  },
+  "source_test_total": 119,
+  "worker_execution_receipt": {
+    "kind": "execution receipt transcribed from actual tool results; not raw logs",
+    "worktree": "/home/drew/sv08-mainline/local/feature-workflow/worktrees/supported-recovery-medium-ro",
+    "base_revision": "7203d271568b58e4aa47852ff664420ee727bfa0",
+    "environment_for_final_suites": {
+      "TMPDIR": "/home/drew/.sv08-release-20261117/first-export-20261120/fixed-boot-20261202/implementation",
+      "PYTHONDONTWRITEBYTECODE": "1"
+    },
+    "executions": [
+      {
+        "command": "python3 -m unittest discover -s tests -p test_recovery_board.py",
+        "stage": "initial patch",
+        "status": "FAILED",
+        "tests": 11,
+        "failures": 26,
+        "errors": 2,
+        "details": [
+          "Shell fixture function named [ rejected by /bin/sh: Syntax error: Bad function name; 26 failing subtests.",
+          "Two existing tests could not create TemporaryDirectory under absent worktree/build: FileNotFoundError."
+        ]
+      },
+      {
+        "command": "TMPDIR=/home/drew/.sv08-release-20261117/first-export-20261120/fixed-boot-20261202/implementation PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s tests -p test_recovery_board.py",
+        "stage": "fixture repair attempt",
+        "status": "FAILED",
+        "tests": 11,
+        "failures": 1,
+        "errors": 1,
+        "details": [
+          "Shell fixture repaired using named fixture_whole_partition_absent; shell cases passed.",
+          "Moving two confined-output fixtures to TMPDIR failed production clean_path rule: Output must be a fresh path inside repository build/."
+        ]
+      },
+      {
+        "command": "TMPDIR=/home/drew/.sv08-release-20261117/first-export-20261120/fixed-boot-20261202/implementation PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s tests -p test_recovery_board.py",
+        "stage": "restored confined fixture paths; temporary empty build directory created and removed",
+        "status": "OK",
+        "tests": 11,
+        "reported_test_seconds": 0.136
+      },
+      {
+        "command": "TMPDIR=/home/drew/.sv08-release-20261117/first-export-20261120/fixed-boot-20261202/implementation PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s tests -p test_sd_recovery_host.py",
+        "status": "OK",
+        "tests": 8,
+        "reported_test_seconds": 0.007
+      },
+      {
+        "command": "TMPDIR=/home/drew/.sv08-release-20261117/first-export-20261120/fixed-boot-20261202/implementation PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s tests -p test_recovery_media.py",
+        "status": "OK",
+        "tests": 35,
+        "reported_test_seconds": 0.271
+      },
+      {
+        "command": "TMPDIR=/home/drew/.sv08-release-20261117/first-export-20261120/fixed-boot-20261202/implementation PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s tests -p test_recovery_board.py",
+        "stage": "final changed-input check after adding SYSRO observation and generated SD-selector equivalence test",
+        "status": "OK",
+        "tests": 12,
+        "reported_test_seconds": 0.153
+      },
+      {
+        "command": "git diff --check",
+        "stage": "after focused suites and again after final board-test changes",
+        "status": "OK",
+        "output": "empty"
+      },
+      {
+        "command": "python3 - <<'PY'\nimport ast\nfrom pathlib import Path\nast.parse(Path('tests/sd_recovery_host_vm.py').read_text())\nprint('VM assertion source syntax: OK (no VM run)')\nPY",
+        "status": "OK",
+        "output": "VM assertion source syntax: OK (no VM run)"
+      }
+    ],
+    "patch_sha256": "5a74916a87ce06cb7b82812ca6049b9ee617a076f8e73106434753f73e57296a",
+    "limitations": [
+      "No raw test-log files were saved; counts/status above are transcriptions of tool-observed output.",
+      "No VM, image build or hardware operation.",
+      "No unchanged passing tests rerun to generate this receipt.",
+      "No code changes during receipt handoff."
+    ]
+  },
+  "coordinator_source_regressions": {
+    "revision": "0f5b86dd481b04a13b602f29abd4ee9e51fc2bc0",
+    "results": [
+      {
+        "command": [
+          "python3",
+          "-B",
+          "-m",
+          "unittest",
+          "discover",
+          "-s",
+          "tests",
+          "-p",
+          "test_recovery_image.py",
+          "-v"
+        ],
+        "exit_code": 1,
+        "elapsed_seconds": 1.466587056987919,
+        "log_sha256": "6bb62a6ecce96548d2af90a6ffd6016397307f12d3c50cf151b7a6fdb89dfb28",
+        "tail": "recent call last):\n  File \"/home/drew/sv08-mainline/local/feature-workflow/worktrees/supported-recovery-medium-ro/tests/test_recovery_image.py\", line 141, in test_builder_restore_binding_roundtrips_through_runtime_authentication\n    from test_recovery_restore_media import policy as restore_policy\n  File \"/home/drew/sv08-mainline/local/feature-workflow/worktrees/supported-recovery-medium-ro/tests/test_recovery_restore_media.py\", line 11, in <module>\n    from sv08_recovery_media import WRITER_MODEL, MediaLease, fingerprint\nModuleNotFoundError: No module named 'sv08_recovery_media'\n\n----------------------------------------------------------------------\nRan 39 tests in 1.354s\n\nFAILED (errors=1)\n"
+      },
+      {
+        "command": [
+          "python3",
+          "-B",
+          "-m",
+          "unittest",
+          "discover",
+          "-s",
+          "tests",
+          "-p",
+          "test_recovery_prepare.py",
+          "-v"
+        ],
+        "exit_code": 0,
+        "elapsed_seconds": 0.16427742500673048,
+        "log_sha256": "6302c21f508386e3571269dd85f9e5369cdbc35e05a76e7d28ee924b5bdef3ea",
+        "tail": "ext4\",\"options\":\"ro,noload,nosuid,nodev,noexec\",\"path\":\"/run/sv08-recovery/source\"}\nSV08_RECOVERY_PREPARE {\"device\":\"8:1\",\"event\":\"source-mount-complete\",\"filesystem\":\"ext4\",\"options\":\"ro,noload,nosuid,nodev,noexec\",\"path\":\"/run/sv08-recovery/source\"}\nok\ntest_preexisting_publication_temporary_is_preserved (test_recovery_prepare.RecoveryPrepareTests.test_preexisting_publication_temporary_is_preserved) ... ok\ntest_removed_or_resized_boot_area_invalidates_review_before_mutation (test_recovery_prepare.RecoveryPrepareTests.test_removed_or_resized_boot_area_invalidates_review_before_mutation) ... ok\n\n----------------------------------------------------------------------\nRan 13 tests in 0.040s\n\nOK\n"
+      },
+      {
+        "command": [
+          "python3",
+          "-B",
+          "-m",
+          "unittest",
+          "discover",
+          "-s",
+          "tests",
+          "-p",
+          "test_supported_candidate.py",
+          "-v"
+        ],
+        "exit_code": 0,
+        "elapsed_seconds": 1.4666237630008254,
+        "log_sha256": "0e107d10ffb4e8acd1d0ffc6b900bd23675ed9205b905cdbe99510b7430d8940",
+        "tail": "_identity_preserves_normal_release_without_host_authority) ... ok\ntest_supported_finalization_rejects_drift_and_nonempty_data (test_supported_candidate.SupportedCandidate.test_supported_finalization_rejects_drift_and_nonempty_data) ... ok\ntest_supported_finalizer_requires_matching_clean_source (test_supported_candidate.SupportedCandidate.test_supported_finalizer_requires_matching_clean_source) ... ok\ntest_supported_stage_uses_no_owner_seed_and_preserves_production_health (test_supported_candidate.SupportedCandidate.test_supported_stage_uses_no_owner_seed_and_preserves_production_health) ... ok\n\n----------------------------------------------------------------------\nRan 12 tests in 1.357s\n\nOK\n"
+      }
+    ]
+  },
+  "corrected_recovery_image_invocation": {
+    "command": [
+      "python3",
+      "-B",
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "tests",
+      "-p",
+      "test_recovery_image.py",
+      "-v"
+    ],
+    "PYTHONPATH": "/home/drew/sv08-mainline/local/feature-workflow/worktrees/supported-recovery-medium-ro/runtime",
+    "reason": "Cross-test helper imports runtime module; isolated discovery requires explicit repository runtime search path. Test/source unchanged; failed invocation retained.",
+    "exit_code": 0,
+    "elapsed_seconds": 1.5180183790216688,
+    "log_sha256": "08fe64c0d868c9bf2044c19f1d51a7c432f2476eb784183fa4e56b762f4458a8",
+    "tail": "recovery_image.RecoveryReleaseSourceTests.test_assemble_final_provenance_includes_late_files_and_bound_release) ... ok\ntest_build_preserves_bound_source_and_emits_release_binding (test_recovery_image.RecoveryReleaseSourceTests.test_build_preserves_bound_source_and_emits_release_binding) ... ok\ntest_derive_explicit_and_inherited_release_preserves_parent_and_final_source (test_recovery_image.RecoveryReleaseSourceTests.test_derive_explicit_and_inherited_release_preserves_parent_and_final_source) ... ok\ntest_manifest_validation_exact_bytes_and_default_development_behavior (test_recovery_image.RecoveryReleaseSourceTests.test_manifest_validation_exact_bytes_and_default_development_behavior) ... ok\n\n----------------------------------------------------------------------\nRan 39 tests in 1.386s\n\nOK\n"
+  },
+  "native_build": {
+    "source_revision": "0f5b86dd481b04a13b602f29abd4ee9e51fc2bc0",
+    "source_preserved": true,
+    "public_source_archive_sha256": "ab9c6391b8f2f3b14ff89cd9b9114b514061962eadc8ccd4a97cfde8074fae14",
+    "public_source_manifest_sha256": "1f1f7fdce8d11ca044484a5c16a7e39d7bc7d686fa57835bc706a6a9f8d7c3db",
+    "phases": [
+      {
+        "stage": "assemble",
+        "exit_code": 0,
+        "elapsed_seconds": 211.83590593305416,
+        "log_sha256": "e363e8c793579747e4a628a5a2cad9881aef575d4e07adf78e8b37ddbf20d26f"
+      },
+      {
+        "stage": "derive",
+        "exit_code": 0,
+        "elapsed_seconds": 35.992634795140475,
+        "log_sha256": "90fc9d17d879af0e013529c293c5cb9345142e1897da180e9f12fbed73445751"
+      },
+      {
+        "stage": "build",
+        "exit_code": 0,
+        "elapsed_seconds": 222.14130005496554,
+        "log_sha256": "05ae7af76639c1f9abbf7164b7e49f2a74753bd9ac4521e98f959eafb3db77a2"
+      },
+      {
+        "stage": "sd-payloads",
+        "exit_code": 0,
+        "elapsed_seconds": 4.756725789047778,
+        "log_sha256": "e345cc9f6ca6610bc2fb1601ffc89583e0d62e66020e1b922fad2caf8803bd7a"
+      }
+    ],
+    "elapsed_seconds": 477.8833477559965,
+    "workspace_free_bytes": 1842491392,
+    "physical_operation": false,
+    "normal_and_ota_unchanged": true
+  },
+  "project_source_qualification": {
+    "source_revision": "0f5b86dd481b04a13b602f29abd4ee9e51fc2bc0",
+    "qualified": true,
+    "scope": "project-source-only",
+    "build_id": "98ef1dc015e494279755e90a36c7937c79941d7149406a446ad88c5f693da469",
+    "archive": {
+      "url": "https://codeload.github.com/drew442/sv08-mainline/tar.gz/0f5b86dd481b04a13b602f29abd4ee9e51fc2bc0",
+      "sha256": "ab9c6391b8f2f3b14ff89cd9b9114b514061962eadc8ccd4a97cfde8074fae14"
+    },
+    "physical_operation": false,
+    "overall_release_qualified": false,
+    "root_image_sha256": "4c9b5f263cd6adea1b9c2285589313d3b82318d9f269bf8691b238c3737315f8",
+    "root_fsck_exit_code": 0,
+    "initrd_sha256": "32d9a58a780c31924352874cf3f1d95bb7c4b68ae3ddf31ea82476e9b82da3a1",
+    "envelope_sha256": "2c92737b86e2ef6332e271c2aa7e6d2b9537ec2f9a0013d874f15303791e3428",
+    "provider_sha256": "2cfc408e0f3f6be7dbebd948077e4ce52479802f12c79c24c5c1fad662bf929d",
+    "source_qualification_seconds": 1.9992765611968935
+  },
+  "measured_policy_binding": {
+    "profile_sha256": "ae7e6aa570b404d0b34775c2b21a93be9c4568a2233667f5d02a0bdfe4c84a34",
+    "source_revision": "0f5b86dd481b04a13b602f29abd4ee9e51fc2bc0",
+    "complete_policy_exact_match": true,
+    "all_provider_installed_inputs_exact_match": true,
+    "envelope_sha256": "2c92737b86e2ef6332e271c2aa7e6d2b9537ec2f9a0013d874f15303791e3428",
+    "provider_sha256": "2cfc408e0f3f6be7dbebd948077e4ce52479802f12c79c24c5c1fad662bf929d",
+    "source_and_destinations_unchanged": true,
+    "no_live_policy_changes": true
+  },
+  "native_component_fixture": {
+    "source_revision": "0f5b86dd481b04a13b602f29abd4ee9e51fc2bc0",
+    "native_kvm": {
+      "enabled": true,
+      "present": true
+    },
+    "source_initrd_sha256": "32d9a58a780c31924352874cf3f1d95bb7c4b68ae3ddf31ea82476e9b82da3a1",
+    "source_init_sha256": "444b34b91bd3460058bf9aa0f43d2fd4fde5f4c96cd5341c350151aee582ddc6",
+    "instrumented_initrd_sha256": "3b59c8982c1f2e7900004928f5db12758983fcc4aa59ba4fb41c37e0df60afe9",
+    "instrumentation": "Pinned Debian VM kernel/module substitution plus virtio guest loading and pre/post flag prints; original selector and common envelope/userspace gate retained. Not the physical initrd.",
+    "guest_kernel_sha256": "9c37ace54ef7e1919411fd912e9f34d6982ddd7f4c8ef3c8aee56f4c4d70db67",
+    "guest_kernel": "Pinned Debian6.12.107+deb13-arm64 VM substitute; H616 production kernel lacks Virtio, not exercised by this VM",
+    "production_kernel_sha256": "5bc7c62df2b521610d0dea0a82b38aceb54af7d340a44b02a27428d6ea28dc34",
+    "pre_flags": [
+      0,
+      0
+    ],
+    "post_flags": [
+      1,
+      1
+    ],
+    "production_userspace_verified": true,
+    "guest_disk_writable_in_qemu": true,
+    "disk_unchanged": true,
+    "disk_sha256": "af1ce2ebbb2c56ed2ac077938277a80967672e8f8a0f3f2f28df166f3bf4dbb2",
+    "console_sha256": "b0641950118a1d2d8de298750187c1651da7ea481857cfb64075bbedee0a6524",
+    "elapsed_seconds": 11.800265203928575,
+    "scope": "Native KVM boot-selector/block-RO component check only; no simulated export/service/physical qualification"
+  },
+  "initial_native_setup_failure": "No VM launched: H616 production kernel lacks Virtio. Retained initial log; one diagnosed correction uses already pinned Debian6.12 VM kernel/modules, no production changes or TCG fallback.",
+  "image_readback": {
+    "deployable": false,
+    "image_sha256": "213e6c77a59d1788aa48ccd8896b6689cb46726b2f5e4a95e0a1fc80f3dbd37d",
+    "image_bytes": 738197504,
+    "source_composition_sha256": "e345cc9f6ca6610bc2fb1601ffc89583e0d62e66020e1b922fad2caf8803bd7a",
+    "loader_receipt_sha256": "62170cf777ee1110c3ce1fb1ee0f9411c6f55a94086033904e16b65f201a1917",
+    "root_index": 2,
+    "root_partuuid": "deaf981d-7441-428c-bf43-ce40bca6ca65",
+    "physical_boot": false,
+    "payloads": {
+      "Image": {
+        "sha256": "5bc7c62df2b521610d0dea0a82b38aceb54af7d340a44b02a27428d6ea28dc34",
+        "bytes": 33405440,
+        "actual_fat_readback": true
+      },
+      "boot.scr": {
+        "sha256": "07a7d54ab0f69aca75a86e5f4b5f01064dad566498f0140f848c58c7c0dbe31e",
+        "bytes": 1154,
+        "actual_fat_readback": true
+      },
+      "initrd.img": {
+        "sha256": "32d9a58a780c31924352874cf3f1d95bb7c4b68ae3ddf31ea82476e9b82da3a1",
+        "bytes": 2712694,
+        "actual_fat_readback": true
+      },
+      "sv08.dtb": {
+        "sha256": "571288762747007542bb00c7ce04c2e0994678422e441975d928022588da9d3f",
+        "bytes": 48208,
+        "actual_fat_readback": true
+      }
+    },
+    "root_partition_readback": true,
+    "spl_readback": true,
+    "primary_and_backup_gpt_valid": true,
+    "emmc_environment_regions_zero": true,
+    "kernel_manifest_bindings": {
+      "envelope": [
+        "2c92737b86e2ef6332e271c2aa7e6d2b9537ec2f9a0013d874f15303791e3428"
+      ],
+      "recovery": [
+        "2cfc408e0f3f6be7dbebd948077e4ce52479802f12c79c24c5c1fad662bf929d"
+      ]
+    },
+    "producer_source_revision": "0f5b86dd481b04a13b602f29abd4ee9e51fc2bc0",
+    "delivery_builder_source_revision": "0f5b86dd481b04a13b602f29abd4ee9e51fc2bc0",
+    "corrected_full_profile_sha256": "ae7e6aa570b404d0b34775c2b21a93be9c4568a2233667f5d02a0bdfe4c84a34",
+    "profile_binding_note": "Coordinator must independently bind corrected profile to envelope; profile is not a recipe input.",
+    "elapsed_seconds": 19.0763112079876,
+    "physical_write": false,
+    "release_qualified": false
+  },
+  "physical_prefix_write": {
+    "utc": "2026-12-02T00:58:11Z",
+    "elapsed_seconds": 73.88814250519499,
+    "exit_code": 0,
+    "image_bytes": 738197504,
+    "image_sha256": "213e6c77a59d1788aa48ccd8896b6689cb46726b2f5e4a95e0a1fc80f3dbd37d",
+    "direct_readback_bytes": 738197504,
+    "direct_readback_sha256": "213e6c77a59d1788aa48ccd8896b6689cb46726b2f5e4a95e0a1fc80f3dbd37d",
+    "tail_written": false,
+    "repair_or_resize": false,
+    "postcheck": "Exact card/hash/layout/UUID/inactivity checks pass; unmounted safe to remove.",
+    "new_physical_boot": false
+  },
+  "independent_consequential_assessment": {
+    "agent": "/root/recovery_whole_ro_physical_review",
+    "role": "high_consequence_reviewer",
+    "configured_effort": "medium",
+    "effective_settings": "not independently observed",
+    "packet_sha256": "c09a94127e01a75e523017bdabf3301bcc993fcfe1a9b0bec9e78c499d292158",
+    "decision": "PASS WITH CONDITIONS; exactprefixwrite, laterfreshfitted/hands-clear+capturebeforeonehost-onlyboot/fullpreparation/login/conditionalexport. No installation/output/release coverage."
+  },
+  "agent_assignments": [
+    {
+      "agent": "/root/recovery_sd_readonly_trace",
+      "role": "project_researcher",
+      "effort_requested": "omitted",
+      "configured_effort": "low",
+      "fork_turns": "none",
+      "scope": "Source-only cause/compatibility trace; no edits/remotes/hardware"
+    },
+    {
+      "agent": "/root/recovery_sd_whole_ro_fix",
+      "role": "project_implementer",
+      "effort_requested": "omitted",
+      "configured_effort": "low",
+      "fork_turns": "none",
+      "scope": "Four owned source/test files; focused checks; no remotes/hardware/commit/publish"
+    }
+  ],
+  "effective_worker_runtime_settings": "not independently observed; no savings/model-quality claim",
+  "current_allowance": {
+    "native_process_seconds": 33000,
+    "native_generated_bytes": 254745247744,
+    "source_process_seconds": 8400,
+    "source_generated_bytes": 1946157056,
+    "all_prior_attempts_and_outputs_carried": true,
+    "no_deletion_credit": true
+  },
+  "retired_generated_intermediates": {
+    "count": 4,
+    "metadata_preserved": true,
+    "completed_normal_recovery_images_and_ota_retained_and_checked": true,
+    "receipt": "private native outputs/retired-intermediates-20261202/receipt.json"
+  },
+  "current_other_artifacts": "Normal/internal-recovery/revision6OTA remain actual9eba source; oldc696 completed artifacts retained. No provenance relabelling.",
+  "private_evidence": "existing release first-export-20261120/fixed-boot-20261202; public JSON excludes raw console, backup contents, signing/identity credentials",
+  "next_physical_action": "Owner return of newly verified card and fitted/hands-clear confirmation, then fresh capture/power/actual admission; complete archive preservation before any installation",
+  "limitations": [
+    "Physical0f5b86d boot/preparation/login/export unproven; no private archive or installation yet.",
+    "KVM fixture uses Debian6.12, Virtio and flag observations; productionH616 not exercised by fixture. Production initrd separately checked uninstrumented.",
+    "Earlier135/rendered/native proofs retain original source bindings; reuse only for unchanged code/input contracts.",
+    "This is source self-validation and scoped consequential assessment, not independent feature verification or release qualification.",
+    "Final normal/recovery/update refresh, commissioning/printing/peripherals, LAN update/recovery and qualified public release remain."
+  ]
+}

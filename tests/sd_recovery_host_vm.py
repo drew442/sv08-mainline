@@ -111,10 +111,10 @@ cat /proc/sys/kernel/random/boot_id
                 fingerprint=run('ssh-keygen','-lf',known).decode().split()[1]
                 if fingerprint not in logpath.read_text(errors='replace'):
                     raise AssertionError('SSH server fingerprint differs from generated console identity')
-                protected=ssh(a.port,key,'sudo -n blockdev --getro /dev/vda2; findmnt -n -o OPTIONS /; findmnt -n -o FSTYPE --target /run; findmnt -n -o FSTYPE --target /tmp',known)
+                protected=ssh(a.port,key,'sudo -n blockdev --getro /dev/vda; sudo -n blockdev --getro /dev/vda2; findmnt -n -o OPTIONS /; findmnt -n -o FSTYPE --target /run; findmnt -n -o FSTYPE --target /tmp',known)
                 protection_lines=protected['stdout'].splitlines()
-                if protection_lines[0]!='1' or not protection_lines[1].startswith('ro,') or protection_lines[2:]!=['tmpfs','tmpfs']:
-                    raise AssertionError('Root partition ioctl/mount protection absent')
+                if protection_lines[:2]!=['1','1'] or not protection_lines[2].startswith('ro,') or protection_lines[3:]!=['tmpfs','tmpfs']:
+                    raise AssertionError('Root whole medium/partition ioctl/mount protection absent')
                 initial=ssh(a.port,key,command,known)
                 boot_report=json.loads(ssh(a.port,key,'cat /run/sv08/boot-report.json',known)['stdout'])
                 if 'sv08_sd_reimage_ui.py' not in initial['stdout']:

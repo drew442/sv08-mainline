@@ -43,10 +43,27 @@ while [ -z "$recovery_device" ]; do
     [ "$count" -lt 30 ] || fail 'missing recovery block'
 done
 block_name=${recovery_device##*/}
+# Resolve the whole medium from the partition's canonical sysfs topology.
+[ "$(readlink -f "/sys/class/block/$block_name")" = "$sysdevice" ] || fail 'recovery sysfs topology mismatch'
+case "$sysdevice" in /sys/devices/*/*) ;; *) fail 'invalid recovery sysfs topology';; esac
+whole_sysdevice=${sysdevice%/*}
+whole_name=${whole_sysdevice##*/}
+whole_device=/dev/$whole_name
+[ -b "$whole_device" ] || fail 'missing whole recovery block node'
+[ ! -e "$whole_sysdevice/partition" ] || fail 'recovery parent is not a whole device'
+whole_identity=$(stat -c '%t:%T' "$whole_device") || fail 'unreadable whole block identity'
+whole_major=$((0x${whole_identity%:*}))
+whole_minor=$((0x${whole_identity#*:}))
+[ "$(cat "$whole_sysdevice/dev")" = "$whole_major:$whole_minor" ] || fail 'whole block identity mismatch'
+[ "$(readlink -f "/sys/dev/block/$whole_major:$whole_minor")" = "$whole_sysdevice" ] || fail 'whole block sysfs identity mismatch'
+[ "$(readlink -f "/sys/class/block/$whole_name")" = "$whole_sysdevice" ] || fail 'whole block topology mismatch'
 [ "$(cat /sys/class/block/"$block_name"/partition)" = '@INDEX@' ] || fail 'unexpected recovery partition index'
 [ "$(cat /sys/class/block/"$block_name"/size)" = '@SECTORS@' ] || fail 'unexpected recovery capacity'
 [ "$(blkid -c /dev/null -s PARTUUID -o value "$recovery_device")" = '@PARTUUID@' ] || fail 'changed recovery partition identity'
 [ "$(blkid -c /dev/null -s UUID -o value "$recovery_device")" = '@UUID@' ] || fail 'wrong recovery filesystem UUID'
+/bin/busybox blockdev --setro "$whole_device" || fail 'cannot protect whole recovery medium'
+[ "$(/bin/busybox blockdev --getro "$whole_device")" = 1 ] || fail 'whole recovery read-only readback failed'
+[ "$(cat "$whole_sysdevice/ro")" = 1 ] || fail 'whole recovery sysfs read-only readback failed'
 /bin/busybox blockdev --setro "$recovery_device" || fail 'cannot protect recovery partition'
 [ "$(/bin/busybox blockdev --getro "$recovery_device")" = 1 ] || fail 'recovery read-only readback failed'
 [ "$(cat /sys/class/block/"$block_name"/ro)" = 1 ] || fail 'recovery sysfs read-only readback failed'
