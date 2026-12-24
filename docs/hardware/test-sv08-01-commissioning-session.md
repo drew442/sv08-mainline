@@ -755,6 +755,62 @@ export has occurred since the diagnostic. Cumulative ceilings remain 23,400 seco
 and attempts carry forward without deletion credit.
 
 
+## Setup media — 2026-12-24
+
+The reviewed restore profile binds the refreshed eMMC inventory, previously
+measured SD and USB identities and the installation receipt for A revision 4.
+Its SHA256 is `f9919479cdd33785e41becdebc6746c7cfed76868ee0e71e85c0e419de4ab6a4`.
+Recovery uses the retained 76451a0 root. The b7ebe0b converter fix did
+not change runtime files. The new envelope, provider, source qualification,
+installed owner and restore modules, filesystem check and boot payload
+bindings passed. Native ARM KVM with a Debian guest kernel verified the
+selector's two read-only flags and unchanged guest disk only.
+
+The assembled SD passed loader, GPT, payload and filesystem checks. The
+controller-specific CID trailer difference matched the November measurement.
+Both exact pins were retained. After independent assessment the SC16G
+received exactly 738,197,504 bytes. Direct readback matched SHA256
+`ce3c82e92dc7a3b2f7962fa9c11db437f4eb3c7f649d8fb518b91de46ce518c0`.
+The layout and inactivity checks passed. The old rescue remained intact.
+
+Review rejected automatic temporary-directory cleanup that could delete
+USB contents on an unmount failure. That version never ran. The reviewed
+replacement uses nonrecursive removal only after verified unmount.
+The original archive and independent local copy matched. The only new
+USB file was `installation.tar` (503,930,880 bytes, SHA256
+`4289c9af5325943f2ef3f1b7bb5998e989bdc4873f1fdfb6025ed3e802385743`).
+After a read-only remount both archive hashes matched. Both devices were
+unmounted with no open users. The PSU was off and the printer bridge absent.
+
+Private evidence is indexed by `setup-20261224/receipts.sha256`. Media
+verification added 1,500 seconds and 1 GiB. Intake reserves 5,400 seconds
+and 128 MiB, retaining prior charges. Startup can replay the eMMC data
+journal before any UI action. Setup boot, enrollment, activation, normal
+login and physical restore remain unproven at this checkpoint.
+
+## Installed partition inventory — 2026-12-24
+
+Beelink initially reported removal of the newer card. The owner confirmed
+reinsertion. Querying the suspended Realtek reader's USB descriptor woke
+it and the SC16G identity matched. No power policy changed.
+
+Following independent assessment and the owner's hands-clear confirmation,
+USB power was restored at 00:09:27 UTC with the printer PSU off. The old
+rescue SD loaded its verified userspace. Its SSH key matched this boot's
+serial fingerprint. One read-only inventory matched the development eMMC
+identity and all six partition numbers, offsets, sizes and partition UUIDs
+against the verified 9eba1cd composition. Each filesystem reported a UUID.
+Both boot partitions were FAT and both roots, recovery and data were ext4.
+No eMMC partition was mounted. Written sectors stayed at zero.
+
+Shutdown reported all filesystems unmounted, one remaining loop device,
+final sync and Power down. USB power was disconnected at 00:10:24 UTC.
+Five observations confirmed bridge absence and the PSU remained off.
+Private receipts are indexed by `installed-20261223/receipt.sha256`.
+No normal boot or owner enrollment occurred. Offline setup preparation
+reserves an additional 2,700 native seconds and 10 GiB, retaining all
+prior charges in `setup-20261224/allocation.json`.
+
 ## Installed image readback — 2026-12-23
 
 After explicit owner confirmation, the coordinator selected Yes visually

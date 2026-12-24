@@ -5,11 +5,11 @@ Use [one configured-printer commissioning session](test-sv08-01-commissioning-se
 not separate repeated sensor/firmware/print appointments. No physical operation
 is authorised by this queue or the delivery-overhaul PR.
 
-## Current checkpoint — 2026-12-23
+## Current checkpoint — 2026-12-24
 
 This execution continuation supersedes artifact/budget statuses in the earlier
 source-task handoff; its original validation bindings remain frozen. Current
-ceilings are native 52,500 process-seconds/289.75 GiB and source 10,200 seconds/6.625 GiB,
+ceilings are native 62,100 process-seconds/300.875 GiB and source 10,200 seconds/6.625 GiB,
 carrying every prior attempt/output without deletion credit. See the linked
 commissioning session and private phase allocations for source-bound results.
 
@@ -79,8 +79,12 @@ After reseating, [physical export and readback passed](test-sv08-01-commissionin
 passed. The [attended image check](test-sv08-01-commissioning-session.md#attended-image-confirmation--2026-12-23)
 reached the confirmation prompt with No selected. After the owner confirmed,
 [installation and full readback passed](test-sv08-01-commissioning-session.md#installed-image-readback--2026-12-23).
-Both power sources are off. Keep the old rescue SD fitted for a read-only
-partition inventory. Keep the newer SD and backup USB on Beelink.
+The [installed partition inventory](test-sv08-01-commissioning-session.md#installed-partition-inventory--2026-12-24)
+matched all six partitions with zero sectors written. Both power sources are
+off. The [setup SD and archive USB](test-sv08-01-commissioning-session.md#setup-media--2026-12-24)
+passed readback. Retain the old rescue separately and move both prepared
+devices to the printer. Require fitted and hands-clear confirmation before
+the separately assessed USB-only startup. Recovery mounts data writable.
 [Owner setup](https://github.com/drew442/sv08-mainline/blob/9eba1cdbf955a316940a2f98fccf1904d37d6319/docs/development/host-os-build.md)
 and state activation precede the first normal boot. Physical restoration
 remains open.
